@@ -82,7 +82,7 @@
 <body onkeydown="navigateTable(event)">
 
 <div class="sheet">
-    <h2 id="judulujian" contenteditable="true" oninput="syncJudul()">ANALISIS NILAI</h2>
+    <h2 id="judulujian" contenteditable="true" oninput="syncJudul(); saveToLocal();">ANALISIS NILAI</h2>
     
     <div class="info-container">
         <table class="info-table">
@@ -106,6 +106,9 @@
         <button class="btn btn-calc" onclick="calculateAll()">Hitung Analisis</button>
         <button class="btn btn-print" onclick="window.print()">Cetak</button>
         <button class="btn btn-reset" onclick="confirmReset()">Reset Data</button>
+        <button type="button" class="btn" onclick="exportDataJSON()" style="background:#2980b9; color:white;">Ekspor JSON</button>
+        <button type="button" class="btn" onclick="document.getElementById('importFileInput').click()" style="background:#8e44ad; color:white;">Impor JSON</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importDataJSON(event)">
     </div>
 
     <div class="table-responsive-container">
@@ -213,6 +216,11 @@
             </table>
         </div>
 
+        <div class="no-print" style="margin-top: 12px; display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn" onclick="copyAnalysisSummary()" style="background:#16a085; color:white;">Salin Ringkasan</button>
+            <span id="copySummaryStatus" class="label-kecil"></span>
+        </div>
+
         <div class="signature-grid">
             <div class="sig-col">
                 <div>Mengetahui,</div>
@@ -246,6 +254,17 @@
         if (el.value == "0") el.value = "";
     }
 
+    function updateAnsCounter(inputEl, counterId, expectedLen) {
+        const clean = (inputEl.value || "").replace(/\s/g, '');
+        const counterEl = counterId
+            ? document.getElementById(counterId)
+            : inputEl.closest('tr')?.querySelector('.ans-counter');
+        if (!counterEl) return;
+        counterEl.innerText = `${clean.length}/${expectedLen}`;
+        counterEl.style.color = (clean.length > 0 && clean.length !== expectedLen) ? '#e74c3c' : '#27ae60';
+        counterEl.style.fontWeight = (clean.length > 0 && clean.length !== expectedLen) ? 'bold' : 'normal';
+    }
+
     function syncJudul() {
         const text = document.getElementById('judulujian').innerText;
         document.getElementById('displayJudul').innerText = "HASIL " + text;
@@ -268,7 +287,7 @@
         h2 += `<th>Ya</th><th>Tdk</th>`;
         document.getElementById('h2').innerHTML = h2;
 
-        let rk = `<td colspan="2">Kunci Jawaban PG (Deret)</td><td>➔</td><td colspan="${nPG + nEsai}"><input type="text" id="kunciPG" class="input-jawaban-wide nav-input" placeholder="ABCD..." oninput="saveToLocal()"></td><td colspan="4"></td>`;
+        let rk = `<td colspan="2">Kunci Jawaban PG (Deret)</td><td><span id="kunciCounter" class="label-kecil no-print">0/${nPG}</span> ➔</td><td colspan="${nPG + nEsai}"><input type="text" id="kunciPG" class="input-jawaban-wide nav-input" placeholder="ABCD..." oninput="updateAnsCounter(this, 'kunciCounter', ${nPG}); saveToLocal();"></td><td colspan="4"></td>`;
         document.getElementById('rowKunci').innerHTML = rk;
 
         let rm = `<td colspan="3">Skor Maks Tiap Soal</td>`;
@@ -288,7 +307,7 @@
         const sIdx = (body.rows.length / 2) + 1;
         
         const tr1 = body.insertRow(-1);
-        tr1.innerHTML = `<td rowspan="2">${sIdx}</td>
+        tr1.innerHTML = `<td rowspan="2">${sIdx}<div class="no-print" style="margin-top:2px;"><button type="button" onclick="removeStudentRow(this)" title="Hapus siswa" style="border:none; background:#fadbd8; color:#c0392b; font-size:9px; line-height:1; padding:1px 4px; border-radius:3px; cursor:pointer;">×</button></div></td>
             <td><input type="text" class="input-nama nav-input" placeholder="Nama Siswa" oninput="saveToLocal()" onpaste="handlePaste(event, this)"></td>
             <td style="color:#999; font-size:8px">Skor ⮕</td>` + 
             Array(nPG).fill(0).map(() => `<td class="r-pg-score">0</td>`).join('') +
@@ -297,8 +316,8 @@
 
         const tr2 = body.insertRow(-1);
         tr2.className = "row-detail";
-        tr2.innerHTML = `<td colspan="2" style="text-align:right"><span class="label-kecil">Jawaban PG:</span></td>
-            <td colspan="${nPG + nEsai}"><input type="text" class="v-ans-string input-jawaban-wide nav-input" placeholder="---" oninput="saveToLocal()"></td>`;
+        tr2.innerHTML = `<td colspan="2" style="text-align:right"><span class="label-kecil">Jawaban PG (<span class="ans-counter no-print">0/${nPG}</span>):</span></td>
+            <td colspan="${nPG + nEsai}"><input type="text" class="v-ans-string input-jawaban-wide nav-input" placeholder="---" oninput="updateAnsCounter(this, null, ${nPG}); saveToLocal();" onpaste="handlePasteAns(event, this)"></td>`;
         
         document.getElementById('countSiswa').value = sIdx;
     }
@@ -319,6 +338,101 @@
             saveToLocal();
             calculateAll();
         } else { input.value = clipboard; saveToLocal(); }
+    }
+
+    function handlePasteAns(e, input) {
+        e.preventDefault();
+        const clipboard = (e.clipboardData || window.clipboardData).getData('Text');
+        const lines = clipboard.split(/\r?\n/).map(l => l.trim()).filter(l => l !== "");
+        if (lines.length > 1) {
+            const body = document.getElementById('studentBody');
+            let startRowIdx = Array.from(body.rows).indexOf(input.closest('tr'));
+            let startStudentIdx = Math.floor(startRowIdx / 2);
+
+            lines.forEach((val, i) => {
+                let targetStudentIdx = startStudentIdx + i;
+                while ((body.rows.length / 2) <= targetStudentIdx) {
+                    addStudentRow();
+                }
+                let targetDetailRow = body.rows[(targetStudentIdx * 2) + 1];
+                let targetInput = targetDetailRow?.querySelector('.v-ans-string');
+                if (targetInput) {
+                    targetInput.value = val.toUpperCase().replace(/\s/g, '');
+                    updateAnsCounter(targetInput, null, nPG);
+                }
+            });
+            saveToLocal();
+            calculateAll();
+        } else {
+            input.value = clipboard.trim().toUpperCase().replace(/\s/g, '');
+            updateAnsCounter(input, null, nPG);
+            saveToLocal();
+            calculateAll();
+        }
+    }
+
+    function removeStudentRow(btn) {
+        const tr1 = btn.closest('tr');
+        const body = document.getElementById('studentBody');
+        if (!tr1 || !body) return;
+        const idx = Array.from(body.rows).indexOf(tr1);
+        if (idx === -1) return;
+
+        const tr2 = body.rows[idx + 1];
+        tr1.remove();
+        if (tr2 && tr2.classList.contains('row-detail')) {
+            tr2.remove();
+        }
+
+        // Rapikan nomor urut siswa
+        const remainingMains = body.querySelectorAll('tr:not(.row-detail)');
+        remainingMains.forEach((row, i) => {
+            const firstCell = row.cells[0];
+            if (firstCell && firstCell.firstChild) {
+                firstCell.firstChild.nodeValue = String(i + 1);
+            }
+        });
+        document.getElementById('countSiswa').value = remainingMains.length;
+        saveToLocal();
+        calculateAll();
+    }
+
+    function normalQuantile(p) {
+        if (p <= 0) return -Infinity;
+        if (p >= 1) return Infinity;
+        const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
+        const b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
+        const c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878];
+        const d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+        const plow = 0.02425;
+        const phigh = 1 - plow;
+        let qVal, r;
+
+        if (p < plow) {
+            qVal = Math.sqrt(-2 * Math.log(p));
+            return (((((c[0]*qVal+c[1])*qVal+c[2])*qVal+c[3])*qVal+c[4])*qVal+c[5]) /
+                   ((((d[0]*qVal+d[1])*qVal+d[2])*qVal+d[3])*qVal+1);
+        }
+        if (p > phigh) {
+            qVal = Math.sqrt(-2 * Math.log(1 - p));
+            return -(((((c[0]*qVal+c[1])*qVal+c[2])*qVal+c[3])*qVal+c[4])*qVal+c[5]) /
+                    ((((d[0]*qVal+d[1])*qVal+d[2])*qVal+d[3])*qVal+1);
+        }
+        qVal = p - 0.5;
+        r = qVal * qVal;
+        return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*qVal /
+               (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+    }
+
+    function calcBiserFromPointBiser(rpbi, p, q) {
+        if (p <= 0 || p >= 1 || q <= 0) return 0;
+        const z = normalQuantile(1 - p);
+        const ordinateY = Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+        if (ordinateY === 0) return 0;
+        let rbis = rpbi * (Math.sqrt(p * q) / ordinateY);
+        if (rbis > 1) rbis = 1.00;
+        if (rbis < -1) rbis = -1.00;
+        return rbis;
     }
 
     function calculateAll() {
@@ -381,6 +495,10 @@
         document.getElementById('resJmlSoal').innerText = allMaks.length;
         document.getElementById('resDayaSerap').innerText = nSiswa > 0 ? (totalNilaiSiswa/nSiswa).toFixed(1) + "%" : "0%";
         document.getElementById('remedialNames').innerText = remedialNames.length ? remedialNames.join(', ') : "Semua Tuntas.";
+        if (nSiswa === 0) {
+            document.getElementById('resButirTuntas').innerText = "-";
+            document.getElementById('resButirGagal').innerText = "-";
+        }
 
         renderFooter(colSums, allMaks, nSiswa, totalNilaiSiswa);
 
@@ -398,17 +516,22 @@
 
             const Mt = totalScores.reduce((a, b) => a + b, 0) / nSiswa;
             const varianceT = totalScores.reduce((a, b) => a + Math.pow(b - Mt, 2), 0) / nSiswa;
-            const SDt = Math.sqrt(varianceT) || 1; 
+            const SDt = Math.sqrt(varianceT) || 1;
+
+            const hasOptionE = kunci.includes('E') || studentData.some(s => s.ans.includes('E'));
+            const options = hasOptionE ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'C', 'D'];
+            const rowSpanCount = options.length;
 
             for (let j = 0; j < nPG; j++) {
                 const kunciButir = kunci[j] || '';
-                let optCounts = { 'A': 0, 'B': 0, 'C': 0, 'D': 0 };
+                let optCounts = {};
+                options.forEach(o => optCounts[o] = 0);
                 let totalSkorSiswaBenar = 0;
                 let jumlahSiswaBenar = 0;
 
                 studentData.forEach(student => {
                     let pilihan = student.ans[j] || '';
-                    if (['A', 'B', 'C', 'D'].includes(pilihan)) {
+                    if (options.includes(pilihan)) {
                         optCounts[pilihan]++;
                     }
                     if (pilihan === kunciButir && kunciButir !== '') {
@@ -426,12 +549,8 @@
                     rpbi = ((Mp - Mt) / SDt) * Math.sqrt(p / q);
                 }
                 
-                let rbis = rpbi * 1.25; 
-                if (rbis > 1) rbis = 1.00;
-                if (rbis < -1) rbis = -1.00;
+                let rbis = calcBiserFromPointBiser(rpbi, p, q);
 
-                const options = ['A', 'B', 'C', 'D'];
-                
                 let tafsiranKesukaran = "Sedang";
                 if (p < 0.30) tafsiranKesukaran = "Sulit";
                 if (p > 0.70) tafsiranKesukaran = "Mudah";
@@ -465,10 +584,10 @@
 
                     let rowHtml = '';
                     if (optIdx === 0) {
-                        rowHtml += `<td rowspan="4" style="vertical-align: middle;">${j + 1}</td><td rowspan="4" style="vertical-align: middle;">${j + 1}</td>`;
-                        rowHtml += `<td rowspan="4" style="vertical-align: middle;">${p.toFixed(3)}</td>`;
-                        rowHtml += `<td rowspan="4" style="vertical-align: middle;">${rbis.toFixed(3)}</td>`;
-                        rowHtml += `<td rowspan="4" style="vertical-align: middle;">${rpbi.toFixed(3)}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${j + 1}</td><td rowspan="${rowSpanCount}" style="vertical-align: middle;">${j + 1}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${p.toFixed(3)}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${rbis.toFixed(3)}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${rpbi.toFixed(3)}</td>`;
                     }
 
                     rowHtml += `<td>${opt}</td>`;
@@ -476,10 +595,10 @@
                     rowHtml += `<td class="bg-kunci" style="font-weight:bold">${isKey}</td>`;
 
                     if (optIdx === 0) {
-                        rowHtml += `<td rowspan="4" style="vertical-align: middle; text-align: left; padding-left: 5px;">${tafsiranDayaBeda}</td>`;
-                        rowHtml += `<td rowspan="4" style="vertical-align: middle;">${tafsiranKesukaran}</td>`;
-                        rowHtml += `<td rowspan="4" style="vertical-align: middle; text-align: left; padding-left: 5px;">${tafsiranOpsi}</td>`;
-                        rowHtml += `<td rowspan="4" style="vertical-align: middle; color:${statusColor}; font-weight:bold;">${statusSoal}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle; text-align: left; padding-left: 5px;">${tafsiranDayaBeda}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${tafsiranKesukaran}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle; text-align: left; padding-left: 5px;">${tafsiranOpsi}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle; color:${statusColor}; font-weight:bold;">${statusSoal}</td>`;
                     }
 
                     tr.innerHTML = rowHtml;
@@ -505,13 +624,11 @@
                 const sumY = scoresY.reduce((a, b) => a + b, 0);
                 const avgY = sumY / nSiswa;
 
-                // 1. Tingkat Kesukaran Esai (Mean / Skor Maksimal)
                 const ik = maxScore > 0 ? (avgY / maxScore) : 0;
                 let tafsiranKesukaranEsai = "Sedang";
                 if (ik < 0.30) tafsiranKesukaranEsai = "Sulit";
                 if (ik > 0.70) tafsiranKesukaranEsai = "Mudah";
 
-                // 2. Daya Beda Esai (Korelasi Product Moment Pearson r)
                 let rHitung = 0;
                 if (varX > 0) {
                     let num = 0, denY = 0;
@@ -593,6 +710,7 @@
     function saveToLocal() {
         const data = {
             info: {
+                judul: document.getElementById('judulujian').innerText.trim() || "ANALISIS NILAI",
                 sekolah: document.getElementById('infoSekolah').value,
                 mapel: document.getElementById('infoMapel').value,
                 materi: document.getElementById('infoMateri').value,
@@ -624,6 +742,7 @@
         if (!saved) { initTable(); return; }
         const data = JSON.parse(saved);
         
+        if (data.info.judul) document.getElementById('judulujian').innerText = data.info.judul;
         document.getElementById('infoSekolah').value = data.info.sekolah;
         document.getElementById('infoMapel').value = data.info.mapel;
         document.getElementById('infoMateri').value = data.info.materi;
@@ -639,7 +758,10 @@
 
         initTable();
 
-        document.getElementById('kunciPG').value = data.info.kunci;
+        if (data.info.judul) document.getElementById('judulujian').innerText = data.info.judul;
+        const kunciEl = document.getElementById('kunciPG');
+        kunciEl.value = data.info.kunci || "";
+        updateAnsCounter(kunciEl, 'kunciCounter', nPG);
         const mPG = document.querySelectorAll('.m-pg');
         data.maksPG.forEach((v, i) => { if(mPG[i]) mPG[i].value = v; });
         const mEsai = document.querySelectorAll('.m-esai');
@@ -652,7 +774,9 @@
             const rMain = rows[idx * 2];
             const rDetail = rows[(idx * 2) + 1];
             rMain.querySelector('.input-nama').value = s.nama;
-            rDetail.querySelector('.v-ans-string').value = s.ans;
+            const ansEl = rDetail.querySelector('.v-ans-string');
+            ansEl.value = s.ans || "";
+            updateAnsCounter(ansEl, null, nPG);
             const esaiInputs = rMain.querySelectorAll('.v-esai');
             s.esai.forEach((ev, ei) => { if(esaiInputs[ei]) esaiInputs[ei].value = ev; });
         });
@@ -660,48 +784,191 @@
         calculateAll();
     }
 
+    let resetArmed = false;
+    let resetTimer = null;
+
     function confirmReset() {
-        if(confirm("Hapus semua data inputan?")) {
-            localStorage.removeItem('sumatif_final_storage');
-            location.reload();
+        const btn = document.querySelector('.btn-reset');
+        if (!resetArmed) {
+            resetArmed = true;
+            if (btn) {
+                btn.dataset.origText = btn.innerText;
+                btn.innerText = "Yakin Reset? Klik Lagi";
+                btn.style.background = "#c0392b";
+            }
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+                resetArmed = false;
+                if (btn) {
+                    btn.innerText = btn.dataset.origText || "Reset Data";
+                    btn.style.background = "#e74c3c";
+                }
+            }, 4000);
+            return;
         }
+
+        clearTimeout(resetTimer);
+        resetArmed = false;
+        localStorage.removeItem('sumatif_final_storage');
+        location.reload();
+    }
+
+    function exportDataJSON() {
+        saveToLocal();
+        const raw = localStorage.getItem('sumatif_final_storage');
+        if (!raw) return;
+
+        const parsed = JSON.parse(raw);
+        const mapel = (parsed.info?.mapel || 'mapel').replace(/[^a-zA-Z0-9_-]+/g, '_');
+        const kelas = (parsed.info?.kelas || 'kelas').replace(/[^a-zA-Z0-9_-]+/g, '_');
+        const filename = `analisis_nilai_${mapel}_${kelas}.json`;
+
+        const blob = new Blob([JSON.stringify(parsed, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function importDataJSON(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsed = JSON.parse(e.target.result);
+                if (!parsed || !parsed.info || !Array.isArray(parsed.students)) {
+                    alert("Format file JSON tidak sesuai.");
+                    return;
+                }
+                localStorage.setItem('sumatif_final_storage', JSON.stringify(parsed));
+                loadFromLocal();
+            } catch (err) {
+                alert("Gagal membaca file JSON: " + err.message);
+            } finally {
+                event.target.value = "";
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function copyAnalysisSummary() {
+        const judul = document.getElementById('judulujian')?.innerText.trim() || "ANALISIS NILAI";
+        const mapel = document.getElementById('infoMapel')?.value || "-";
+        const kelas = document.getElementById('infoKelas')?.value || "-";
+        const kkm = document.getElementById('infoKKM')?.value || "-";
+        const ikut = document.getElementById('resSiswaIkut')?.innerText || "0";
+        const tuntas = document.getElementById('resSiswaTuntas')?.innerText || "0";
+        const gagal = document.getElementById('resSiswaGagal')?.innerText || "0";
+        const persen = document.getElementById('resPersenTuntas')?.innerText || "0%";
+        const dayaSerap = document.getElementById('resDayaSerap')?.innerText || "0%";
+        const remedial = document.getElementById('remedialNames')?.innerText || "-";
+
+        const text = [
+            `*${judul}*`,
+            `Mapel: ${mapel} | Kelas: ${kelas} | KKM: ${kkm}`,
+            `Siswa Ikut: ${ikut} | Tuntas: ${tuntas} | Belum Tuntas: ${gagal}`,
+            `Ketuntasan: ${persen} | Daya Serap: ${dayaSerap}`,
+            `Remedial: ${remedial}`
+        ].join('\n');
+
+        const statusEl = document.getElementById('copySummaryStatus');
+        const setStatus = (msg) => {
+            if (!statusEl) return;
+            statusEl.innerText = msg;
+            clearTimeout(statusEl._t);
+            statusEl._t = setTimeout(() => { statusEl.innerText = ""; }, 3000);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text)
+                .then(() => setStatus("Ringkasan tersalin."))
+                .catch(() => fallbackCopy(text, setStatus));
+        } else {
+            fallbackCopy(text, setStatus);
+        }
+    }
+
+    function fallbackCopy(text, onDone) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            onDone("Ringkasan tersalin.");
+        } catch (e) {
+            onDone("Gagal menyalin otomatis.");
+        }
+        document.body.removeChild(ta);
     }
 
     function navigateTable(e) {
         const active = document.activeElement;
-        if (!active || active.tagName !== 'INPUT') return;
+        if (!active || active.tagName !== 'INPUT' || !active.classList.contains('nav-input')) return;
+
         const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter"];
         if (!keys.includes(e.key)) return;
-        const allInputs = Array.from(document.querySelectorAll('.nav-input'));
+
+        const allInputs = Array.from(document.querySelectorAll('#mainTable .nav-input'));
         const currentIndex = allInputs.indexOf(active);
-        const currentTd = active.closest('td');
-        const currentTr = active.closest('tr');
-        const colIndex = currentTd.cellIndex;
-        let target;
-        if (e.key === "ArrowDown" || e.key === "Enter") {
-            e.preventDefault();
-            let nextTr = currentTr.nextElementSibling;
-            while (nextTr) {
-                target = nextTr.cells[colIndex]?.querySelector('input');
-                if (target) break;
-                nextTr = nextTr.nextElementSibling;
+        if (currentIndex === -1) return;
+
+        let target = null;
+
+        if (e.key === "ArrowRight") {
+            if (active.type === 'number' || active.selectionEnd === active.value.length) {
+                target = allInputs[currentIndex + 1] || null;
             }
-        } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            let prevTr = currentTr.previousElementSibling;
-            while (prevTr) {
-                target = prevTr.cells[colIndex]?.querySelector('input');
-                if (target) break;
-                prevTr = prevTr.previousElementSibling;
-            }
-        } else if (e.key === "ArrowRight") {
-            if (active.selectionEnd === active.value.length) target = allInputs[currentIndex + 1];
         } else if (e.key === "ArrowLeft") {
-            if (active.selectionStart === 0) target = allInputs[currentIndex - 1];
+            if (active.type === 'number' || active.selectionStart === 0) {
+                target = allInputs[currentIndex - 1] || null;
+            }
+        } else if (e.key === "ArrowDown" || e.key === "Enter" || e.key === "ArrowUp") {
+            e.preventDefault();
+            const isDown = (e.key === "ArrowDown" || e.key === "Enter");
+            const curRect = active.getBoundingClientRect();
+            const curCenterX = curRect.left + curRect.width / 2;
+            const curCenterY = curRect.top + curRect.height / 2;
+
+            let bestScore = Infinity;
+
+            allInputs.forEach((cand) => {
+                if (cand === active) return;
+                const rect = cand.getBoundingClientRect();
+                if (rect.width === 0 || rect.height === 0) return;
+
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const dy = centerY - curCenterY;
+
+                // Pastikan arah perpindahan sesuai (ke bawah atau ke atas)
+                if (isDown && dy <= 4) return;
+                if (!isDown && dy >= -4) return;
+
+                const dx = Math.abs(centerX - curCenterX);
+                // Prioritaskan keselarasan kolom (dx kecil) lalu jarak baris terdekat (abs(dy))
+                const score = dx * 3 + Math.abs(dy);
+
+                if (score < bestScore) {
+                    bestScore = score;
+                    target = cand;
+                }
+            });
         }
+
         if (target) {
             target.focus();
-            if (target.tagName === 'INPUT') target.select();
+            if (typeof target.select === 'function' && target.type !== 'number') {
+                target.select();
+            }
         }
     }
 
