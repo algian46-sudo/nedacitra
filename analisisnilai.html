@@ -342,8 +342,16 @@
 
     function handlePasteAns(e, input) {
         e.preventDefault();
-        const clipboard = (e.clipboardData || window.clipboardData).getData('Text');
-        const lines = clipboard.split(/\r?\n/).map(l => l.trim()).filter(l => l !== "");
+        const clipboard = (e.clipboardData || window.clipboardData).getData('Text') || "";
+        if (!clipboard) return;
+
+        // Pecah per baris, lalu buang hanya satu baris kosong paling akhir akibat newline dari Excel/Sheets
+        let lines = clipboard.split(/\r?\n/);
+        if (lines.length > 1 && lines[lines.length - 1] === "") {
+            lines.pop();
+        }
+        if (!lines.length) return;
+
         if (lines.length > 1) {
             const body = document.getElementById('studentBody');
             let startRowIdx = Array.from(body.rows).indexOf(input.closest('tr'));
@@ -357,14 +365,16 @@
                 let targetDetailRow = body.rows[(targetStudentIdx * 2) + 1];
                 let targetInput = targetDetailRow?.querySelector('.v-ans-string');
                 if (targetInput) {
-                    targetInput.value = val.toUpperCase().replace(/\s/g, '');
+                    // Jika baris di sheet kosong, biarkan kosong agar posisi siswa di bawahnya tidak bergeser
+                    const cleaned = val.trim().toUpperCase().replace(/\s/g, '');
+                    targetInput.value = cleaned;
                     updateAnsCounter(targetInput, null, nPG);
                 }
             });
             saveToLocal();
             calculateAll();
         } else {
-            input.value = clipboard.trim().toUpperCase().replace(/\s/g, '');
+            input.value = lines[0].trim().toUpperCase().replace(/\s/g, '');
             updateAnsCounter(input, null, nPG);
             saveToLocal();
             calculateAll();
@@ -374,31 +384,61 @@
     function handlePasteEsaiRow(e, input) {
         e.preventDefault();
         const clipboard = (e.clipboardData || window.clipboardData).getData('Text') || "";
-        // Ambil hanya baris pertama sesuai aturan copy-paste 1 baris per siswa
-        const firstLine = clipboard.split(/\r?\n/)[0].trim();
-        if (!firstLine) return;
+        if (!clipboard) return;
 
-        // Pisahkan berdasarkan Tab (format standar copy dari Excel/Sheets)
-        const rawCells = firstLine.includes('\t')
-            ? firstLine.split('\t')
-            : firstLine.split(/\s+/);
+        // Pecah per baris, lalu buang hanya satu baris kosong paling akhir akibat newline dari Excel/Sheets
+        let lines = clipboard.split(/\r?\n/);
+        if (lines.length > 1 && lines[lines.length - 1] === "") {
+            lines.pop();
+        }
+        if (!lines.length) return;
 
-        const tr1 = input.closest('tr');
-        if (!tr1) return;
+        const body = document.getElementById('studentBody');
+        const startTr1 = input.closest('tr');
+        if (!body || !startTr1) return;
 
-        const esaiInputs = Array.from(tr1.querySelectorAll('.v-esai'));
-        const startCol = esaiInputs.indexOf(input);
+        const allMainRows = Array.from(body.querySelectorAll('tr:not(.row-detail)'));
+        const startStudentIdx = allMainRows.indexOf(startTr1);
+        if (startStudentIdx === -1) return;
+
+        const startEsaiInputs = Array.from(startTr1.querySelectorAll('.v-esai'));
+        const startCol = startEsaiInputs.indexOf(input);
         if (startCol === -1) return;
 
-        // Batasi agar hanya mengisi kotak esai yang tersedia pada 1 baris tersebut
-        const maxFill = esaiInputs.length - startCol;
-        const values = rawCells.slice(0, maxFill);
+        lines.forEach((line, rowOffset) => {
+            const targetStudentIdx = startStudentIdx + rowOffset;
+            while ((body.rows.length / 2) <= targetStudentIdx) {
+                addStudentRow();
+            }
 
-        values.forEach((rawVal, offset) => {
-            // Ubah koma desimal (misal 4,5) menjadi titik (4.5) agar valid di input type="number"
-            const cleaned = rawVal.trim().replace(',', '.');
-            const num = parseFloat(cleaned);
-            esaiInputs[startCol + offset].value = !isNaN(num) ? num : 0;
+            const currentMainRows = Array.from(body.querySelectorAll('tr:not(.row-detail)'));
+            const targetTr1 = currentMainRows[targetStudentIdx];
+            if (!targetTr1) return;
+
+            const targetEsaiInputs = Array.from(targetTr1.querySelectorAll('.v-esai'));
+            // Pisahkan berdasarkan Tab (atau spasi jika bukan format Tab) tanpa menghapus sel kosong di tengah/akhir
+            const rawCells = line.includes('\t')
+                ? line.split('\t')
+                : line.split(/\s+/);
+
+            const maxFill = targetEsaiInputs.length - startCol;
+            const values = rawCells.slice(0, maxFill);
+
+            values.forEach((rawVal, colOffset) => {
+                const targetInput = targetEsaiInputs[startCol + colOffset];
+                if (!targetInput) return;
+
+                const trimmed = rawVal.trim();
+                if (trimmed === "") {
+                    // Sel kosong di sheet tetap dikosongkan agar posisi baris/kolom tepat
+                    targetInput.value = "";
+                    return;
+                }
+
+                const cleaned = trimmed.replace(',', '.');
+                const num = parseFloat(cleaned);
+                targetInput.value = !isNaN(num) ? num : "";
+            });
         });
 
         saveToLocal();
