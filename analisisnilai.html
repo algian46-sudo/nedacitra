@@ -311,7 +311,7 @@
             <td><input type="text" class="input-nama nav-input" placeholder="Nama Siswa" oninput="saveToLocal()" onpaste="handlePaste(event, this)"></td>
             <td style="color:#999; font-size:8px">Skor ⮕</td>` + 
             Array(nPG).fill(0).map(() => `<td class="r-pg-score">0</td>`).join('') +
-            Array(nEsai).fill(0).map(() => `<td class="col-esai-bg"><input type="number" class="v-esai nav-input" value="0" oninput="saveToLocal()" onfocus="clearZero(this)"></td>`).join('') +
+            Array(nEsai).fill(0).map(() => `<td class="col-esai-bg"><input type="number" class="v-esai nav-input" value="0" oninput="saveToLocal()" onfocus="clearZero(this)" onpaste="handlePasteEsaiRow(event, this)"></td>`).join('') +
             `<td rowspan="2" class="r-sum">-</td><td rowspan="2" class="r-val">-</td><td rowspan="2" class="r-ya">-</td><td rowspan="2" class="r-tdk">-</td>`;
 
         const tr2 = body.insertRow(-1);
@@ -369,6 +369,40 @@
             saveToLocal();
             calculateAll();
         }
+    }
+
+    function handlePasteEsaiRow(e, input) {
+        e.preventDefault();
+        const clipboard = (e.clipboardData || window.clipboardData).getData('Text') || "";
+        // Ambil hanya baris pertama sesuai aturan copy-paste 1 baris per siswa
+        const firstLine = clipboard.split(/\r?\n/)[0].trim();
+        if (!firstLine) return;
+
+        // Pisahkan berdasarkan Tab (format standar copy dari Excel/Sheets)
+        const rawCells = firstLine.includes('\t')
+            ? firstLine.split('\t')
+            : firstLine.split(/\s+/);
+
+        const tr1 = input.closest('tr');
+        if (!tr1) return;
+
+        const esaiInputs = Array.from(tr1.querySelectorAll('.v-esai'));
+        const startCol = esaiInputs.indexOf(input);
+        if (startCol === -1) return;
+
+        // Batasi agar hanya mengisi kotak esai yang tersedia pada 1 baris tersebut
+        const maxFill = esaiInputs.length - startCol;
+        const values = rawCells.slice(0, maxFill);
+
+        values.forEach((rawVal, offset) => {
+            // Ubah koma desimal (misal 4,5) menjadi titik (4.5) agar valid di input type="number"
+            const cleaned = rawVal.trim().replace(',', '.');
+            const num = parseFloat(cleaned);
+            esaiInputs[startCol + offset].value = !isNaN(num) ? num : 0;
+        });
+
+        saveToLocal();
+        calculateAll();
     }
 
     function removeStudentRow(btn) {
