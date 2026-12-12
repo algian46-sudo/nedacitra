@@ -86,6 +86,15 @@
      <div class="nav-item px-4 py-3 rounded-lg flex items-center gap-3" onclick="switchTab('atk', this)">
       <span class="text-lg">✏️</span> <span class="nav-text text-slate-300">ATK</span>
      </div>
+     <div class="nav-item px-4 py-3 rounded-lg flex items-center gap-3" onclick="switchTab('persediaan', this)">
+      <span class="text-lg">🏪</span> <span class="nav-text text-slate-300">Persediaan</span>
+     </div>
+     <div class="nav-item px-4 py-3 rounded-lg flex items-center gap-3" onclick="switchTab('noninventaris', this)">
+      <span class="text-lg">🗂️</span> <span class="nav-text text-slate-300">Non Inventaris</span>
+     </div>
+     <div class="nav-item px-4 py-3 rounded-lg flex items-center gap-3" onclick="switchTab('hibah', this)">
+      <span class="text-lg">🎁</span> <span class="nav-text text-slate-300">Hibah</span>
+     </div>
      <div class="nav-item px-4 py-3 rounded-lg flex items-center gap-3" onclick="switchTab('peminjaman', this)">
       <span class="text-lg">📋</span> <span class="nav-text text-slate-300">Peminjaman</span>
      </div>
@@ -97,6 +106,9 @@
      </div>
      <div class="nav-item px-4 py-3 rounded-lg flex items-center gap-3" onclick="switchTab('barangrusak', this)">
       <span class="text-lg">⚠️</span> <span class="nav-text text-slate-300">Barang Rusak</span>
+     </div>
+     <div class="nav-item px-4 py-3 rounded-lg flex items-center gap-3" onclick="switchTab('laporan', this)">
+      <span class="text-lg">📑</span> <span class="nav-text text-slate-300">Laporan Lengkap</span>
      </div>
     </nav>
 
@@ -129,7 +141,6 @@
     </header>
 
     <div class="p-8">
-     <!-- Dashboard Tab -->
      <!-- Dashboard Tab -->
      <div id="tab-dashboard" class="tab-content space-y-6">
       <!-- Baris 1: Ringkasan Utama -->
@@ -187,7 +198,7 @@
         <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
          <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Masih di Sarpras</p>
          <p id="pos-sarpras" class="text-3xl font-bold text-emerald-400 mt-1">0</p>
-         <p id="pos-sarpras-sub" class="text-xs text-slate-400 mt-1">Modal: 0 • Habis Pakai: 0 • ATK: 0</p>
+         <p id="pos-sarpras-sub" class="text-xs text-slate-400 mt-1">Modal: 0 • Habis Pakai: 0 • ATK: 0 • Persediaan: 0 • Non Inventaris: 0 • Hibah: 0</p>
         </div>
 
         <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
@@ -396,6 +407,105 @@
       </div>
      </div>
 
+     <!-- Persediaan Tab -->
+     <div id="tab-persediaan" class="tab-content hidden">
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
+       <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <div>
+         <h2 class="text-lg font-semibold text-sky-400">Data Barang Persediaan</h2>
+         <p class="text-xs text-slate-400 mt-0.5">Kelola stok barang persediaan dalam tab tersendiri dengan aturan laporan &amp; transaksi yang sama</p>
+        </div>
+        <button onclick="openModal('persediaan')" class="px-4 py-2 bg-gradient-to-r from-sky-500 to-cyan-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Persediaan</button>
+       </div>
+       <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
+        <input type="text" id="search-persediaan" oninput="filterTable('persediaan')" placeholder="🔍 Cari kode atau nama barang persediaan..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <span id="count-persediaan" class="text-xs text-slate-400"></span>
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">No</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Kode</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Nama Barang</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Satuan</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Stok Tersedia</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Tahun</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="table-persediaan" class="divide-y divide-slate-700"></tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+
+     <!-- Non Inventaris Tab -->
+     <div id="tab-noninventaris" class="tab-content hidden">
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
+       <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <div>
+         <h2 class="text-lg font-semibold text-indigo-400">Data Barang Non Inventaris</h2>
+         <p class="text-xs text-slate-400 mt-0.5">Kelola stok barang non inventaris dalam tab tersendiri dengan aturan laporan &amp; transaksi yang sama</p>
+        </div>
+        <button onclick="openModal('noninventaris')" class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Non Inventaris</button>
+       </div>
+       <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
+        <input type="text" id="search-noninventaris" oninput="filterTable('noninventaris')" placeholder="🔍 Cari kode atau nama barang non inventaris..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <span id="count-noninventaris" class="text-xs text-slate-400"></span>
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">No</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Kode</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Nama Barang</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Satuan</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Stok Tersedia</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Tahun</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="table-noninventaris" class="divide-y divide-slate-700"></tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+
+     <!-- Hibah Tab -->
+     <div id="tab-hibah" class="tab-content hidden">
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
+       <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <div>
+         <h2 class="text-lg font-semibold text-fuchsia-400">Data Barang Hibah</h2>
+         <p class="text-xs text-slate-400 mt-0.5">Kelola stok barang hibah dalam tab tersendiri dengan aturan laporan &amp; transaksi yang sama</p>
+        </div>
+        <button onclick="openModal('hibah')" class="px-4 py-2 bg-gradient-to-r from-fuchsia-500 to-pink-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Hibah</button>
+       </div>
+       <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
+        <input type="text" id="search-hibah" oninput="filterTable('hibah')" placeholder="🔍 Cari kode atau nama barang hibah..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <span id="count-hibah" class="text-xs text-slate-400"></span>
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">No</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Kode</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Nama Barang</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Satuan</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Stok Tersedia</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Tahun</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="table-hibah" class="divide-y divide-slate-700"></tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+
      <!-- Peminjaman Tab (Reguler + Peminjaman Sementara / Log Penggunaan Harian) -->
      <div id="tab-peminjaman" class="tab-content hidden space-y-8">
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
@@ -436,7 +546,10 @@
          <h3 class="text-lg font-semibold text-cyan-400">⏱️ Peminjaman Sementara &amp; Catatan Penggunaan Harian</h3>
          <p class="text-xs text-slate-400 mt-0.5">Catatan terpisah untuk penggunaan jam pelajaran (misal: proyektor jam 07:30–09:00 di ruang kelas)</p>
         </div>
-        <button onclick="openModal('peminjaman_sementara')" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Catat Pemakaian Harian</button>
+        <div class="flex flex-wrap gap-2">
+         <button onclick="openPrintSementaraModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-cyan-300 border border-cyan-500/40 rounded-lg font-medium text-sm transition-all">🖨️ Cetak Lembaran (A4)</button>
+         <button onclick="openModal('peminjaman_sementara')" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Catat Pemakaian Harian</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex justify-between items-center">
         <input type="text" id="search-peminjaman_sementara" oninput="filterTable('peminjaman_sementara')" placeholder="🔍 Cari kode log, guru, barang, atau ruang..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -554,14 +667,187 @@
        </div>
       </div>
      </div>
-    </div>
 
-     <!-- Placeholder Tab Lainnya (akan diaktifkan di Langkah 3) -->
-     <div id="tab-inventaris" class="tab-content hidden"><div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700 text-slate-300">Tab Inventaris (Barang Modal, Habis Pakai, ATK) siap dihubungkan pada Langkah 3.</div></div>
-     <div id="tab-peminjaman" class="tab-content hidden"><div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700 text-slate-300">Tab Peminjaman (Reguler &amp; Sementara) siap dihubungkan pada Langkah 3.</div></div>
-     <div id="tab-pengembalian" class="tab-content hidden"><div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700 text-slate-300">Tab Pengembalian siap dihubungkan pada Langkah 3.</div></div>
-     <div id="tab-barangrusak" class="tab-content hidden"><div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700 text-slate-300">Tab Barang Rusak siap dihubungkan pada Langkah 3.</div></div>
-     <div id="tab-habispakai" class="tab-content hidden"><div class="p-6 rounded-2xl bg-slate-800/50 border border-slate-700 text-slate-300">Tab Habis Pakai &amp; ATK siap dihubungkan pada Langkah 3.</div></div>
+     <!-- Tab Laporan Lengkap -->
+     <div id="tab-laporan" class="tab-content hidden space-y-6">
+      <div class="bg-gradient-to-br from-slate-800/60 to-slate-900/60 rounded-2xl p-5 border border-teal-500/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+       <div>
+        <h2 class="text-xl font-bold text-teal-400">📑 Laporan Lengkap Sarpras &amp; Seluruh Transaksi</h2>
+        <p class="text-xs text-slate-400 mt-1">Rekap posisi barang (Modal, Habis Pakai, ATK, Persediaan, Non Inventaris, Hibah), siapa yang meminjam/menerima, berapa yang sudah habis/dipakai, export Excel, dan cetak A4.</p>
+       </div>
+       <div class="flex flex-wrap items-center gap-2">
+        <select id="lap-orientation" class="px-3 py-2 bg-slate-700/70 border border-slate-600 text-slate-100 rounded-lg text-xs outline-none">
+         <option value="landscape">A4 Landscape</option>
+         <option value="portrait">A4 Portrait</option>
+        </select>
+        <select id="lap-include-kepsek" class="px-3 py-2 bg-slate-700/70 border border-slate-600 text-slate-100 rounded-lg text-xs outline-none">
+         <option value="yes">TTD Kepsek: Ya</option>
+         <option value="no">TTD Kepsek: Tidak</option>
+        </select>
+        <button onclick="loadAllLaporanData()" class="px-3.5 py-2 bg-slate-700 hover:bg-slate-600 text-slate-200 rounded-lg text-xs font-semibold transition">🔄 Muat Ulang</button>
+        <button onclick="exportLaporanExcel()" class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-lg text-xs font-semibold hover:shadow-lg transition">📊 Export Excel</button>
+        <button onclick="printLaporanLengkap()" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg text-xs font-semibold hover:shadow-lg transition">🖨️ Cetak Laporan</button>
+       </div>
+      </div>
+
+      <!-- Filter Cepat Laporan -->
+      <div class="bg-slate-800/40 rounded-2xl p-4 border border-slate-700 flex flex-col sm:flex-row gap-3 justify-between items-center">
+       <input type="text" id="lap-search" oninput="renderAllLaporanSections()" placeholder="🔍 Filter nama barang, pegawai/peminjam, nomor BA/ID, atau kategori..." class="w-full sm:w-96 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+       <span id="lap-summary-badge" class="text-xs text-teal-300 font-medium">Menyiapkan data laporan...</span>
+      </div>
+
+      <!-- 1. Rekap Posisi Barang -->
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
+       <div class="px-5 py-3.5 border-b border-slate-700 flex justify-between items-center">
+        <h3 class="text-base font-semibold text-emerald-400">1. Rekap Posisi &amp; Pemakaian Barang (Semua Kategori)</h3>
+        <span class="text-xs text-slate-400">Termasuk total terpakai / habis</span>
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-3 py-2.5 text-left text-emerald-300">No</th>
+           <th class="px-3 py-2.5 text-left text-emerald-300">Kode</th>
+           <th class="px-3 py-2.5 text-left text-emerald-300">Nama Barang</th>
+           <th class="px-3 py-2.5 text-left text-emerald-300">Kategori</th>
+           <th class="px-3 py-2.5 text-center text-emerald-300">Di Sarpras</th>
+           <th class="px-3 py-2.5 text-center text-amber-300">Dipinjam / Dipakai</th>
+           <th class="px-3 py-2.5 text-center text-purple-300">Diserahkan</th>
+           <th class="px-3 py-2.5 text-center text-rose-300">Sudah Habis / Terpakai</th>
+           <th class="px-3 py-2.5 text-center text-slate-200">Total Awal</th>
+          </tr>
+         </thead>
+         <tbody id="lap-tbody-rekap" class="divide-y divide-slate-700/70"></tbody>
+        </table>
+       </div>
+      </div>
+
+      <!-- 2. Peminjaman Reguler -->
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
+       <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-amber-400">2. Laporan Peminjaman Reguler (Peminjam &amp; Status)</h3></div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-3 py-2.5 text-left text-amber-300">ID Pinjam</th>
+           <th class="px-3 py-2.5 text-left text-amber-300">Barang</th>
+           <th class="px-3 py-2.5 text-left text-amber-300">Kategori</th>
+           <th class="px-3 py-2.5 text-left text-amber-300">Peminjam</th>
+           <th class="px-3 py-2.5 text-left text-amber-300">Pengurus</th>
+           <th class="px-3 py-2.5 text-left text-amber-300">Tgl Pinjam</th>
+           <th class="px-3 py-2.5 text-center text-amber-300">Pinjam / Kembali / Sisa</th>
+           <th class="px-3 py-2.5 text-center text-amber-300">Status</th>
+          </tr>
+         </thead>
+         <tbody id="lap-tbody-peminjaman" class="divide-y divide-slate-700/70"></tbody>
+        </table>
+       </div>
+      </div>
+
+      <!-- 3. Peminjaman Sementara / Harian -->
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
+       <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-cyan-400">3. Laporan Peminjaman Sementara / Harian</h3></div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-3 py-2.5 text-left text-cyan-300">Kode</th>
+           <th class="px-3 py-2.5 text-left text-cyan-300">Barang</th>
+           <th class="px-3 py-2.5 text-left text-cyan-300">Kategori</th>
+           <th class="px-3 py-2.5 text-left text-cyan-300">Pemakai</th>
+           <th class="px-3 py-2.5 text-left text-cyan-300">Ruang</th>
+           <th class="px-3 py-2.5 text-left text-cyan-300">Tanggal &amp; Jam</th>
+           <th class="px-3 py-2.5 text-center text-cyan-300">Jml</th>
+           <th class="px-3 py-2.5 text-center text-cyan-300">Status</th>
+          </tr>
+         </thead>
+         <tbody id="lap-tbody-sementara" class="divide-y divide-slate-700/70"></tbody>
+        </table>
+       </div>
+      </div>
+
+      <!-- 4. Pengembalian -->
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
+       <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-teal-400">4. Laporan Pengembalian Barang</h3></div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-3 py-2.5 text-left text-teal-300">ID Kembali</th>
+           <th class="px-3 py-2.5 text-left text-teal-300">ID Pinjam</th>
+           <th class="px-3 py-2.5 text-left text-teal-300">Peminjam</th>
+           <th class="px-3 py-2.5 text-left text-teal-300">Barang</th>
+           <th class="px-3 py-2.5 text-center text-teal-300">Jml Kembali</th>
+           <th class="px-3 py-2.5 text-left text-teal-300">Kondisi</th>
+           <th class="px-3 py-2.5 text-left text-teal-300">Tgl Kembali</th>
+          </tr>
+         </thead>
+         <tbody id="lap-tbody-pengembalian" class="divide-y divide-slate-700/70"></tbody>
+        </table>
+       </div>
+      </div>
+
+      <!-- 5. Penyerahan / Serah Terima -->
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
+       <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-purple-400">5. Laporan Penyerahan / Serah Terima Barang</h3></div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-3 py-2.5 text-left text-purple-300">No. BA</th>
+           <th class="px-3 py-2.5 text-left text-purple-300">Barang</th>
+           <th class="px-3 py-2.5 text-left text-purple-300">Kategori</th>
+           <th class="px-3 py-2.5 text-center text-purple-300">Jumlah</th>
+           <th class="px-3 py-2.5 text-left text-purple-300">Pihak I</th>
+           <th class="px-3 py-2.5 text-left text-purple-300">Pihak II (Penerima)</th>
+           <th class="px-3 py-2.5 text-left text-purple-300">Tanggal</th>
+          </tr>
+         </thead>
+         <tbody id="lap-tbody-penyerahan" class="divide-y divide-slate-700/70"></tbody>
+        </table>
+       </div>
+      </div>
+
+      <!-- 6. Realisasi Pemakaian -->
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
+       <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-emerald-400">6. Laporan Realisasi Pemakaian Barang</h3></div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-3 py-2.5 text-left text-emerald-300">No. Surat</th>
+           <th class="px-3 py-2.5 text-left text-emerald-300">Barang</th>
+           <th class="px-3 py-2.5 text-left text-emerald-300">Kategori</th>
+           <th class="px-3 py-2.5 text-center text-emerald-300">Jumlah Habis / Dipakai</th>
+           <th class="px-3 py-2.5 text-left text-emerald-300">Pemakai</th>
+           <th class="px-3 py-2.5 text-left text-emerald-300">Tanggal</th>
+          </tr>
+         </thead>
+         <tbody id="lap-tbody-realisasi" class="divide-y divide-slate-700/70"></tbody>
+        </table>
+       </div>
+      </div>
+
+      <!-- 7. Barang Rusak -->
+      <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
+       <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-rose-400">7. Laporan Kerusakan Barang</h3></div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm">
+         <thead class="bg-slate-700/50">
+          <tr>
+           <th class="px-3 py-2.5 text-left text-rose-300">ID Laporan</th>
+           <th class="px-3 py-2.5 text-left text-rose-300">Barang</th>
+           <th class="px-3 py-2.5 text-left text-rose-300">Kategori</th>
+           <th class="px-3 py-2.5 text-left text-rose-300">Ruang</th>
+           <th class="px-3 py-2.5 text-left text-rose-300">Jenis Kerusakan</th>
+           <th class="px-3 py-2.5 text-center text-rose-300">Status</th>
+          </tr>
+         </thead>
+         <tbody id="lap-tbody-rusak" class="divide-y divide-slate-700/70"></tbody>
+        </table>
+       </div>
+      </div>
+     </div>
     </div>
    </main>
   </div>
@@ -629,22 +915,47 @@
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
-  <!-- Modal Preview & Upload Foto Opsional Sebelum Cetak Berita Acara -->
+
+  <!-- Modal Preview & Opsi Cetak Berita Acara -->
   <div id="ba-preview-modal" class="fixed inset-0 z-50 hidden">
    <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closeBAPreview()"></div>
    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl border border-teal-500/30 p-6 confirm-modal max-h-[90%] overflow-auto">
     <h3 class="text-lg font-bold text-teal-400 mb-1">🖨️ Siapkan Cetak Berita Acara</h3>
-    <p class="text-xs text-slate-400 mb-4">Lampiran foto &amp; judul gambar bersifat opsional. Jika tidak ada foto, bisa langsung klik <strong>Cetak Sekarang</strong>.</p>
+    <p class="text-xs text-slate-400 mb-4">Atur nomor BA, opsi tanda tangan Kepala Sekolah, serta lampiran foto opsional sebelum mencetak (format A4).</p>
 
     <div class="space-y-4">
+     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+       <label class="block text-sm font-medium text-slate-300 mb-1">Mode Nomor BA</label>
+       <select id="ba-number-mode" onchange="handleBANumberModeChange()" class="w-full px-3.5 py-2 bg-slate-700/50 border border-slate-600 text-white rounded-lg text-sm outline-none focus:ring-2 focus:ring-teal-500">
+        <option value="id">Sesuai ID / Nomor Data</option>
+        <option value="custom">Input Nomor BA Manual</option>
+       </select>
+      </div>
+      <div>
+       <label class="block text-sm font-medium text-slate-300 mb-1">Tanda Tangan Kepala Sekolah</label>
+       <select id="ba-include-kepsek" class="w-full px-3.5 py-2 bg-slate-700/50 border border-slate-600 text-white rounded-lg text-sm outline-none focus:ring-2 focus:ring-teal-500">
+        <option value="yes">Ya, Sertakan TTD Kepala Sekolah</option>
+        <option value="no">Tidak, Tanpa TTD Kepala Sekolah</option>
+       </select>
+      </div>
+     </div>
+
+     <div>
+      <label class="block text-sm font-medium text-slate-300 mb-1">Nomor Berita Acara</label>
+      <input type="text" id="ba-custom-number" readonly placeholder="Otomatis mengikuti ID / No. BA" class="w-full px-3.5 py-2 bg-slate-800 border border-slate-600 text-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-teal-500">
+     </div>
+
      <div>
       <label class="block text-sm font-medium text-slate-300 mb-1">Judul Gambar / Dokumentasi (Opsional)</label>
       <input type="text" id="ba-photo-title" placeholder="Contoh: Gambar BA Penyerahan / Foto Kondisi Barang" class="w-full px-3.5 py-2 bg-slate-700/50 border border-slate-600 text-white rounded-lg text-sm outline-none focus:ring-2 focus:ring-teal-500">
      </div>
+
      <div>
       <label class="block text-sm font-medium text-slate-300 mb-1">Upload Foto / Gambar (Opsional)</label>
       <input type="file" id="ba-photo-file" accept="image/*" onchange="handleBAPhotoChange(event)" class="w-full text-sm text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-500/20 file:text-teal-300 hover:file:bg-teal-500/30">
      </div>
+
      <div id="ba-photo-preview-box" class="hidden p-3 rounded-xl bg-slate-900/60 border border-slate-700 text-center">
       <p id="ba-photo-caption-preview" class="text-xs font-semibold text-teal-300 mb-2"></p>
       <img id="ba-photo-img-preview" src="" alt="Preview Foto BA" class="max-h-48 mx-auto rounded-lg object-contain">
@@ -659,92 +970,288 @@
    </div>
   </div>
 
-  <!-- Template Cetak Berita Acara -->
-  <div id="print-area" class="hidden">
-   <div style="padding: 36px; font-family: 'Times New Roman', Times, serif; color: black; background: white;">
-    <div style="display: flex; align-items: center; border-bottom: 4px double #000; padding-bottom: 10px; margin-bottom: 18px;">
-     <img src="https://i.imgur.com/mRmw86t.jpeg" style="width: 85px; height: 85px; object-fit: contain;">
-     <div style="text-align: center; flex-grow: 1; padding-right: 85px;">
-      <h2 style="margin: 0; font-size: 13pt; text-transform: uppercase;">Pemerintah Kabupaten Bekasi</h2>
-      <h2 style="margin: 0; font-size: 13pt; text-transform: uppercase;">Dinas Pendidikan</h2>
-      <h1 style="margin: 0; font-size: 17pt; font-weight: bold; text-transform: uppercase;">SMP Negeri 8 Cikarang Utara</h1>
-      <p style="margin: 4px 0 0 0; font-size: 9pt; font-style: italic;">Alamat: Jl. Sadewa Kp. Bangkong Reang RT/RW 001/001, Des. Wangunharja, Cikarang Utara, Kab. Bekasi</p>
+  <!-- Modal Opsi Cetak Lembaran Peminjaman Sementara (A4) -->
+  <div id="sementara-print-modal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0 bg-black/60" onclick="closePrintSementaraModal()"></div>
+   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl border border-cyan-500/30 p-6 confirm-modal">
+    <h3 class="text-lg font-bold text-cyan-400 mb-1">🖨️ Cetak Lembaran Peminjaman Sementara</h3>
+    <p class="text-xs text-slate-400 mb-4">Pilih orientasi kertas A4, filter data, dan status tanda tangan Kepala Sekolah.</p>
+
+    <div class="space-y-4">
+     <div>
+      <label class="block text-sm font-medium text-slate-300 mb-1">Orientasi Kertas A4</label>
+      <select id="sem-print-orientation" class="w-full px-3.5 py-2 bg-slate-700/50 border border-slate-600 text-white rounded-lg text-sm outline-none focus:ring-2 focus:ring-cyan-500">
+       <option value="landscape">A4 Landscape (Direkomendasikan untuk tabel + kolom paraf)</option>
+       <option value="portrait">A4 Portrait</option>
+      </select>
+     </div>
+
+     <div>
+      <label class="block text-sm font-medium text-slate-300 mb-1">Filter Data yang Dicetak</label>
+      <select id="sem-print-filter" class="w-full px-3.5 py-2 bg-slate-700/50 border border-slate-600 text-white rounded-lg text-sm outline-none focus:ring-2 focus:ring-cyan-500">
+       <option value="all">Semua Data Peminjaman Sementara</option>
+       <option value="Dipakai">Hanya yang Masih Dipakai</option>
+       <option value="Selesai">Hanya yang Sudah Selesai</option>
+      </select>
+     </div>
+
+     <div>
+      <label class="block text-sm font-medium text-slate-300 mb-1">Tanda Tangan Kepala Sekolah</label>
+      <select id="sem-include-kepsek" class="w-full px-3.5 py-2 bg-slate-700/50 border border-slate-600 text-white rounded-lg text-sm outline-none focus:ring-2 focus:ring-cyan-500">
+       <option value="yes">Ya, Sertakan TTD Kepala Sekolah</option>
+       <option value="no">Tidak, Tanpa TTD Kepala Sekolah</option>
+      </select>
      </div>
     </div>
 
-    <h3 id="p-judul-ba" style="text-align: center; text-decoration: underline; text-transform: uppercase; margin-bottom: 4px;">BERITA ACARA PENYERAHAN BARANG</h3>
-    <p style="text-align: center; margin-top: 0;">Nomor: <strong id="p-nomor">-</strong></p>
-
-    <p>Pada hari ini <strong id="p-hari">-</strong>, tanggal <strong id="p-tanggal">-</strong>, yang bertanda tangan di bawah ini:</p>
-    <table style="width: 100%; margin-left: 16px;">
-     <tr><td style="width: 110px;">Nama</td><td>: <strong id="p-nama1">-</strong></td></tr>
-     <tr><td>Jabatan</td><td>: <span id="p-jabatan1">Pengurus Barang / PKS Sarpras</span></td></tr>
-    </table>
-    <p>Disebut sebagai <strong>PIHAK PERTAMA</strong>.</p>
-
-    <table style="width: 100%; margin-left: 16px;">
-     <tr><td style="width: 110px;">Nama</td><td>: <strong id="p-nama2">-</strong></td></tr>
-     <tr><td>Unit Kerja</td><td>: <span id="p-jabatan2">SMP Negeri 8 Cikarang Utara</span></td></tr>
-    </table>
-    <p>Disebut sebagai <strong>PIHAK KEDUA</strong>.</p>
-
-    <p id="p-keterangan">PIHAK PERTAMA menyerahkan kepada PIHAK KEDUA, dan PIHAK KEDUA menyatakan menerima barang dari PIHAK PERTAMA dengan rincian sebagai berikut:</p>
-
-    <table style="width: 100%; border-collapse: collapse; border: 1px solid black; text-align: center; margin-top: 12px;">
-     <thead>
-      <tr style="background: #eee;">
-       <th style="border: 1px solid black; padding: 6px;">Nama Barang</th>
-       <th style="border: 1px solid black; padding: 6px;">Jumlah</th>
-       <th style="border: 1px solid black; padding: 6px;">Keterangan / Status</th>
-      </tr>
-     </thead>
-     <tbody>
-      <tr>
-       <td style="border: 1px solid black; padding: 6px;" id="p-barang">-</td>
-       <td style="border: 1px solid black; padding: 6px;" id="p-jumlah">-</td>
-       <td style="border: 1px solid black; padding: 6px;" id="p-status">-</td>
-      </tr>
-     </tbody>
-    </table>
-
-    <div id="print-photo-section" style="display: none; margin-top: 18px; text-align: center;">
-     <p id="print-photo-title" style="font-weight: bold; margin: 0 0 6px 0;"></p>
-     <img id="print-photo-img" src="" style="max-height: 190px; max-width: 100%; object-fit: contain; border: 1px solid #333; padding: 4px;">
-    </div>
-
-    <div style="margin-top: 40px; display: flex; justify-content: space-between;">
-     <div style="text-align: center; width: 210px;">
-      <p>PIHAK KEDUA,</p><br><br><br>
-      <p style="font-weight: bold; text-decoration: underline;">( <span id="ttd-2"></span> )</p>
-     </div>
-     <div style="text-align: center; width: 210px;">
-      <p>PIHAK PERTAMA,</p><br><br><br>
-      <p style="font-weight: bold; text-decoration: underline;">( <span id="ttd-1"></span> )</p>
-     </div>
-     <div style="margin-top: 28px; text-align: center;">
-     <p style="margin: 0;">Mengetahui,</p>
-     <p style="margin: 0;">Kepala SMP Negeri 8 Cikarang Utara</p>
-     <br><br><br>
-     <p style="margin: 0; font-weight: bold; text-decoration: underline;">HASANAH AISAH, M.Pd</p>
-     <p style="margin: 0; font-size: 10pt;">NIP. 196902031998022005</p>
-    </div>
+    <div class="flex gap-3 justify-end mt-6 pt-4 border-t border-slate-700">
+     <button type="button" onclick="closePrintSementaraModal()" class="px-4 py-2 border border-slate-600 text-slate-300 rounded-lg text-sm hover:bg-slate-700">Batal</button>
+     <button type="button" onclick="executePrintSementara()" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg text-sm font-semibold">🖨️ Cetak Lembaran</button>
     </div>
    </div>
   </div>
 
+  <!-- Area Cetak Lembaran Peminjaman Sementara (Format A4) -->
+  <div id="print-sementara-area" class="hidden">
+   <div style="padding: 10mm 12mm; font-family: 'Times New Roman', Times, serif; color: #000; background: #fff;">
+    <div style="display: flex; align-items: center; border-bottom: 3px solid #000; padding-bottom: 8px; margin-bottom: 12px;">
+     <img src="https://i.imgur.com/mRmw86t.jpeg" style="width: 72px; height: 72px; object-fit: contain; flex-shrink: 0;">
+     <div style="text-align: center; flex-grow: 1; padding-right: 36px;">
+      <p style="margin: 0; font-size: 11.5pt; font-weight: bold; text-transform: uppercase;">Pemerintah Kabupaten Bekasi</p>
+      <p style="margin: 0; font-size: 11.5pt; font-weight: bold; text-transform: uppercase;">Dinas Pendidikan</p>
+      <h1 style="margin: 1px 0; font-size: 15pt; font-weight: bold; text-transform: uppercase;">SMP Negeri 8 Cikarang Utara</h1>
+      <p style="margin: 2px 0 0 0; font-size: 8.5pt; font-style: italic;">Jl. Sadewa Kp. Bangkong Reang RT/RW 001/001, Des. Wangunharja, Cikarang Utara, Kab. Bekasi</p>
+     </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 10px;">
+     <h2 style="margin: 0; font-size: 12.5pt; font-weight: bold; text-decoration: underline; text-transform: uppercase;">LEMBAR PEMINJAMAN SEMENTARA / PENGGUNAAN HARIAN BARANG</h2>
+     <p id="sem-p-subtitle" style="margin: 3px 0 0 0; font-size: 9.5pt;">Tanggal Cetak: -</p>
+    </div>
+
+    <table style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 9pt;">
+     <thead>
+      <tr style="background: #f1f5f9;">
+       <th style="border: 1px solid #000; padding: 5px; width: 32px; text-align: center;">No</th>
+       <th style="border: 1px solid #000; padding: 5px; width: 72px; text-align: center;">Kode</th>
+       <th style="border: 1px solid #000; padding: 5px; text-align: left;">Nama Barang</th>
+       <th style="border: 1px solid #000; padding: 5px; width: 95px; text-align: center;">Kategori</th>
+       <th style="border: 1px solid #000; padding: 5px; text-align: left;">Pemakai / Guru</th>
+       <th style="border: 1px solid #000; padding: 5px; width: 95px; text-align: center;">Ruang / Kelas</th>
+       <th style="border: 1px solid #000; padding: 5px; width: 110px; text-align: center;">Tanggal &amp; Jam</th>
+       <th style="border: 1px solid #000; padding: 5px; width: 42px; text-align: center;">Jml</th>
+       <th style="border: 1px solid #000; padding: 5px; width: 72px; text-align: center;">Status</th>
+       <th style="border: 1px solid #000; padding: 5px; width: 85px; text-align: center;">Paraf</th>
+      </tr>
+     </thead>
+     <tbody id="sem-print-tbody"></tbody>
+    </table>
+
+    <div style="margin-top: 18px; page-break-inside: avoid; font-size: 10pt;">
+     <div style="display: flex; justify-content: space-between; gap: 24px;">
+      <div style="text-align: center; width: 46%;">
+       <p style="margin: 0;">Mengetahui,</p>
+       <p style="margin: 0;">Pengurus Barang / PKS Sarpras</p>
+       <br><br><br>
+       <p style="margin: 0; font-weight: bold; text-decoration: underline;">( <span id="sem-ttd-pengurus">-</span> )</p>
+      </div>
+      <div id="sem-kepsek-block" style="text-align: center; width: 46%;">
+       <p style="margin: 0;">Mengetahui,</p>
+       <p style="margin: 0;">Kepala SMP Negeri 8 Cikarang Utara</p>
+       <br><br><br>
+       <p style="margin: 0; font-weight: bold; text-decoration: underline;">HASANAH AISAH, M.Pd</p>
+       <p style="margin: 0; font-size: 9pt;">NIP. 196902031998022005</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- Area Cetak Laporan Lengkap (A4) -->
+  <div id="print-laporan-area" class="hidden">
+   <div style="padding: 8mm 10mm; font-family: 'Times New Roman', Times, serif; color: #000; background: #fff;">
+    <div style="display: flex; align-items: center; border-bottom: 3px solid #000; padding-bottom: 7px; margin-bottom: 10px;">
+     <img src="https://i.imgur.com/mRmw86t.jpeg" style="width: 66px; height: 66px; object-fit: contain; flex-shrink: 0;">
+     <div style="text-align: center; flex-grow: 1; padding-right: 32px;">
+      <p style="margin: 0; font-size: 11pt; font-weight: bold; text-transform: uppercase;">Pemerintah Kabupaten Bekasi</p>
+      <p style="margin: 0; font-size: 11pt; font-weight: bold; text-transform: uppercase;">Dinas Pendidikan</p>
+      <h1 style="margin: 1px 0; font-size: 14.5pt; font-weight: bold; text-transform: uppercase;">SMP Negeri 8 Cikarang Utara</h1>
+      <p style="margin: 2px 0 0 0; font-size: 8pt; font-style: italic;">Jl. Sadewa Kp. Bangkong Reang RT/RW 001/001, Des. Wangunharja, Cikarang Utara, Kab. Bekasi</p>
+     </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 10px;">
+     <h2 style="margin: 0; font-size: 12pt; font-weight: bold; text-decoration: underline; text-transform: uppercase;">LAPORAN LENGKAP SARANA PRASARANA &amp; SELURUH TRANSAKSI</h2>
+     <p id="lap-p-subtitle" style="margin: 2px 0 0 0; font-size: 9pt;">Dicetak pada: -</p>
+    </div>
+
+    <h3 style="margin: 10px 0 4px 0; font-size: 10pt; font-weight: bold;">A. Rekap Posisi &amp; Pemakaian Barang</h3>
+    <table style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 8.5pt;">
+     <thead>
+      <tr style="background: #f1f5f9;">
+       <th style="border: 1px solid #000; padding: 4px;">No</th>
+       <th style="border: 1px solid #000; padding: 4px;">Kode</th>
+       <th style="border: 1px solid #000; padding: 4px; text-align: left;">Nama Barang</th>
+       <th style="border: 1px solid #000; padding: 4px;">Kategori</th>
+       <th style="border: 1px solid #000; padding: 4px;">Di Sarpras</th>
+       <th style="border: 1px solid #000; padding: 4px;">Dipinjam</th>
+       <th style="border: 1px solid #000; padding: 4px;">Diserahkan</th>
+       <th style="border: 1px solid #000; padding: 4px;">Habis/Terpakai</th>
+       <th style="border: 1px solid #000; padding: 4px;">Total</th>
+      </tr>
+     </thead>
+     <tbody id="lap-print-rekap"></tbody>
+    </table>
+
+    <h3 style="margin: 12px 0 4px 0; font-size: 10pt; font-weight: bold;">B. Rincian Seluruh Transaksi</h3>
+    <table style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 8.5pt;">
+     <thead>
+      <tr style="background: #f1f5f9;">
+       <th style="border: 1px solid #000; padding: 4px;">Jenis</th>
+       <th style="border: 1px solid #000; padding: 4px;">No / ID</th>
+       <th style="border: 1px solid #000; padding: 4px;">Tanggal</th>
+       <th style="border: 1px solid #000; padding: 4px; text-align: left;">Barang &amp; Kategori</th>
+       <th style="border: 1px solid #000; padding: 4px; text-align: left;">Pihak / Pemakai</th>
+       <th style="border: 1px solid #000; padding: 4px;">Jumlah</th>
+       <th style="border: 1px solid #000; padding: 4px;">Status / Keterangan</th>
+      </tr>
+     </thead>
+     <tbody id="lap-print-transaksi"></tbody>
+    </table>
+
+    <div style="margin-top: 18px; page-break-inside: avoid; font-size: 9.5pt;">
+     <div style="display: flex; justify-content: space-between; gap: 24px;">
+      <div style="text-align: center; width: 46%;">
+       <p style="margin: 0;">Mengetahui,</p>
+       <p style="margin: 0;">Pengurus Barang / PKS Sarpras</p>
+       <br><br><br>
+       <p style="margin: 0; font-weight: bold; text-decoration: underline;">( <span id="lap-ttd-pengurus">-</span> )</p>
+      </div>
+      <div id="lap-kepsek-block" style="text-align: center; width: 46%;">
+       <p style="margin: 0;">Mengetahui,</p>
+       <p style="margin: 0;">Kepala SMP Negeri 8 Cikarang Utara</p>
+       <br><br><br>
+       <p style="margin: 0; font-weight: bold; text-decoration: underline;">HASANAH AISAH, M.Pd</p>
+       <p style="margin: 0; font-size: 8.5pt;">NIP. 196902031998022005</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <!-- Template Cetak Berita Acara Profesional (Format A4) -->
+  <div id="print-area" class="hidden">
+   <div style="padding: 12mm 16mm; font-family: 'Times New Roman', Times, serif; color: #000; background: #fff; line-height: 1.45;">
+    <div style="display: flex; align-items: center; border-bottom: 3px solid #000; padding-bottom: 8px; margin-bottom: 14px; position: relative;">
+     <img src="https://i.imgur.com/mRmw86t.jpeg" style="width: 78px; height: 78px; object-fit: contain; flex-shrink: 0;">
+     <div style="text-align: center; flex-grow: 1; padding-right: 40px;">
+      <p style="margin: 0; font-size: 12pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">Pemerintah Kabupaten Bekasi</p>
+      <p style="margin: 0; font-size: 12pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">Dinas Pendidikan</p>
+      <h1 style="margin: 1px 0; font-size: 16pt; font-weight: bold; text-transform: uppercase;">SMP Negeri 8 Cikarang Utara</h1>
+      <p style="margin: 2px 0 0 0; font-size: 8.5pt; font-style: italic;">Jl. Sadewa Kp. Bangkong Reang RT/RW 001/001, Des. Wangunharja, Cikarang Utara, Kab. Bekasi</p>
+     </div>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 14px;">
+     <h2 id="p-judul-ba" style="margin: 0; font-size: 13pt; font-weight: bold; text-decoration: underline; text-transform: uppercase;">BERITA ACARA PENYERAHAN BARANG</h2>
+     <p style="margin: 3px 0 0 0; font-size: 10.5pt;">Nomor: <strong id="p-nomor">-</strong></p>
+    </div>
+
+    <p style="margin: 0 0 8px 0; font-size: 10.5pt; text-align: justify;">Pada hari ini <strong id="p-hari">-</strong>, tanggal <strong id="p-tanggal">-</strong>, bertempat di SMP Negeri 8 Cikarang Utara, yang bertanda tangan di bawah ini:</p>
+
+    <table style="width: 100%; margin: 4px 0 6px 14px; font-size: 10.5pt; border-collapse: collapse;">
+     <tr><td style="width: 95px; padding: 2px 0;">Nama</td><td style="padding: 2px 0;">: <strong id="p-nama1">-</strong></td></tr>
+     <tr><td style="padding: 2px 0;">Jabatan</td><td style="padding: 2px 0;">: <span id="p-jabatan1">Pengurus Barang / PKS Sarpras</span></td></tr>
+    </table>
+    <p style="margin: 0 0 8px 0; font-size: 10.5pt;">Selanjutnya disebut sebagai <strong>PIHAK PERTAMA</strong>.</p>
+
+    <table style="width: 100%; margin: 4px 0 6px 14px; font-size: 10.5pt; border-collapse: collapse;">
+     <tr><td style="width: 95px; padding: 2px 0;">Nama</td><td style="padding: 2px 0;">: <strong id="p-nama2">-</strong></td></tr>
+     <tr><td style="padding: 2px 0;">Unit Kerja</td><td style="padding: 2px 0;">: <span id="p-jabatan2">SMP Negeri 8 Cikarang Utara</span></td></tr>
+    </table>
+    <p style="margin: 0 0 8px 0; font-size: 10.5pt;">Selanjutnya disebut sebagai <strong>PIHAK KEDUA</strong>.</p>
+
+    <p id="p-keterangan" style="margin: 0 0 8px 0; font-size: 10.5pt; text-align: justify;">PIHAK PERTAMA menyerahkan kepada PIHAK KEDUA, dan PIHAK KEDUA menyatakan telah menerima barang dari PIHAK PERTAMA dengan rincian sebagai berikut:</p>
+
+    <table style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 10pt; margin-top: 8px;">
+     <thead>
+      <tr style="background: #f1f5f9;">
+       <th style="border: 1px solid #000; padding: 6px 8px; width: 42px; text-align: center;">No</th>
+       <th style="border: 1px solid #000; padding: 6px 8px; text-align: left;">Nama Barang</th>
+       <th style="border: 1px solid #000; padding: 6px 8px; width: 90px; text-align: center;">Jumlah</th>
+       <th style="border: 1px solid #000; padding: 6px 8px; width: 170px; text-align: center;">Keterangan / Status</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td style="border: 1px solid #000; padding: 7px 8px; text-align: center;">1</td>
+       <td style="border: 1px solid #000; padding: 7px 8px; text-align: left;" id="p-barang">-</td>
+       <td style="border: 1px solid #000; padding: 7px 8px; text-align: center;" id="p-jumlah">-</td>
+       <td style="border: 1px solid #000; padding: 7px 8px; text-align: center;" id="p-status">-</td>
+      </tr>
+     </tbody>
+    </table>
+
+    <div id="print-photo-section" style="display: none; margin-top: 14px; text-align: center; page-break-inside: avoid;">
+     <p id="print-photo-title" style="font-weight: bold; font-size: 10pt; margin: 0 0 5px 0;"></p>
+     <img id="print-photo-img" src="" style="max-height: 165px; max-width: 100%; object-fit: contain; border: 1px solid #000; padding: 3px;">
+    </div>
+
+    <div style="margin-top: 22px; page-break-inside: avoid;">
+     <div style="display: flex; justify-content: space-between; gap: 24px; font-size: 10.5pt;">
+      <div style="text-align: center; width: 46%;">
+       <p style="margin: 0;">PIHAK KEDUA,</p>
+       <br><br><br>
+       <p style="margin: 0; font-weight: bold; text-decoration: underline;">( <span id="ttd-2"></span> )</p>
+      </div>
+      <div style="text-align: center; width: 46%;">
+       <p style="margin: 0;">PIHAK PERTAMA,</p>
+       <br><br><br>
+       <p style="margin: 0; font-weight: bold; text-decoration: underline;">( <span id="ttd-1"></span> )</p>
+      </div>
+     </div>
+
+     <div id="p-kepsek-block" style="margin-top: 20px; text-align: center; font-size: 10.5pt;">
+      <p style="margin: 0;">Mengetahui,</p>
+      <p style="margin: 0;">Kepala SMP Negeri 8 Cikarang Utara</p>
+      <br><br><br>
+      <p style="margin: 0; font-weight: bold; text-decoration: underline;">HASANAH AISAH, M.Pd</p>
+      <p style="margin: 0; font-size: 9.5pt;">NIP. 196902031998022005</p>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <style id="dynamic-print-page-style">@page { size: A4 portrait; margin: 10mm; }</style>
   <style>
    @media print {
      body * { visibility: hidden !important; }
-     #print-area, #print-area * { visibility: visible !important; }
-     #print-area { position: absolute; left: 0; top: 0; width: 100%; display: block !important; background: white !important; }
-   }
+     body.printing-ba #print-area, body.printing-ba #print-area * { visibility: visible !important; }
+     body.printing-ba #print-area { position: absolute; left: 0; top: 0; width: 100%; display: block !important; background: #fff !important; }
+     body.printing-sementara #print-sementara-area, body.printing-sementara #print-sementara-area * { visibility: visible !important; }
+     body.printing-sementara #print-sementara-area { position: absolute; left: 0; top: 0; width: 100%; display: block !important; background: #fff !important; }
+     body.printing-laporan #print-laporan-area, body.printing-laporan #print-laporan-area * { visibility: visible !important; }
+     body.printing-laporan #print-laporan-area { position: absolute; left: 0; top: 0; width: 100%; display: block !important; background: #fff !important; }
+    }
   </style>
+
   <script>
     const DELETE_CODE = 'algian';
     const SB_STORAGE_URL = 'sarpras_sb_url';
     const SB_STORAGE_KEY = 'sarpras_sb_anon_key';
     const DEFAULT_SUPABASE_URL = 'https://xtlxkhpiosqulnehmixb.supabase.co';
     const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bHhraHBpb3NxdWxuZWhtaXhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTIxNTksImV4cCI6MjExMjQ4ODE1OX0.PwKSo-x0RpbJH_WGJA45fK9t8drIhiWOjWljVPnRmOI';
+
+    const KNOWN_CATEGORIES = ['Barang Modal', 'Habis Pakai', 'ATK', 'Persediaan', 'Non Inventaris', 'Hibah'];
+    const STOCK_TAB_KEYS = ['barangmodal', 'habispakai', 'atk', 'persediaan', 'noninventaris', 'hibah'];
+    const KATEGORI_BY_KEY = {
+      barangmodal: 'Barang Modal',
+      habispakai: 'Habis Pakai',
+      atk: 'ATK',
+      persediaan: 'Persediaan',
+      noninventaris: 'Non Inventaris',
+      hibah: 'Hibah'
+    };
 
     let supabaseClient = null;
     let cachedRecords = {};
@@ -760,6 +1267,9 @@
       barangmodal: 'barang',
       habispakai: 'barang',
       atk: 'barang',
+      persediaan: 'barang',
+      noninventaris: 'barang',
+      hibah: 'barang',
       peminjaman: 'peminjaman',
       pengembalian: 'pengembalian',
       penyerahan: 'penyerahan',
@@ -827,8 +1337,44 @@
           { name: 'tahun', label: 'Tahun Perolehan', type: 'text', placeholder: '2026' }
         ]
       },
+      persediaan: {
+        title: 'Barang Persediaan',
+        fields: [
+          { name: 'no', label: 'No', type: 'number' },
+          { name: 'kode', label: 'Kode Persediaan', type: 'text', placeholder: 'PSD001', required: true },
+          { name: 'nama', label: 'Nama Barang Persediaan', type: 'text', required: true },
+          { name: 'deskripsi', label: 'Keterangan / Spesifikasi', type: 'text' },
+          { name: 'satuan', label: 'Satuan', type: 'select', options: ['Unit', 'Set', 'Box', 'Pack', 'Buah', 'Pcs', 'Liter'], required: true },
+          { name: 'stok_awal', label: 'Jumlah Stok', type: 'number', required: true },
+          { name: 'tahun', label: 'Tahun Perolehan', type: 'text', placeholder: '2026' }
+        ]
+      },
+      noninventaris: {
+        title: 'Barang Non Inventaris',
+        fields: [
+          { name: 'no', label: 'No', type: 'number' },
+          { name: 'kode', label: 'Kode Non Inventaris', type: 'text', placeholder: 'NIN001', required: true },
+          { name: 'nama', label: 'Nama Barang Non Inventaris', type: 'text', required: true },
+          { name: 'deskripsi', label: 'Keterangan / Spesifikasi', type: 'text' },
+          { name: 'satuan', label: 'Satuan', type: 'select', options: ['Unit', 'Set', 'Box', 'Pack', 'Buah', 'Pcs'], required: true },
+          { name: 'stok_awal', label: 'Jumlah Stok', type: 'number', required: true },
+          { name: 'tahun', label: 'Tahun Perolehan', type: 'text', placeholder: '2026' }
+        ]
+      },
+      hibah: {
+        title: 'Barang Hibah',
+        fields: [
+          { name: 'no', label: 'No', type: 'number' },
+          { name: 'kode', label: 'Kode Hibah', type: 'text', placeholder: 'HBH001', required: true },
+          { name: 'nama', label: 'Nama Barang Hibah', type: 'text', required: true },
+          { name: 'deskripsi', label: 'Asal Hibah / Keterangan', type: 'text' },
+          { name: 'satuan', label: 'Satuan', type: 'select', options: ['Unit', 'Set', 'Box', 'Pack', 'Buah', 'Pcs'], required: true },
+          { name: 'stok_awal', label: 'Jumlah Stok', type: 'number', required: true },
+          { name: 'tahun', label: 'Tahun Perolehan', type: 'text', placeholder: '2026' }
+        ]
+      },
       realisasi: {
-        title: 'Realisasi Pemakaian (Habis Pakai / ATK)',
+        title: 'Realisasi Pemakaian Barang',
         fields: [
           { name: 'no_surat', label: 'No. Surat / Bukti Pakai', type: 'text', required: true },
           { name: 'nama_barang', label: 'Nama Barang', type: 'text', readonly: true, required: true },
@@ -843,7 +1389,8 @@
         fields: [
           { name: 'no', label: 'No', type: 'number' },
           { name: 'id_pinjam', label: 'ID Peminjaman', type: 'text', required: true },
-          { name: 'nama_barang', label: 'Barang Modal (Di Sarpras)', type: 'select-dynamic', sourceList: 'barangmodal_tersedia', required: true },
+          { name: 'kategori', label: 'Kategori Barang', type: 'select', options: ['Barang Modal', 'Habis Pakai', 'ATK', 'Persediaan', 'Non Inventaris', 'Hibah', 'Lainnya'], required: true },
+          { name: 'nama_barang', label: 'Pilih Barang (Sesuai Kategori)', type: 'select-dynamic', sourceList: 'barang_tersedia_by_kategori', required: true },
           { name: 'nama_peminjam', label: 'Nama Peminjam', type: 'select-dynamic', sourceList: 'pegawai', required: true },
           { name: 'pengurus_nama', label: 'Pengurus Barang / PKS Sarpras', type: 'select-dynamic', sourceList: 'pengurus', required: true },
           { name: 'tgl_pinjam', label: 'Tanggal Pinjam', type: 'date', required: true },
@@ -860,6 +1407,7 @@
           { name: 'nama_peminjam', label: 'Nama Peminjam', type: 'text', readonly: true, required: true },
           { name: 'nama_barang', label: 'Nama Barang', type: 'text', readonly: true, required: true },
           { name: 'jumlah_pinjam', label: 'Jumlah Pinjam', type: 'number', readonly: true },
+          { name: 'sisa_pinjam', label: 'Sisa Belum Kembali', type: 'number', readonly: true },
           { name: 'jumlah_kembali', label: 'Jumlah Dikembalikan', type: 'number', required: true },
           { name: 'kondisi_kembali', label: 'Kondisi Saat Kembali', type: 'select', options: ['Baik', 'Rusak Ringan', 'Rusak Berat'], required: true },
           { name: 'tgl_kembali', label: 'Tanggal Kembali', type: 'date', required: true }
@@ -870,7 +1418,8 @@
         fields: [
           { name: 'no', label: 'No', type: 'number' },
           { name: 'kode_log', label: 'Kode Log', type: 'text', required: true },
-          { name: 'nama_barang', label: 'Barang Modal (Di Sarpras)', type: 'select-dynamic', sourceList: 'barangmodal_tersedia', required: true },
+          { name: 'kategori', label: 'Kategori Barang', type: 'select', options: ['Barang Modal', 'Habis Pakai', 'ATK', 'Persediaan', 'Non Inventaris', 'Hibah', 'Lainnya'], required: true },
+          { name: 'nama_barang', label: 'Pilih Barang (Sesuai Kategori)', type: 'select-dynamic', sourceList: 'barang_tersedia_by_kategori', required: true },
           { name: 'nama_peminjam', label: 'Nama Pemakai / Guru', type: 'select-dynamic', sourceList: 'pegawai', required: true },
           { name: 'ruang_kelas', label: 'Ruang / Kelas', type: 'text', placeholder: 'Kelas 8.1 / Lab IPA', required: true },
           { name: 'keperluan', label: 'Keperluan / Mapel', type: 'text', placeholder: 'Jam ke-1 s.d. ke-2' },
@@ -885,7 +1434,8 @@
         fields: [
           { name: 'no', label: 'No', type: 'number' },
           { name: 'no_ba', label: 'Nomor Berita Acara', type: 'text', required: true },
-          { name: 'nama_barang', label: 'Barang Modal (Di Sarpras)', type: 'select-dynamic', sourceList: 'barangmodal_tersedia', required: true },
+          { name: 'kategori', label: 'Kategori Barang', type: 'select', options: ['Barang Modal', 'Habis Pakai', 'ATK', 'Persediaan', 'Non Inventaris', 'Hibah', 'Lainnya'], required: true },
+          { name: 'nama_barang', label: 'Pilih Barang (Sesuai Kategori)', type: 'select-dynamic', sourceList: 'barang_tersedia_by_kategori', required: true },
           { name: 'jumlah', label: 'Jumlah Diserahkan', type: 'number', required: true },
           { name: 'pihak_pertama_nama', label: 'Pihak Pertama (Pengurus / PKS Sarpras)', type: 'select-dynamic', sourceList: 'pengurus', required: true },
           { name: 'pihak_kedua_nama', label: 'Pihak Kedua (Penerima)', type: 'select-dynamic', sourceList: 'pegawai', required: true },
@@ -899,7 +1449,8 @@
         fields: [
           { name: 'no', label: 'No', type: 'number' },
           { name: 'id_laporan', label: 'ID Laporan', type: 'text', required: true },
-          { name: 'nama_barang', label: 'Nama Barang', type: 'select-dynamic', sourceList: 'barangmodal_all', required: true },
+          { name: 'kategori', label: 'Kategori Barang', type: 'select', options: ['Barang Modal', 'Habis Pakai', 'ATK', 'Persediaan', 'Non Inventaris', 'Hibah', 'Lainnya'], required: true },
+          { name: 'nama_barang', label: 'Pilih Barang (Sesuai Kategori)', type: 'select-dynamic', sourceList: 'barang_all_by_kategori', required: true },
           { name: 'ruang', label: 'Ruang / Lokasi', type: 'text', required: true },
           { name: 'jenis_kerusakan', label: 'Jenis Kerusakan', type: 'text', required: true },
           { name: 'status', label: 'Status', type: 'select', options: ['Menunggu', 'Sedang Diperbaiki', 'Selesai', 'Tidak Bisa Diperbaiki'], required: true }
@@ -1000,22 +1551,56 @@
       if (!pinRes.error) cachedRecords.peminjaman = pinRes.data || [];
     }
 
-    function getDynamicOptions(sourceList) {
+    function filterBarangByKategori(kategori, onlyAvailable = false) {
+      const items = cachedRecords.barang || [];
+      return items.filter(b => {
+        const kat = b.kategori || 'Barang Modal';
+        const matchKat = !kategori
+          ? true
+          : (kategori === 'Lainnya'
+            ? !KNOWN_CATEGORIES.includes(kat)
+            : kat === kategori);
+        const matchStok = onlyAvailable ? ((b.stok_sarpras ?? 0) > 0) : true;
+        return matchKat && matchStok;
+      });
+    }
+
+    function populateBarangSelect(form, kategori, onlyAvailable = false, selectedValue = '') {
+      const brgSelect = form?.querySelector('[name="nama_barang"]');
+      if (!brgSelect) return;
+      const filtered = filterBarangByKategori(kategori, onlyAvailable);
+      const placeholderText = !kategori
+        ? 'Pilih Kategori Barang terlebih dahulu'
+        : (filtered.length === 0 ? `Tidak ada barang ${onlyAvailable ? 'tersedia ' : ''}untuk kategori ${kategori}` : `Pilih Barang (${kategori})`);
+
+      brgSelect.innerHTML = `<option value="">${placeholderText}</option>` + filtered.map(b => {
+        const label = onlyAvailable
+          ? `${b.nama} — Di Sarpras: ${b.stok_sarpras ?? 0} ${b.satuan || ''}`
+          : `${b.nama} (${b.kategori || 'Barang Modal'})`;
+        return `<option value="${b.nama}" ${String(selectedValue) === String(b.nama) ? 'selected' : ''}>${label}</option>`;
+      }).join('');
+    }
+
+    function handleKategoriBarangChange(selectEl, onlyAvailable = false) {
+      const form = selectEl.closest('form');
+      if (!form) return;
+      populateBarangSelect(form, selectEl.value, onlyAvailable, '');
+    }
+
+    function getDynamicOptions(sourceList, selectedKategori = '') {
       if (sourceList === 'pegawai') {
         return (cachedRecords.pegawai || []).map(p => ({ value: p.nama, label: p.nama }));
       }
       if (sourceList === 'pengurus') {
         return (cachedRecords.pengurus || []).filter(p => p.aktif !== false).map(p => ({ value: p.nama, label: `${p.nama} (${p.jabatan || 'Sarpras'})` }));
       }
-      if (sourceList === 'barangmodal_tersedia') {
-        return (cachedRecords.barang || [])
-          .filter(b => b.kategori === 'Barang Modal' && (b.stok_sarpras ?? 0) > 0)
+      if (sourceList === 'barang_tersedia_by_kategori') {
+        return filterBarangByKategori(selectedKategori, true)
           .map(b => ({ value: b.nama, label: `${b.nama} — Di Sarpras: ${b.stok_sarpras} ${b.satuan || ''}` }));
       }
-      if (sourceList === 'barangmodal_all') {
-        return (cachedRecords.barang || [])
-          .filter(b => b.kategori === 'Barang Modal')
-          .map(b => ({ value: b.nama, label: b.nama }));
+      if (sourceList === 'barang_all_by_kategori') {
+        return filterBarangByKategori(selectedKategori, false)
+          .map(b => ({ value: b.nama, label: `${b.nama} (${b.kategori || 'Barang Modal'})` }));
       }
       if (sourceList === 'peminjaman_aktif') {
         return (cachedRecords.peminjaman || [])
@@ -1025,7 +1610,7 @@
       return [];
     }
 
-    function buildFieldInput(field, value = '') {
+    function buildFieldInput(field, value = '', selectedKategori = '', currentModalType = '') {
       const commonClass = "w-full px-4 py-2.5 border border-slate-600 bg-slate-700/50 text-slate-100 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none";
       const readonlyClass = field.readonly ? "bg-slate-800 text-slate-400 cursor-not-allowed" : "";
       const reqAttr = field.required ? 'required' : '';
@@ -1033,6 +1618,8 @@
       const phAttr = field.placeholder ? `placeholder="${field.placeholder}"` : '';
 
       if (field.type === 'select') {
+        const onlyAvail = ['peminjaman', 'peminjaman_sementara', 'penyerahan'].includes(currentModalType);
+        const onChange = field.name === 'kategori' ? `onchange="handleKategoriBarangChange(this, ${onlyAvail})"` : '';
         const optsHtml = (field.options || []).map(opt => {
           const optVal = typeof opt === 'object' ? opt.value : opt;
           const optLabel = typeof opt === 'object' ? opt.label : opt;
@@ -1040,7 +1627,7 @@
         }).join('');
         return `<div>
           <label class="block text-sm font-medium text-slate-300 mb-1.5">${field.label}</label>
-          <select name="${field.name}" class="${commonClass}" ${reqAttr}>
+          <select name="${field.name}" ${onChange} class="${commonClass}" ${reqAttr}>
             <option value="">Pilih ${field.label}</option>
             ${optsHtml}
           </select>
@@ -1048,7 +1635,7 @@
       }
 
       if (field.type === 'select-dynamic') {
-        const opts = getDynamicOptions(field.sourceList);
+        const opts = getDynamicOptions(field.sourceList, selectedKategori);
         const onChange = field.name === 'id_pinjam' ? 'onchange="handleIdPinjamChange(this)"' : '';
         const optsHtml = opts.map(o => `<option value="${o.value}" ${String(value) === String(o.value) ? 'selected' : ''}>${o.label}</option>`).join('');
         return `<div>
@@ -1068,11 +1655,31 @@
 
     function handleIdPinjamChange(selectEl) {
       const pin = (cachedRecords.peminjaman || []).find(p => p.id_pinjam === selectEl.value);
-      if (!pin) return;
       const form = selectEl.closest('form');
+      if (!form) return;
+
+      if (!pin) {
+        if (form.querySelector('[name="nama_peminjam"]')) form.querySelector('[name="nama_peminjam"]').value = '';
+        if (form.querySelector('[name="nama_barang"]')) form.querySelector('[name="nama_barang"]').value = '';
+        if (form.querySelector('[name="jumlah_pinjam"]')) form.querySelector('[name="jumlah_pinjam"]').value = '';
+        if (form.querySelector('[name="sisa_pinjam"]')) form.querySelector('[name="sisa_pinjam"]').value = '';
+        return;
+      }
+
+      const jmlPinjam = Number(pin.jumlah || 0);
+      const jmlSudahKembali = Number(pin.jumlah_kembali || 0);
+      const sisa = Math.max(0, jmlPinjam - jmlSudahKembali);
+
       if (form.querySelector('[name="nama_peminjam"]')) form.querySelector('[name="nama_peminjam"]').value = pin.nama_peminjam || '';
       if (form.querySelector('[name="nama_barang"]')) form.querySelector('[name="nama_barang"]').value = pin.nama_barang || '';
-      if (form.querySelector('[name="jumlah_pinjam"]')) form.querySelector('[name="jumlah_pinjam"]').value = pin.jumlah || 0;
+      if (form.querySelector('[name="jumlah_pinjam"]')) form.querySelector('[name="jumlah_pinjam"]').value = jmlPinjam;
+      if (form.querySelector('[name="sisa_pinjam"]')) form.querySelector('[name="sisa_pinjam"]').value = sisa;
+
+      const jmlKembaliInput = form.querySelector('[name="jumlah_kembali"]');
+      if (jmlKembaliInput) {
+        jmlKembaliInput.max = sisa > 0 ? sisa : '';
+        jmlKembaliInput.value = sisa > 0 ? sisa : 1;
+      }
     }
 
     async function openModal(type, recordId = null, preset = {}) {
@@ -1092,12 +1699,15 @@
       const nowTime = new Date().toTimeString().slice(0, 5);
       const pad = String(records.length + 1).padStart(3, '0');
 
+      const initialKategori = existing?.kategori ?? preset.kategori ?? 'Barang Modal';
+
       const modalForm = document.getElementById('modal-form');
       modalForm.innerHTML = config.fields.map(field => {
         let val = existing ? existing[field.name] : (preset[field.name] ?? '');
         if (!existing && val === '') {
           if (field.name === 'no') val = records.length + 1;
           if (field.name === 'aktif') val = 'true';
+          if (field.name === 'kategori' && ['peminjaman', 'peminjaman_sementara', 'penyerahan', 'barangrusak'].includes(type)) val = 'Barang Modal';
           if (field.name === 'id_pinjam') val = `PNJ${pad}`;
           if (field.name === 'id_kembali') val = `KMB${pad}`;
           if (field.name === 'kode_log') val = `LOG${pad}`;
@@ -1107,10 +1717,16 @@
           if (['tgl_pinjam', 'tgl_kembali', 'tanggal', 'tgl_serah'].includes(field.name)) val = today;
           if (field.name === 'jam_pinjam') val = nowTime;
           if (type === 'barangmodal' && field.name === 'stok_awal' && existing) val = existing.stok_total;
-          if ((type === 'habispakai' || type === 'atk') && field.name === 'stok_awal' && existing) val = existing.stok_sarpras;
+          if (['habispakai', 'atk', 'persediaan', 'noninventaris', 'hibah'].includes(type) && field.name === 'stok_awal' && existing) val = existing.stok_sarpras;
         }
-        return buildFieldInput(field, val);
+        return buildFieldInput(field, val, initialKategori, type);
       }).join('');
+
+      if (['peminjaman', 'peminjaman_sementara', 'penyerahan'].includes(type)) {
+        populateBarangSelect(modalForm, initialKategori, true, existing?.nama_barang || preset.nama_barang || '');
+      } else if (type === 'barangrusak') {
+        populateBarangSelect(modalForm, initialKategori, false, existing?.nama_barang || preset.nama_barang || '');
+      }
 
       document.getElementById('modal').classList.remove('hidden');
     }
@@ -1190,21 +1806,25 @@
             ? await client.from('pengurus_sarpras').update(payload).eq('id', editRecordId)
             : await client.from('pengurus_sarpras').insert([payload]);
           if (res.error) throw res.error;
-        } else if (['barangmodal', 'habispakai', 'atk'].includes(targetKey)) {
-          const kategoriMap = { barangmodal: 'Barang Modal', habispakai: 'Habis Pakai', atk: 'ATK' };
+        } else if (STOCK_TAB_KEYS.includes(targetKey)) {
+          const kategoriLabel = KATEGORI_BY_KEY[targetKey];
           const stokAwal = Number(formObj.stok_awal || 0);
+          const existingItem = isEdit ? (cachedRecords[targetKey] || []).find(r => r.id === editRecordId) : null;
+          const prevDipinjam = existingItem ? Number(existingItem.stok_dipinjam || 0) : 0;
+          const prevDiserahkan = existingItem ? Number(existingItem.stok_diserahkan || 0) : 0;
+
           const payload = {
             no: formObj.no ? Number(formObj.no) : null,
             kode: formObj.kode?.trim(),
             nama: formObj.nama?.trim(),
-            kategori: kategoriMap[targetKey],
+            kategori: kategoriLabel,
             deskripsi: formObj.deskripsi?.trim() || null,
             satuan: formObj.satuan,
             ruang: formObj.ruang?.trim() || (targetKey === 'barangmodal' ? 'Sarpras' : 'Gudang Sarpras'),
             stok_total: stokAwal,
-            stok_sarpras: stokAwal,
-            stok_dipinjam: 0,
-            stok_diserahkan: 0,
+            stok_sarpras: isEdit ? Math.max(0, stokAwal - prevDipinjam - prevDiserahkan) : stokAwal,
+            stok_dipinjam: prevDipinjam,
+            stok_diserahkan: prevDiserahkan,
             tahun: formObj.tahun?.trim() || null
           };
           const res = isEdit
@@ -1226,26 +1846,50 @@
           await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, totalDelta: -jml });
         } else if (targetKey === 'peminjaman') {
           const jml = Number(formObj.jumlah || 0);
+          const prevPin = isEdit ? (cachedRecords.peminjaman || []).find(r => r.id === editRecordId) : null;
+          const prevJml = prevPin ? Number(prevPin.jumlah || 0) : 0;
+          const prevKembali = prevPin ? Number(prevPin.jumlah_kembali || 0) : 0;
+
           const payload = {
             no: formObj.no ? Number(formObj.no) : null,
             id_pinjam: formObj.id_pinjam?.trim(),
             nama_barang: formObj.nama_barang,
-            kategori: 'Barang Modal',
+            kategori: formObj.kategori || 'Barang Modal',
             nama_peminjam: formObj.nama_peminjam,
             pengurus_nama: formObj.pengurus_nama,
             tgl_pinjam: formObj.tgl_pinjam,
             tgl_kembali_rencana: formObj.tgl_kembali_rencana || null,
             jumlah: jml,
-            jumlah_kembali: 0,
-            status: 'Dipinjam'
+            jumlah_kembali: isEdit ? prevKembali : 0,
+            status: isEdit ? (prevPin?.status || 'Dipinjam') : 'Dipinjam'
           };
           const res = isEdit
             ? await client.from('peminjaman').update(payload).eq('id', editRecordId)
             : await client.from('peminjaman').insert([payload]);
           if (res.error) throw res.error;
-          if (!isEdit) await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, dipinjamDelta: jml });
+
+          if (!isEdit) {
+            await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, dipinjamDelta: jml });
+          } else if (prevPin && prevPin.status !== 'Selesai') {
+            const deltaPinjam = jml - prevJml;
+            if (deltaPinjam !== 0) {
+              await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -deltaPinjam, dipinjamDelta: deltaPinjam });
+            }
+          }
         } else if (targetKey === 'pengembalian') {
           const jmlKembali = Number(formObj.jumlah_kembali || 0);
+          const pinRow = (cachedRecords.peminjaman || []).find(p => p.id_pinjam === formObj.id_pinjam);
+          const sisaPinjam = pinRow
+            ? Math.max(0, Number(pinRow.jumlah || 0) - Number(pinRow.jumlah_kembali || 0))
+            : null;
+
+          if (jmlKembali <= 0) {
+            throw new Error('Jumlah dikembalikan harus lebih dari 0.');
+          }
+          if (sisaPinjam !== null && sisaPinjam > 0 && jmlKembali > sisaPinjam) {
+            throw new Error(`Jumlah dikembalikan (${jmlKembali}) melebihi sisa pinjaman (${sisaPinjam}).`);
+          }
+
           const payload = {
             no: formObj.no ? Number(formObj.no) : null,
             id_kembali: formObj.id_kembali?.trim(),
@@ -1262,7 +1906,6 @@
 
           await adjustBarangStock(formObj.nama_barang, { sarprasDelta: jmlKembali, dipinjamDelta: -jmlKembali });
 
-          const pinRow = (cachedRecords.peminjaman || []).find(p => p.id_pinjam === formObj.id_pinjam);
           if (pinRow) {
             const totalKembaliBaru = (pinRow.jumlah_kembali || 0) + jmlKembali;
             const statusBaru = totalKembaliBaru >= (pinRow.jumlah || 0) ? 'Selesai' : 'Sebagian';
@@ -1273,7 +1916,7 @@
             await client.from('barang_rusak').insert([{
               id_laporan: `RSK-${Date.now().toString().slice(-4)}`,
               nama_barang: formObj.nama_barang,
-              kategori: 'Barang Modal',
+              kategori: pinRow?.kategori || 'Barang Modal',
               ruang: 'Sarpras',
               jenis_kerusakan: `Kondisi saat kembali: ${formObj.kondisi_kembali} (${jmlKembali} unit)`,
               status: 'Menunggu'
@@ -1281,11 +1924,14 @@
           }
         } else if (targetKey === 'peminjaman_sementara') {
           const jml = Number(formObj.jumlah || 1);
+          const prevSem = isEdit ? (cachedRecords.peminjaman_sementara || []).find(r => r.id === editRecordId) : null;
+          const prevJml = prevSem ? Number(prevSem.jumlah || 1) : 1;
+
           const payload = {
             no: formObj.no ? Number(formObj.no) : null,
             kode_log: formObj.kode_log?.trim(),
             nama_barang: formObj.nama_barang,
-            kategori: 'Barang Modal',
+            kategori: formObj.kategori || 'Barang Modal',
             nama_peminjam: formObj.nama_peminjam,
             ruang_kelas: formObj.ruang_kelas?.trim(),
             keperluan: formObj.keperluan?.trim() || null,
@@ -1293,19 +1939,32 @@
             jam_pinjam: formObj.jam_pinjam,
             jam_rencana_kembali: formObj.jam_rencana_kembali || null,
             jumlah: jml,
-            status: 'Dipakai'
+            status: isEdit ? (prevSem?.status || 'Dipakai') : 'Dipakai'
           };
-          const res = await client.from('peminjaman_sementara').insert([payload]);
+          const res = isEdit
+            ? await client.from('peminjaman_sementara').update(payload).eq('id', editRecordId)
+            : await client.from('peminjaman_sementara').insert([payload]);
           if (res.error) throw res.error;
-          await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, dipinjamDelta: jml });
+
+          if (!isEdit) {
+            await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, dipinjamDelta: jml });
+          } else if (prevSem && prevSem.status !== 'Selesai') {
+            const deltaPinjam = jml - prevJml;
+            if (deltaPinjam !== 0) {
+              await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -deltaPinjam, dipinjamDelta: deltaPinjam });
+            }
+          }
         } else if (targetKey === 'penyerahan') {
           const jml = Number(formObj.jumlah || 1);
+          const prevSerah = isEdit ? (cachedRecords.penyerahan || []).find(r => r.id === editRecordId) : null;
+          const prevJml = prevSerah ? Number(prevSerah.jumlah || 1) : 1;
           const pengurusObj = (cachedRecords.pengurus || []).find(p => p.nama === formObj.pihak_pertama_nama);
+
           const payload = {
             no: formObj.no ? Number(formObj.no) : null,
             no_ba: formObj.no_ba?.trim(),
             nama_barang: formObj.nama_barang,
-            kategori: 'Barang Modal',
+            kategori: formObj.kategori || 'Barang Modal',
             jumlah: jml,
             pihak_pertama_nama: formObj.pihak_pertama_nama,
             pihak_pertama_jabatan: pengurusObj?.jabatan || 'Pengurus Barang / PKS Sarpras',
@@ -1314,15 +1973,25 @@
             tgl_serah: formObj.tgl_serah,
             keterangan: formObj.keterangan?.trim() || null
           };
-          const res = await client.from('penyerahan').insert([payload]);
+          const res = isEdit
+            ? await client.from('penyerahan').update(payload).eq('id', editRecordId)
+            : await client.from('penyerahan').insert([payload]);
           if (res.error) throw res.error;
-          await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, diserahkanDelta: jml });
+
+          if (!isEdit) {
+            await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, diserahkanDelta: jml });
+          } else {
+            const deltaSerah = jml - prevJml;
+            if (deltaSerah !== 0) {
+              await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -deltaSerah, diserahkanDelta: deltaSerah });
+            }
+          }
         } else if (targetKey === 'barangrusak') {
           const payload = {
             no: formObj.no ? Number(formObj.no) : null,
             id_laporan: formObj.id_laporan?.trim(),
             nama_barang: formObj.nama_barang,
-            kategori: 'Barang Modal',
+            kategori: formObj.kategori || 'Barang Modal',
             ruang: formObj.ruang?.trim(),
             jenis_kerusakan: formObj.jenis_kerusakan?.trim(),
             status: formObj.status
@@ -1336,7 +2005,10 @@
         showToast(isEdit ? '✅ Data berhasil diperbarui!' : '✅ Data berhasil disimpan!', 'success');
         closeModal();
         await loadData(targetKey);
-        if (targetKey === 'realisasi') await loadData(formObj.kategori === 'ATK' ? 'atk' : 'habispakai');
+        if (targetKey === 'realisasi') {
+          const matchedKey = Object.keys(KATEGORI_BY_KEY).find(k => KATEGORI_BY_KEY[k] === formObj.kategori);
+          if (matchedKey) await loadData(matchedKey);
+        }
         updateStats();
       } catch (err) {
         showToast('❌ Gagal: ' + err.message, 'error');
@@ -1381,9 +2053,9 @@
       }
 
       let query = client.from(TABLES[key]).select('*');
-      if (key === 'barangmodal') query = query.eq('kategori', 'Barang Modal');
-      if (key === 'habispakai') query = query.eq('kategori', 'Habis Pakai');
-      if (key === 'atk') query = query.eq('kategori', 'ATK');
+      if (KATEGORI_BY_KEY[key]) {
+        query = query.eq('kategori', KATEGORI_BY_KEY[key]);
+      }
 
       const { data, error } = await query
         .order('no', { ascending: true, nullsFirst: false })
@@ -1452,8 +2124,8 @@
               <button onclick="initiateDelete('barangmodal', '${r.id}')" class="text-red-400">🗑️</button>
             </td>
           </tr>`).join('');
-      } else if (key === 'habispakai' || key === 'atk') {
-        const kategoriLabel = key === 'atk' ? 'ATK' : 'Habis Pakai';
+      } else if (['habispakai', 'atk', 'persediaan', 'noninventaris', 'hibah'].includes(key)) {
+        const kategoriLabel = KATEGORI_BY_KEY[key];
         tbody.innerHTML = records.map((r, i) => `
           <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
             <td class="px-4 py-3 text-sm text-slate-300">${r.no ?? i + 1}</td>
@@ -1536,6 +2208,26 @@
               <button onclick="initiateDelete('barangrusak', '${r.id}')" class="text-red-400">🗑️</button>
             </td>
           </tr>`).join('');
+      } else if (key === 'peminjaman_sementara') {
+        tbody.innerHTML = records.map((r, i) => {
+          const isDipakai = r.status !== 'Selesai';
+          const jamRange = `${(r.jam_pinjam || '-').slice(0, 5)}${r.jam_rencana_kembali ? ' - ' + (r.jam_rencana_kembali || '').slice(0, 5) : ''}${r.jam_kembali_aktual ? ' (Kembali: ' + (r.jam_kembali_aktual || '').slice(0, 5) + ')' : ''}`;
+          return `
+            <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
+              <td class="px-4 py-3 text-xs font-mono text-cyan-300">${r.kode_log || ('LOG-' + (i + 1))}</td>
+              <td class="px-4 py-3 text-slate-200 font-medium">${r.nama_barang || '-'} ${r.kategori ? `<span class="text-xs text-slate-400">(${r.kategori})</span>` : ''}</td>
+              <td class="px-4 py-3 text-slate-300">${r.nama_peminjam || '-'}</td>
+              <td class="px-4 py-3 text-slate-300">${r.ruang_kelas || '-'}</td>
+              <td class="px-4 py-3 text-xs text-slate-300"><div>${r.tanggal || '-'}</div><div class="text-cyan-300">${jamRange}</div></td>
+              <td class="px-4 py-3 text-slate-200 font-semibold">${r.jumlah ?? 1}</td>
+              <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs ${isDipakai ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${r.status || 'Dipakai'}</span></td>
+              <td class="px-4 py-3 flex items-center gap-2">
+                ${isDipakai ? `<button onclick="selesaikanPeminjamanSementara('${r.id}')" class="px-2 py-1 text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 rounded border border-emerald-500/40" title="Tandai Selesai / Kembali">✅ Kembali</button>` : ''}
+                <button onclick="requestEdit('peminjaman_sementara', '${r.id}')" class="text-blue-400 hover:text-blue-300" title="Edit">📝</button>
+                <button onclick="initiateDelete('peminjaman_sementara', '${r.id}')" class="text-red-400 hover:text-red-300" title="Hapus">🗑️</button>
+              </td>
+            </tr>`;
+        }).join('');
       }
     }
 
@@ -1568,10 +2260,37 @@
       if (!client) return;
 
       const targetKey = deleteTargetKey;
-      const { error } = await client.from(TABLES[targetKey]).delete().eq('id', deleteTargetId);
+      const targetId = deleteTargetId;
+      const existingRow = (cachedRecords[targetKey] || []).find(r => String(r.id) === String(targetId));
+
+      const { error } = await client.from(TABLES[targetKey]).delete().eq('id', targetId);
       if (error) {
         showToast('❌ Gagal menghapus: ' + error.message, 'error');
         return;
+      }
+
+      if (existingRow) {
+        if (targetKey === 'peminjaman' && existingRow.status !== 'Selesai') {
+          const sisa = Math.max(0, Number(existingRow.jumlah || 0) - Number(existingRow.jumlah_kembali || 0));
+          if (sisa > 0 && existingRow.nama_barang) {
+            await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: sisa, dipinjamDelta: -sisa });
+          }
+        } else if (targetKey === 'peminjaman_sementara' && existingRow.status !== 'Selesai') {
+          const jml = Number(existingRow.jumlah || 1);
+          if (jml > 0 && existingRow.nama_barang) {
+            await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: jml, dipinjamDelta: -jml });
+          }
+        } else if (targetKey === 'penyerahan') {
+          const jml = Number(existingRow.jumlah || 1);
+          if (jml > 0 && existingRow.nama_barang) {
+            await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: jml, diserahkanDelta: -jml });
+          }
+        } else if (targetKey === 'realisasi') {
+          const jml = Number(existingRow.jumlah || 0);
+          if (jml > 0 && existingRow.nama_barang) {
+            await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: jml, totalDelta: jml });
+          }
+        }
       }
 
       showToast('✅ Data berhasil dihapus', 'success');
@@ -1604,10 +2323,14 @@
         barangmodal: 'Barang Modal',
         habispakai: 'Barang Habis Pakai',
         atk: 'Alat Tulis Kantor (ATK)',
+        persediaan: 'Barang Persediaan',
+        noninventaris: 'Barang Non Inventaris',
+        hibah: 'Barang Hibah',
         peminjaman: 'Peminjaman & Pemakaian Harian',
         pengembalian: 'Pengembalian Reguler',
         penyerahan: 'Penyerahan Barang',
-        barangrusak: 'Barang Rusak'
+        barangrusak: 'Barang Rusak',
+        laporan: 'Laporan Lengkap Sarpras'
       };
       document.getElementById('page-title').textContent = titles[tabName] || tabName;
 
@@ -1619,6 +2342,8 @@
       } else if (tabName === 'peminjaman') {
         loadData('peminjaman');
         loadData('peminjaman_sementara');
+      } else if (tabName === 'laporan') {
+        loadAllLaporanData();
       } else {
         loadData(tabName);
       }
@@ -1641,7 +2366,15 @@
       if (!pengRes.error) document.getElementById('stat-pengurus').textContent = pengRes.count ?? 0;
       if (!rskRes.error) document.getElementById('stat-rusak').textContent = rskRes.count ?? 0;
 
-      let totalSarpras = 0, modalSarpras = 0, hbpSarpras = 0, atkSarpras = 0;
+      let totalSarpras = 0;
+      const perKategoriSarpras = {
+        'Barang Modal': 0,
+        'Habis Pakai': 0,
+        'ATK': 0,
+        'Persediaan': 0,
+        'Non Inventaris': 0,
+        'Hibah': 0
+      };
       let totalDipinjam = 0, totalDiserahkan = 0;
 
       if (!brgRes.error && Array.isArray(brgRes.data)) {
@@ -1653,9 +2386,10 @@
           totalDipinjam += p;
           totalDiserahkan += d;
 
-          if (b.kategori === 'Barang Modal') modalSarpras += s;
-          else if (b.kategori === 'Habis Pakai') hbpSarpras += s;
-          else if (b.kategori === 'ATK') atkSarpras += s;
+          const kat = b.kategori || 'Barang Modal';
+          if (Object.prototype.hasOwnProperty.call(perKategoriSarpras, kat)) {
+            perKategoriSarpras[kat] += s;
+          }
         }
       }
 
@@ -1670,7 +2404,7 @@
       document.getElementById('stat-peminjaman-detail').textContent = `Reguler: ${sisaPinjamReguler} • Sementara: ${jmlSementaraAktif}`;
 
       document.getElementById('pos-sarpras').textContent = totalSarpras;
-      document.getElementById('pos-sarpras-sub').textContent = `Modal: ${modalSarpras} • Habis Pakai: ${hbpSarpras} • ATK: ${atkSarpras}`;
+      document.getElementById('pos-sarpras-sub').textContent = `Modal: ${perKategoriSarpras['Barang Modal']} • Habis Pakai: ${perKategoriSarpras['Habis Pakai']} • ATK: ${perKategoriSarpras['ATK']} • Persediaan: ${perKategoriSarpras['Persediaan']} • Non Inventaris: ${perKategoriSarpras['Non Inventaris']} • Hibah: ${perKategoriSarpras['Hibah']}`;
       document.getElementById('pos-dipinjam').textContent = totalDipinjam;
       document.getElementById('pos-diserahkan').textContent = totalDiserahkan;
 
@@ -1705,8 +2439,34 @@
     document.addEventListener('DOMContentLoaded', () => {
       initSupabaseClient();
     });
+
     let pendingBAData = null;
     let baPhotoDataUrl = '';
+
+    function getDefaultBANumber(type, row) {
+      if (!row) return '-';
+      if (type === 'penyerahan') return row.no_ba || '-';
+      if (type === 'peminjaman') return row.id_pinjam || '-';
+      if (type === 'pengembalian') return row.id_kembali || '-';
+      if (type === 'realisasi') return row.no_surat || '-';
+      return '-';
+    }
+
+    function handleBANumberModeChange() {
+      const modeEl = document.getElementById('ba-number-mode');
+      const numEl = document.getElementById('ba-custom-number');
+      if (!modeEl || !numEl || !pendingBAData) return;
+
+      if (modeEl.value === 'id') {
+        numEl.value = getDefaultBANumber(pendingBAData.type, pendingBAData.row);
+        numEl.readOnly = true;
+        numEl.className = 'w-full px-3.5 py-2 bg-slate-800 border border-slate-600 text-slate-300 rounded-lg text-sm outline-none cursor-not-allowed';
+      } else {
+        numEl.readOnly = false;
+        numEl.className = 'w-full px-3.5 py-2 bg-slate-700/50 border border-teal-500 text-white rounded-lg text-sm outline-none focus:ring-2 focus:ring-teal-500';
+        numEl.focus();
+      }
+    }
 
     function openBAPreview(type, recordId) {
       const list = cachedRecords[type] || [];
@@ -1715,6 +2475,12 @@
 
       pendingBAData = { type, row };
       baPhotoDataUrl = '';
+
+      document.getElementById('ba-number-mode').value = 'id';
+      document.getElementById('ba-include-kepsek').value = 'yes';
+      document.getElementById('ba-custom-number').value = getDefaultBANumber(type, row);
+      handleBANumberModeChange();
+
       document.getElementById('ba-photo-title').value = type === 'penyerahan' ? 'Gambar BA Penyerahan' : '';
       document.getElementById('ba-photo-file').value = '';
       document.getElementById('ba-photo-preview-box').classList.add('hidden');
@@ -1746,18 +2512,32 @@
       document.getElementById('ba-photo-preview-box').classList.add('hidden');
     }
 
+    function parseLocalDate(dateStr) {
+      if (!dateStr) return null;
+      if (dateStr instanceof Date) return isNaN(dateStr.getTime()) ? null : dateStr;
+      const str = String(dateStr).trim();
+      const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(str);
+      if (match) {
+        const year = Number(match[1]);
+        const month = Number(match[2]) - 1;
+        const day = Number(match[3]);
+        const d = new Date(year, month, day);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      const d = new Date(str);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
     function formatTanggalIndo(dateStr) {
-      if (!dateStr) return '-';
-      const d = new Date(dateStr);
-      if (isNaN(d.getTime())) return dateStr;
+      const d = parseLocalDate(dateStr);
+      if (!d) return dateStr || '-';
       const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
       return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
     }
 
     function getNamaHari(dateStr) {
-      if (!dateStr) return '-';
-      const d = new Date(dateStr);
-      if (isNaN(d.getTime())) return '-';
+      const d = parseLocalDate(dateStr);
+      if (!d) return '-';
       const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
       return hari[d.getDay()];
     }
@@ -1769,11 +2549,15 @@
       const defaultPihak1 = pengurusAktif?.nama || 'Pengurus Barang / PKS Sarpras';
       const defaultJab1 = pengurusAktif?.jabatan || 'Pengurus Barang / PKS Sarpras';
 
-      let nomor = '-', tglRaw = '', pihak1 = defaultPihak1, jab1 = defaultJab1, pihak2 = '-', unit2 = 'SMP Negeri 8 Cikarang Utara', barang = '-', jumlah = '-', status = '-', judul = 'BERITA ACARA', ket = '';
+      const modeNomor = document.getElementById('ba-number-mode')?.value || 'id';
+      const inputNomor = (document.getElementById('ba-custom-number')?.value || '').trim();
+      const includeKepsek = (document.getElementById('ba-include-kepsek')?.value || 'yes') === 'yes';
+
+      let nomor = getDefaultBANumber(type, row);
+      let tglRaw = '', pihak1 = defaultPihak1, jab1 = defaultJab1, pihak2 = '-', unit2 = 'SMP Negeri 8 Cikarang Utara', barang = '-', jumlah = '-', status = '-', judul = 'BERITA ACARA', ket = '';
 
       if (type === 'penyerahan') {
         judul = 'BERITA ACARA PENYERAHAN BARANG';
-        nomor = row.no_ba;
         tglRaw = row.tgl_serah;
         pihak1 = row.pihak_pertama_nama || defaultPihak1;
         jab1 = row.pihak_pertama_jabatan || defaultJab1;
@@ -1781,21 +2565,19 @@
         unit2 = row.pihak_kedua_unit || unit2;
         barang = row.nama_barang;
         jumlah = row.jumlah;
-        status = 'Diserahkan';
+        status = `Diserahkan${row.kategori ? ' (' + row.kategori + ')' : ''}`;
         ket = 'PIHAK PERTAMA menyerahkan kepada PIHAK KEDUA, dan PIHAK KEDUA menyatakan telah menerima barang dari PIHAK PERTAMA dengan rincian sebagai berikut:';
       } else if (type === 'peminjaman') {
         judul = 'BERITA ACARA PEMINJAMAN BARANG';
-        nomor = row.id_pinjam;
         tglRaw = row.tgl_pinjam;
         pihak1 = row.pengurus_nama || defaultPihak1;
         pihak2 = row.nama_peminjam;
         barang = row.nama_barang;
         jumlah = row.jumlah;
-        status = row.status || 'Dipinjam';
+        status = `${row.status || 'Dipinjam'}${row.kategori ? ' (' + row.kategori + ')' : ''}`;
         ket = 'PIHAK PERTAMA meminjamkan kepada PIHAK KEDUA barang dengan rincian sebagai berikut untuk digunakan sesuai ketentuan:';
       } else if (type === 'pengembalian') {
         judul = 'BERITA ACARA PENGEMBALIAN BARANG';
-        nomor = row.id_kembali;
         tglRaw = row.tgl_kembali;
         pihak1 = row.nama_peminjam;
         jab1 = 'Pihak Yang Mengembalikan';
@@ -1807,7 +2589,6 @@
         ket = 'PIHAK PERTAMA mengembalikan kepada PIHAK KEDUA barang pinjaman dengan rincian sebagai berikut:';
       } else if (type === 'realisasi') {
         judul = `BERITA ACARA PEMAKAIAN BARANG (${(row.kategori || 'HABIS PAKAI').toUpperCase()})`;
-        nomor = row.no_surat;
         tglRaw = row.tanggal;
         pihak1 = defaultPihak1;
         jab1 = defaultJab1;
@@ -1817,6 +2598,10 @@
         jumlah = row.jumlah;
         status = `Digunakan (${row.kategori || 'Habis Pakai'})`;
         ket = 'PIHAK PERTAMA telah menyerahkan/merealisasikan kepada PIHAK KEDUA barang untuk keperluan operasional/pembelajaran dengan rincian sebagai berikut:';
+      }
+
+      if (modeNomor === 'custom' && inputNomor) {
+        nomor = inputNomor;
       }
 
       document.getElementById('p-judul-ba').textContent = judul;
@@ -1834,6 +2619,11 @@
       document.getElementById('ttd-1').textContent = pihak1 || '-';
       document.getElementById('ttd-2').textContent = pihak2 || '-';
 
+      const kepsekEl = document.getElementById('p-kepsek-block');
+      if (kepsekEl) {
+        kepsekEl.style.display = includeKepsek ? 'block' : 'none';
+      }
+
       const photoSection = document.getElementById('print-photo-section');
       const photoTitleEl = document.getElementById('print-photo-title');
       const photoImgEl = document.getElementById('print-photo-img');
@@ -1849,14 +2639,503 @@
       }
 
       closeBAPreview();
-      setTimeout(() => window.print(), 200);
+      triggerPrintWithMode('printing-ba', 'portrait');
     }
+
     document.addEventListener('input', (e) => {
       if (e.target && e.target.id === 'ba-photo-title' && baPhotoDataUrl) {
         const cap = document.getElementById('ba-photo-caption-preview');
         if (cap) cap.textContent = e.target.value.trim() || 'Lampiran Gambar';
       }
     });
+
+    let printModeResetTimer = null;
+
+    function setPrintOrientation(orientation = 'portrait') {
+      const styleTag = document.getElementById('dynamic-print-page-style');
+      if (styleTag) {
+        styleTag.textContent = `@page { size: A4 ${orientation}; margin: 10mm; }`;
+      }
+    }
+
+    function triggerPrintWithMode(modeClass, orientation = 'portrait') {
+      setPrintOrientation(orientation);
+      document.body.classList.remove('printing-ba', 'printing-sementara', 'printing-laporan');
+      document.body.classList.add(modeClass);
+
+      if (printModeResetTimer) clearTimeout(printModeResetTimer);
+      const cleanup = () => {
+        document.body.classList.remove('printing-ba', 'printing-sementara', 'printing-laporan');
+        setPrintOrientation('portrait');
+      };
+      window.addEventListener('afterprint', cleanup, { once: true });
+      printModeResetTimer = setTimeout(cleanup, 1500);
+
+      setTimeout(() => window.print(), 200);
+    }
+
+    function openPrintSementaraModal() {
+      document.getElementById('sementara-print-modal')?.classList.remove('hidden');
+    }
+
+    function closePrintSementaraModal() {
+      document.getElementById('sementara-print-modal')?.classList.add('hidden');
+    }
+
+    function executePrintSementara() {
+      const orientation = document.getElementById('sem-print-orientation')?.value || 'landscape';
+      const filterStatus = document.getElementById('sem-print-filter')?.value || 'all';
+      const includeKepsek = (document.getElementById('sem-include-kepsek')?.value || 'yes') === 'yes';
+
+      const allRows = cachedRecords.peminjaman_sementara || [];
+      const rows = filterStatus === 'all' ? allRows : allRows.filter(r => (r.status || 'Dipakai') === filterStatus);
+
+      const tbody = document.getElementById('sem-print-tbody');
+      if (tbody) {
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="10" style="border: 1px solid #000; padding: 10px; text-align: center; font-style: italic;">Tidak ada data peminjaman sementara sesuai filter.</td></tr>`;
+        } else {
+          tbody.innerHTML = rows.map((r, idx) => {
+            const jamRange = `${(r.jam_pinjam || '-').slice(0, 5)}${r.jam_rencana_kembali ? ' - ' + (r.jam_rencana_kembali || '').slice(0, 5) : ''}${r.jam_kembali_aktual ? ' / Kembali: ' + (r.jam_kembali_aktual || '').slice(0, 5) : ''}`;
+            return `
+              <tr>
+                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${idx + 1}</td>
+                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.kode_log || '-'}</td>
+                <td style="border: 1px solid #000; padding: 6px 5px;">${r.nama_barang || '-'}</td>
+                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.kategori || 'Barang Modal'}</td>
+                <td style="border: 1px solid #000; padding: 6px 5px;">${r.nama_peminjam || '-'}</td>
+                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.ruang_kelas || '-'}</td>
+                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.tanggal || '-'}<br>${jamRange}</td>
+                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.jumlah ?? 1}</td>
+                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.status || 'Dipakai'}</td>
+                <td style="border: 1px solid #000; padding: 14px 5px; text-align: center;"></td>
+              </tr>`;
+          }).join('');
+        }
+      }
+
+      const pengurusAktif = (cachedRecords.pengurus || []).find(p => p.aktif !== false);
+      const ttdPengurus = document.getElementById('sem-ttd-pengurus');
+      if (ttdPengurus) ttdPengurus.textContent = pengurusAktif?.nama || 'Pengurus Barang / PKS Sarpras';
+
+      const subEl = document.getElementById('sem-p-subtitle');
+      if (subEl) subEl.textContent = `Dicetak pada: ${formatTanggalIndo(new Date().toISOString().split('T')[0])} • Total: ${rows.length} baris`;
+
+      const kepsekEl = document.getElementById('sem-kepsek-block');
+      if (kepsekEl) kepsekEl.style.display = includeKepsek ? 'block' : 'none';
+
+      closePrintSementaraModal();
+      triggerPrintWithMode('printing-sementara', orientation);
+    }
+
+    async function loadAllLaporanData() {
+      const client = supabaseClient || initSupabaseClient();
+      if (!client) {
+        showToast('⚠️ Silakan isi Koneksi Supabase terlebih dahulu', 'error');
+        return;
+      }
+
+      const badge = document.getElementById('lap-summary-badge');
+      if (badge) badge.textContent = 'Memuat data laporan...';
+
+      const [brgRes, pinRes, semRes, kmbRes, serRes, realRes, rskRes, pengRes] = await Promise.all([
+        client.from('barang').select('*').order('no', { ascending: true, nullsFirst: false }).order('nama'),
+        client.from('peminjaman').select('*').order('tgl_pinjam', { ascending: false }),
+        client.from('peminjaman_sementara').select('*').order('tanggal', { ascending: false }),
+        client.from('pengembalian').select('*').order('tgl_kembali', { ascending: false }),
+        client.from('penyerahan').select('*').order('tgl_serah', { ascending: false }),
+        client.from('realisasi').select('*').order('tanggal', { ascending: false }),
+        client.from('barang_rusak').select('*').order('id_laporan', { ascending: false }),
+        client.from('pengurus_sarpras').select('*').order('nama')
+      ]);
+
+      if (!brgRes.error) cachedRecords.barang = brgRes.data || [];
+      if (!pinRes.error) cachedRecords.peminjaman = pinRes.data || [];
+      if (!semRes.error) cachedRecords.peminjaman_sementara = semRes.data || [];
+      if (!kmbRes.error) cachedRecords.pengembalian = kmbRes.data || [];
+      if (!serRes.error) cachedRecords.penyerahan = serRes.data || [];
+      if (!realRes.error) cachedRecords.realisasi = realRes.data || [];
+      if (!rskRes.error) cachedRecords.barangrusak = rskRes.data || [];
+      if (!pengRes.error) cachedRecords.pengurus = pengRes.data || [];
+
+      renderAllLaporanSections();
+    }
+
+    function matchesLaporanKeyword(row, kw) {
+      if (!kw) return true;
+      return Object.values(row || {}).some(v => String(v ?? '').toLowerCase().includes(kw));
+    }
+
+    function computeRekapBarangRows(kw = '') {
+      const barangList = cachedRecords.barang || [];
+      const realisasiList = cachedRecords.realisasi || [];
+
+      const dipakaiMap = {};
+      for (const r of realisasiList) {
+        const key = String(r.nama_barang || '').trim().toLowerCase();
+        if (!key) continue;
+        dipakaiMap[key] = (dipakaiMap[key] || 0) + Number(r.jumlah || 0);
+      }
+
+      return barangList
+        .map((b, idx) => {
+          const sarpras = Number(b.stok_sarpras ?? 0);
+          const dipinjam = Number(b.stok_dipinjam ?? 0);
+          const diserahkan = Number(b.stok_diserahkan ?? 0);
+          const key = String(b.nama || '').trim().toLowerCase();
+          const habisTerpakai = Number(dipakaiMap[key] || 0);
+          const totalAwal = Number(b.stok_total ?? (sarpras + dipinjam + diserahkan + habisTerpakai));
+          return {
+            no: b.no ?? idx + 1,
+            kode: b.kode || '-',
+            nama: b.nama || '-',
+            kategori: b.kategori || 'Barang Modal',
+            satuan: b.satuan || '',
+            sarpras,
+            dipinjam,
+            diserahkan,
+            habisTerpakai,
+            totalAwal
+          };
+        })
+        .filter(item => matchesLaporanKeyword(item, kw));
+    }
+
+    function renderAllLaporanSections() {
+      const kw = (document.getElementById('lap-search')?.value || '').toLowerCase().trim();
+      const rekapRows = computeRekapBarangRows(kw);
+      const pinRows = (cachedRecords.peminjaman || []).filter(r => matchesLaporanKeyword(r, kw));
+      const semRows = (cachedRecords.peminjaman_sementara || []).filter(r => matchesLaporanKeyword(r, kw));
+      const kmbRows = (cachedRecords.pengembalian || []).filter(r => matchesLaporanKeyword(r, kw));
+      const serRows = (cachedRecords.penyerahan || []).filter(r => matchesLaporanKeyword(r, kw));
+      const realRows = (cachedRecords.realisasi || []).filter(r => matchesLaporanKeyword(r, kw));
+      const rskRows = (cachedRecords.barangrusak || []).filter(r => matchesLaporanKeyword(r, kw));
+
+      const badge = document.getElementById('lap-summary-badge');
+      if (badge) {
+        badge.textContent = `${rekapRows.length} Barang • ${pinRows.length + semRows.length} Pinjam • ${serRows.length} Serah • ${realRows.length} Pakai • ${rskRows.length} Rusak`;
+      }
+
+      const tbodyRekap = document.getElementById('lap-tbody-rekap');
+      if (tbodyRekap) {
+        tbodyRekap.innerHTML = rekapRows.length === 0
+          ? `<tr><td colspan="9" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data barang</td></tr>`
+          : rekapRows.map((r, i) => `
+            <tr class="hover:bg-slate-700/20">
+              <td class="px-3 py-2 text-slate-300">${r.no ?? i + 1}</td>
+              <td class="px-3 py-2 font-mono text-emerald-300">${r.kode}</td>
+              <td class="px-3 py-2 text-slate-100 font-medium">${r.nama}</td>
+              <td class="px-3 py-2 text-slate-300">${r.kategori}</td>
+              <td class="px-3 py-2 text-center font-bold text-emerald-400">${r.sarpras}</td>
+              <td class="px-3 py-2 text-center font-semibold text-amber-400">${r.dipinjam}</td>
+              <td class="px-3 py-2 text-center font-semibold text-purple-400">${r.diserahkan}</td>
+              <td class="px-3 py-2 text-center font-semibold text-rose-400">${r.habisTerpakai}</td>
+              <td class="px-3 py-2 text-center text-slate-200">${r.totalAwal} ${r.satuan}</td>
+            </tr>`).join('');
+      }
+
+      const tbodyPin = document.getElementById('lap-tbody-peminjaman');
+      if (tbodyPin) {
+        tbodyPin.innerHTML = pinRows.length === 0
+          ? `<tr><td colspan="8" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data peminjaman reguler</td></tr>`
+          : pinRows.map(r => {
+            const jml = Number(r.jumlah || 0);
+            const kmb = Number(r.jumlah_kembali || 0);
+            const sisa = Math.max(0, jml - kmb);
+            return `
+              <tr class="hover:bg-slate-700/20">
+                <td class="px-3 py-2 font-mono text-amber-300">${r.id_pinjam || '-'}</td>
+                <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
+                <td class="px-3 py-2 text-slate-300">${r.kategori || 'Barang Modal'}</td>
+                <td class="px-3 py-2 text-slate-200 font-medium">${r.nama_peminjam || '-'}</td>
+                <td class="px-3 py-2 text-slate-300">${r.pengurus_nama || '-'}</td>
+                <td class="px-3 py-2 text-slate-300">${r.tgl_pinjam || '-'}</td>
+                <td class="px-3 py-2 text-center text-slate-200">${jml} / ${kmb} / <strong class="text-amber-300">${sisa}</strong></td>
+                <td class="px-3 py-2 text-center text-amber-300">${r.status || 'Dipinjam'}</td>
+              </tr>`;
+          }).join('');
+      }
+
+      const tbodySem = document.getElementById('lap-tbody-sementara');
+      if (tbodySem) {
+        tbodySem.innerHTML = semRows.length === 0
+          ? `<tr><td colspan="8" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data peminjaman sementara</td></tr>`
+          : semRows.map(r => {
+            const jamRange = `${(r.jam_pinjam || '-').slice(0, 5)}${r.jam_rencana_kembali ? ' - ' + (r.jam_rencana_kembali || '').slice(0, 5) : ''}`;
+            return `
+              <tr class="hover:bg-slate-700/20">
+                <td class="px-3 py-2 font-mono text-cyan-300">${r.kode_log || '-'}</td>
+                <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
+                <td class="px-3 py-2 text-slate-300">${r.kategori || 'Barang Modal'}</td>
+                <td class="px-3 py-2 text-slate-200 font-medium">${r.nama_peminjam || '-'}</td>
+                <td class="px-3 py-2 text-slate-300">${r.ruang_kelas || '-'}</td>
+                <td class="px-3 py-2 text-slate-300">${r.tanggal || '-'} (${jamRange})</td>
+                <td class="px-3 py-2 text-center font-semibold text-cyan-300">${r.jumlah ?? 1}</td>
+                <td class="px-3 py-2 text-center text-cyan-300">${r.status || 'Dipakai'}</td>
+              </tr>`;
+          }).join('');
+      }
+
+      const tbodyKmb = document.getElementById('lap-tbody-pengembalian');
+      if (tbodyKmb) {
+        tbodyKmb.innerHTML = kmbRows.length === 0
+          ? `<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data pengembalian</td></tr>`
+          : kmbRows.map(r => `
+            <tr class="hover:bg-slate-700/20">
+              <td class="px-3 py-2 font-mono text-teal-300">${r.id_kembali || '-'}</td>
+              <td class="px-3 py-2 font-mono text-slate-300">${r.id_pinjam || '-'}</td>
+              <td class="px-3 py-2 text-slate-200 font-medium">${r.nama_peminjam || '-'}</td>
+              <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
+              <td class="px-3 py-2 text-center font-semibold text-emerald-400">${r.jumlah_kembali || 0}</td>
+              <td class="px-3 py-2 text-slate-300">${r.kondisi_kembali || 'Baik'}</td>
+              <td class="px-3 py-2 text-slate-300">${r.tgl_kembali || '-'}</td>
+            </tr>`).join('');
+      }
+
+      const tbodySer = document.getElementById('lap-tbody-penyerahan');
+      if (tbodySer) {
+        tbodySer.innerHTML = serRows.length === 0
+          ? `<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data penyerahan</td></tr>`
+          : serRows.map(r => `
+            <tr class="hover:bg-slate-700/20">
+              <td class="px-3 py-2 font-mono text-purple-300">${r.no_ba || '-'}</td>
+              <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
+              <td class="px-3 py-2 text-slate-300">${r.kategori || 'Barang Modal'}</td>
+              <td class="px-3 py-2 text-center font-semibold text-purple-300">${r.jumlah || 1}</td>
+              <td class="px-3 py-2 text-slate-300">${r.pihak_pertama_nama || '-'}</td>
+              <td class="px-3 py-2 text-slate-200 font-medium">${r.pihak_kedua_nama || '-'}</td>
+              <td class="px-3 py-2 text-slate-300">${r.tgl_serah || '-'}</td>
+            </tr>`).join('');
+      }
+
+      const tbodyReal = document.getElementById('lap-tbody-realisasi');
+      if (tbodyReal) {
+        tbodyReal.innerHTML = realRows.length === 0
+          ? `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data realisasi pemakaian</td></tr>`
+          : realRows.map(r => `
+            <tr class="hover:bg-slate-700/20">
+              <td class="px-3 py-2 font-mono text-emerald-300">${r.no_surat || '-'}</td>
+              <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
+              <td class="px-3 py-2 text-slate-300">${r.kategori || 'Habis Pakai'}</td>
+              <td class="px-3 py-2 text-center font-bold text-rose-400">${r.jumlah || 0}</td>
+              <td class="px-3 py-2 text-slate-200 font-medium">${r.nama_pemakai || '-'}</td>
+              <td class="px-3 py-2 text-slate-300">${r.tanggal || '-'}</td>
+            </tr>`).join('');
+      }
+
+      const tbodyRsk = document.getElementById('lap-tbody-rusak');
+      if (tbodyRsk) {
+        tbodyRsk.innerHTML = rskRows.length === 0
+          ? `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data barang rusak</td></tr>`
+          : rskRows.map(r => `
+            <tr class="hover:bg-slate-700/20">
+              <td class="px-3 py-2 font-mono text-rose-300">${r.id_laporan || '-'}</td>
+              <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
+              <td class="px-3 py-2 text-slate-300">${r.kategori || 'Barang Modal'}</td>
+              <td class="px-3 py-2 text-slate-300">${r.ruang || '-'}</td>
+              <td class="px-3 py-2 text-slate-200">${r.jenis_kerusakan || '-'}</td>
+              <td class="px-3 py-2 text-center text-amber-300">${r.status || 'Menunggu'}</td>
+            </tr>`).join('');
+      }
+    }
+
+    function escapeCsvCell(val) {
+      const s = String(val ?? '').replace(/"/g, '""');
+      return `"${s}"`;
+    }
+
+    function exportLaporanExcel() {
+      const kw = (document.getElementById('lap-search')?.value || '').toLowerCase().trim();
+      const rekapRows = computeRekapBarangRows(kw);
+      const pinRows = (cachedRecords.peminjaman || []).filter(r => matchesLaporanKeyword(r, kw));
+      const semRows = (cachedRecords.peminjaman_sementara || []).filter(r => matchesLaporanKeyword(r, kw));
+      const kmbRows = (cachedRecords.pengembalian || []).filter(r => matchesLaporanKeyword(r, kw));
+      const serRows = (cachedRecords.penyerahan || []).filter(r => matchesLaporanKeyword(r, kw));
+      const realRows = (cachedRecords.realisasi || []).filter(r => matchesLaporanKeyword(r, kw));
+      const rskRows = (cachedRecords.barangrusak || []).filter(r => matchesLaporanKeyword(r, kw));
+
+      const lines = [];
+      lines.push(['LAPORAN LENGKAP SARPRAS - SMP NEGERI 8 CIKARANG UTARA'].map(escapeCsvCell).join(';'));
+      lines.push(['Tanggal Export', new Date().toLocaleDateString('id-ID')].map(escapeCsvCell).join(';'));
+      lines.push('');
+
+      lines.push(['1. REKAP POSISI & PEMAKAIAN BARANG'].map(escapeCsvCell).join(';'));
+      lines.push(['No', 'Kode', 'Nama Barang', 'Kategori', 'Satuan', 'Di Sarpras', 'Dipinjam', 'Diserahkan', 'Habis/Terpakai', 'Total Awal'].map(escapeCsvCell).join(';'));
+      rekapRows.forEach((r, i) => {
+        lines.push([r.no ?? i + 1, r.kode, r.nama, r.kategori, r.satuan, r.sarpras, r.dipinjam, r.diserahkan, r.habisTerpakai, r.totalAwal].map(escapeCsvCell).join(';'));
+      });
+      lines.push('');
+
+      lines.push(['2. PEMINJAMAN REGULER'].map(escapeCsvCell).join(';'));
+      lines.push(['ID Pinjam', 'Barang', 'Kategori', 'Peminjam', 'Pengurus', 'Tgl Pinjam', 'Jumlah', 'Kembali', 'Status'].map(escapeCsvCell).join(';'));
+      pinRows.forEach(r => {
+        lines.push([r.id_pinjam, r.nama_barang, r.kategori, r.nama_peminjam, r.pengurus_nama, r.tgl_pinjam, r.jumlah, r.jumlah_kembali, r.status].map(escapeCsvCell).join(';'));
+      });
+      lines.push('');
+
+      lines.push(['3. PEMINJAMAN SEMENTARA / HARIAN'].map(escapeCsvCell).join(';'));
+      lines.push(['Kode Log', 'Barang', 'Kategori', 'Pemakai', 'Ruang', 'Tanggal', 'Jam Pinjam', 'Jumlah', 'Status'].map(escapeCsvCell).join(';'));
+      semRows.forEach(r => {
+        lines.push([r.kode_log, r.nama_barang, r.kategori, r.nama_peminjam, r.ruang_kelas, r.tanggal, r.jam_pinjam, r.jumlah, r.status].map(escapeCsvCell).join(';'));
+      });
+      lines.push('');
+
+      lines.push(['4. PENGEMBALIAN'].map(escapeCsvCell).join(';'));
+      lines.push(['ID Kembali', 'ID Pinjam', 'Peminjam', 'Barang', 'Jml Kembali', 'Kondisi', 'Tgl Kembali'].map(escapeCsvCell).join(';'));
+      kmbRows.forEach(r => {
+        lines.push([r.id_kembali, r.id_pinjam, r.nama_peminjam, r.nama_barang, r.jumlah_kembali, r.kondisi_kembali, r.tgl_kembali].map(escapeCsvCell).join(';'));
+      });
+      lines.push('');
+
+      lines.push(['5. PENYERAHAN / SERAH TERIMA'].map(escapeCsvCell).join(';'));
+      lines.push(['No BA', 'Barang', 'Kategori', 'Jumlah', 'Pihak I', 'Pihak II', 'Tanggal'].map(escapeCsvCell).join(';'));
+      serRows.forEach(r => {
+        lines.push([r.no_ba, r.nama_barang, r.kategori, r.jumlah, r.pihak_pertama_nama, r.pihak_kedua_nama, r.tgl_serah].map(escapeCsvCell).join(';'));
+      });
+      lines.push('');
+
+      lines.push(['6. REALISASI PEMAKAIAN'].map(escapeCsvCell).join(';'));
+      lines.push(['No Surat', 'Barang', 'Kategori', 'Jumlah', 'Pemakai', 'Tanggal'].map(escapeCsvCell).join(';'));
+      realRows.forEach(r => {
+        lines.push([r.no_surat, r.nama_barang, r.kategori, r.jumlah, r.nama_pemakai, r.tanggal].map(escapeCsvCell).join(';'));
+      });
+      lines.push('');
+
+      lines.push(['7. BARANG RUSAK'].map(escapeCsvCell).join(';'));
+      lines.push(['ID Laporan', 'Barang', 'Kategori', 'Ruang', 'Jenis Kerusakan', 'Status'].map(escapeCsvCell).join(';'));
+      rskRows.forEach(r => {
+        lines.push([r.id_laporan, r.nama_barang, r.kategori, r.ruang, r.jenis_kerusakan, r.status].map(escapeCsvCell).join(';'));
+      });
+
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `Laporan_Sarpras_SMPN8_${stamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('📊 File laporan berhasil diunduh!', 'success');
+    }
+
+    function printLaporanLengkap() {
+      const orientation = document.getElementById('lap-orientation')?.value || 'landscape';
+      const includeKepsek = (document.getElementById('lap-include-kepsek')?.value || 'yes') === 'yes';
+      const kw = (document.getElementById('lap-search')?.value || '').toLowerCase().trim();
+
+      const rekapRows = computeRekapBarangRows(kw);
+      const pinRows = (cachedRecords.peminjaman || []).filter(r => matchesLaporanKeyword(r, kw));
+      const semRows = (cachedRecords.peminjaman_sementara || []).filter(r => matchesLaporanKeyword(r, kw));
+      const kmbRows = (cachedRecords.pengembalian || []).filter(r => matchesLaporanKeyword(r, kw));
+      const serRows = (cachedRecords.penyerahan || []).filter(r => matchesLaporanKeyword(r, kw));
+      const realRows = (cachedRecords.realisasi || []).filter(r => matchesLaporanKeyword(r, kw));
+      const rskRows = (cachedRecords.barangrusak || []).filter(r => matchesLaporanKeyword(r, kw));
+
+      const printRekap = document.getElementById('lap-print-rekap');
+      if (printRekap) {
+        printRekap.innerHTML = rekapRows.length === 0
+          ? `<tr><td colspan="9" style="border: 1px solid #000; padding: 6px; text-align: center;">Tidak ada data</td></tr>`
+          : rekapRows.map((r, i) => `
+            <tr>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.no ?? i + 1}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.kode}</td>
+              <td style="border: 1px solid #000; padding: 4px;">${r.nama}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.kategori}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.sarpras}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.dipinjam}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.diserahkan}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.habisTerpakai}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.totalAwal}</td>
+            </tr>`).join('');
+      }
+
+      const gabunganTransaksi = [
+        ...pinRows.map(r => ({
+          jenis: 'Pinjam Reguler',
+          noId: r.id_pinjam || '-',
+          tgl: r.tgl_pinjam || '-',
+          barang: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+          pihak: `${r.nama_peminjam || '-'} (Pengurus: ${r.pengurus_nama || '-'})`,
+          jml: r.jumlah || 0,
+          ket: `${r.status || 'Dipinjam'} (Kembali: ${r.jumlah_kembali || 0})`
+        })),
+        ...semRows.map(r => ({
+          jenis: 'Pinjam Sementara',
+          noId: r.kode_log || '-',
+          tgl: `${r.tanggal || '-'} ${(r.jam_pinjam || '').slice(0, 5)}`,
+          barang: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+          pihak: `${r.nama_peminjam || '-'} @ ${r.ruang_kelas || '-'}`,
+          jml: r.jumlah ?? 1,
+          ket: r.status || 'Dipakai'
+        })),
+        ...kmbRows.map(r => ({
+          jenis: 'Pengembalian',
+          noId: r.id_kembali || '-',
+          tgl: r.tgl_kembali || '-',
+          barang: r.nama_barang || '-',
+          pihak: r.nama_peminjam || '-',
+          jml: r.jumlah_kembali || 0,
+          ket: `Kondisi: ${r.kondisi_kembali || 'Baik'} (Ref: ${r.id_pinjam || '-'})`
+        })),
+        ...serRows.map(r => ({
+          jenis: 'Penyerahan',
+          noId: r.no_ba || '-',
+          tgl: r.tgl_serah || '-',
+          barang: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+          pihak: `${r.pihak_pertama_nama || '-'} → ${r.pihak_kedua_nama || '-'}`,
+          jml: r.jumlah || 1,
+          ket: r.keterangan || 'Serah Terima'
+        })),
+        ...realRows.map(r => ({
+          jenis: 'Realisasi Pakai',
+          noId: r.no_surat || '-',
+          tgl: r.tanggal || '-',
+          barang: `${r.nama_barang || '-'} (${r.kategori || 'Habis Pakai'})`,
+          pihak: r.nama_pemakai || '-',
+          jml: r.jumlah || 0,
+          ket: 'Habis / Terpakai'
+        })),
+        ...rskRows.map(r => ({
+          jenis: 'Barang Rusak',
+          noId: r.id_laporan || '-',
+          tgl: '-',
+          barang: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+          pihak: r.ruang || '-',
+          jml: 1,
+          ket: `${r.jenis_kerusakan || '-'} [${r.status || 'Menunggu'}]`
+        }))
+      ];
+
+      const printTrans = document.getElementById('lap-print-transaksi');
+      if (printTrans) {
+        printTrans.innerHTML = gabunganTransaksi.length === 0
+          ? `<tr><td colspan="7" style="border: 1px solid #000; padding: 6px; text-align: center;">Tidak ada data transaksi</td></tr>`
+          : gabunganTransaksi.map(t => `
+            <tr>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.jenis}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.noId}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.tgl}</td>
+              <td style="border: 1px solid #000; padding: 4px;">${t.barang}</td>
+              <td style="border: 1px solid #000; padding: 4px;">${t.pihak}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.jml}</td>
+              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.ket}</td>
+            </tr>`).join('');
+      }
+
+      const pengurusAktif = (cachedRecords.pengurus || []).find(p => p.aktif !== false);
+      const ttdPengurus = document.getElementById('lap-ttd-pengurus');
+      if (ttdPengurus) ttdPengurus.textContent = pengurusAktif?.nama || 'Pengurus Barang / PKS Sarpras';
+
+      const subEl = document.getElementById('lap-p-subtitle');
+      if (subEl) subEl.textContent = `Dicetak pada: ${formatTanggalIndo(new Date().toISOString().split('T')[0])} • Total Barang: ${rekapRows.length} • Total Transaksi: ${gabunganTransaksi.length}`;
+
+      const kepsekEl = document.getElementById('lap-kepsek-block');
+      if (kepsekEl) kepsekEl.style.display = includeKepsek ? 'block' : 'none';
+
+      triggerPrintWithMode('printing-laporan', orientation);
+    }
   </script>
  </body>
 </html>
