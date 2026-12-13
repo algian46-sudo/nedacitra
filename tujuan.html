@@ -6,7 +6,7 @@
     <title>Visi dan Misi Sekolah - SMPN 8 CIKARANG UTARA</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
     
     <style>
@@ -187,83 +187,109 @@
             .modern-card { padding: 1.5rem !important; }
             .custom-list li { padding-left: 3.8rem; font-size: 0.95rem; }
         }
-    </style>
+ 
+        :root { --primary:#17396b; --accent:#1c5aa6; --secondary:#e2a523; --bg-light:#f2f1ef; --font-heading:"Philosopher",Georgia,serif; --font-body:"Alegreya Sans",system-ui,sans-serif; --shadow-soft:0 8px 24px rgba(23,57,107,.09); }
+        body { font-family:var(--font-body); color:#5b6667; background:#fff; font-size:1.06rem; }
+        h1,h2,h3 { font-family:var(--font-heading); color:#2b3434; }
+        .topbar { background:#17396b; color:#c8d6ea; font-size:.88rem; }
+        .topbar a { color:#c8d6ea; text-decoration:none; } .topbar a:hover { color:#fff; }
+        .topbar .label { color:#fff; font-weight:700; }
+        .social { display:flex; gap:.45rem; } .social a { width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;color:#fff; }
+        .social .fb{background:#3b5998}.social .ig{background:#c13584}.social .yt{background:#cd201f}
+        .site-nav { position:sticky;top:0;z-index:1030;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.08); }
+        .site-nav .navbar-brand img { width:46px;height:46px;border-radius:50%;object-fit:cover; }
+        .brand-name { font-family:"Philosopher",Georgia,serif;font-weight:700;font-size:1.05rem;line-height:1.1;color:#1c5aa6; }
+        .brand-sub { font-size:.8rem;color:#5b6667; }
+        .site-nav .nav-link { font-family:"Philosopher",Georgia,serif;color:#2b3434!important;font-size:1rem;padding:1rem .65rem!important; }
+        .site-nav .nav-link:hover,.site-nav .nav-link.show,.site-nav .nav-link.active { color:#e2a523!important; }
+        .site-nav .dropdown-menu { border:0;border-top:3px solid #e2a523;border-radius:0;padding:.4rem 0;margin-top:0;box-shadow:0 10px 24px rgba(0,0,0,.12);min-width:220px; }
+        .site-nav .dropdown-item { font-size:.95rem;padding:.5rem 1.1rem;color:#2b3434; }
+        .site-nav .dropdown-item:hover { background:#f2f1ef;color:#1c5aa6; }
+        .site-nav .navbar-toggler { color:#1c5aa6;font-size:1.4rem; }
+        @media(max-width:991.98px){.site-nav .navbar-collapse{background:#fff;margin:.5rem -.75rem 0;padding:.5rem 1.25rem 1rem;max-height:75vh;overflow-y:auto}.site-nav .nav-link{color:#2b3434!important;padding:.6rem 0!important}.site-nav .dropdown-menu{box-shadow:none;border-top:0;background:#f2f1ef}}
+
+        :root{--primary-blue:#17396b;--secondary-blue:#1c5aa6;--accent-green:#1c5aa6;--accent-orange:#e2a523;--soft-bg:#f2f1ef;--glass:rgba(255,255,255,.96)}
+        body{font-family:"Alegreya Sans",system-ui,sans-serif;background:#fff;color:#5b6667;font-size:1.06rem;overflow-x:hidden;animation:none}
+        h1,h2,h3{font-family:"Philosopher",Georgia,serif}
+        .container.my-5{max-width:1160px}
+        .hero-logo{border:6px solid #f2f1ef!important}
+        .section-separator{background:linear-gradient(90deg,#17396b,#e2a523)}
+        .modern-card{border-radius:3px;border:0;background:#fff;box-shadow:0 6px 24px rgba(23,57,107,.09)}
+        .modern-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(23,57,107,.12)}
+        .modern-card:before{height:5px;border-radius:0}
+        .visi-card:before,.misi-card:before,.tujuan-card:before{background:#1c5aa6}
+        .section-title{color:#1c5aa6!important}
+        .visi-highlight{background:#f2f1ef;border-left:6px solid #e2a523;border-radius:2px}
+        .custom-list li{color:#2b3434}
+        .custom-list li:before{border-radius:2px;color:#17396b}
+        .misi-card li:before,.tujuan-card li:before{border-bottom:4px solid #e2a523}
+        .custom-list li:hover:before{background:#1c5aa6;color:#fff}
+        footer{background:#dcdcda!important}
+\n    </style>
 </head>
 <body>
 
-    <div class="top-bar py-2 d-none d-md-block text-white">
-        <div class="container d-flex justify-content-between">
-            <div><i class="fas fa-school me-2"></i> Website Resmi SMPN 8 Cikarang Utara</div>
-            <div>
-                <small><i class="fas fa-phone me-2"></i>(0857) 7429 3159 &nbsp;|&nbsp; <i class="fas fa-envelope me-2"></i>smpn8citra@gmail.com</small>
-            </div>
-        </div>
+    <div class="topbar d-none d-lg-block">
+    <div class="container wrap d-flex justify-content-between align-items-center" style="height:44px">
+      <span class="d-flex gap-4 align-items-center">
+        <span class="label">Info</span>
+        <a href="tel:+6285774293159"><i class="fas fa-phone me-2" aria-hidden="true"></i>(0857) 7429 3159</a>
+        <a href="mailto:smpn8citra@gmail.com"><i class="far fa-envelope me-2" aria-hidden="true"></i>smpn8citra@gmail.com</a>
+      </span>
+      <span class="social">
+        <a href="#" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="#" class="ig" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.youtube.com/@nedacitra" class="yt" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+      </span>
+    </div>
+  </div>
     </div>
 
-    <nav class="navbar navbar-expand-lg sticky-top shadow-sm py-2" style="background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); border-bottom: 1px solid #f0f0f0;">
-    <div class="container" style="max-width: 1100px;"> <a class="navbar-brand d-flex align-items-center me-4" href="index.html">
-            <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo" height="42" class="me-2 rounded-circle border shadow-sm">
-            <div class="lh-1">
-                <div class="fw-bold text-primary" style="font-size: 1rem; letter-spacing: -0.5px;">SMP NEGERI 8</div>
-                <small class="text-secondary fw-semibold" style="font-size: 0.75rem; letter-spacing: 0.5px;">CIKARANG UTARA</small>
-            </div>
-        </a>
-
-        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon" style="width: 1.2em; height: 1.2em;"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto align-items-center">
-                <li class="nav-item">
-                    <a class="nav-link px-2 fw-semibold text-dark active" href="index.html">Beranda</a>
-                </li>
-
-                <li class="nav-item dropdown px-1">
-                    <a class="nav-link fw-semibold text-dark dropdown-toggle" href="#" data-bs-toggle="dropdown">Profil</a>
-                    <ul class="dropdown-menu border-0 shadow-lg p-2 mt-2" style="border-radius: 10px; font-size: 0.9rem;">
-                        <li><a class="dropdown-item rounded-2" href="halloffame.html">Galeri Kepala Sekolah</a></li>
-                        <li><a class="dropdown-item rounded-2" href="SejarahSekolah.html">Sejarah</a></li>
-                        <li><a class="dropdown-item rounded-2" href="tujuan.html">Visi & Misi</a></li>
-                        <li><a class="dropdown-item rounded-2" href="StrukturOrganigram.html">Struktur</a></li>
-                        <li><a class="dropdown-item rounded-2" href="Profil Guru.html">Guru & Staff</a></li>
-                        <li><a class="dropdown-item rounded-2" href="organisasiosis.html">Galeri OSIS</a></li>
-                        <li><a class="dropdown-item rounded-2" href="direktorialumni.html">Direktori Alumni</a></li>
-                    </ul>
-                </li>
-
-                <li class="nav-item"><a class="nav-link px-2 fw-semibold text-dark" href="index.html#berita-terbaru">Berita</a></li>
-                <li class="nav-item"><a class="nav-link px-2 fw-semibold text-dark" href="index.html#Pojok_Karya">Literasi</a></li>
-                <li class="nav-item"><a class="nav-link px-2 fw-semibold text-dark" href="galerifasilitas.html">Fasilitas</a></li>
-
-                <li class="nav-item dropdown px-1">
-                    <a class="nav-link fw-semibold text-dark dropdown-toggle" href="#" data-bs-toggle="dropdown">Aktivitas</a>
-                    <ul class="dropdown-menu border-0 shadow-lg p-2">
-                        <li><a class="dropdown-item rounded-2" href="soalexcel.html">Soal Excel</a></li>
-                        <li><a class="dropdown-item rounded-2" href="memorycardexcel.html">MemCard</a></li>
-                        <li><a class="dropdown-item rounded-2" href="tebakfungsiexcel.html">Tebak Fungsi</a></li>
-                        <li><a class="dropdown-item rounded-2" href="draganddrop.html">Drag & Drop</a></li>
-                        <li><a class="dropdown-item rounded-2" href="tts.html">TTS</a></li>
-                        <li><a class="dropdown-item rounded-2" href="acaknama.html">Randomizer</a></li>
-                        <li><a class="dropdown-item rounded-2" href="pilketos.html">E-Voting OSIS</a></li>
-                        <li><a class="dropdown-item rounded-2" href="apkguruwali.html">Jurnal Guru Wali</a></li>
-                        <li><a class="dropdown-item rounded-2" href="analisisnilai.html">Analisis Nilai</a></li>
-                        <li><a class="dropdown-item rounded-2" href="https://algian46-sudo.github.io/TKA/portaltkasmp.html">Pembelajaran TKA</a></li>
-                    </ul>
-                </li>
-
-                <li class="nav-item dropdown px-1">
-                    <a class="nav-link fw-semibold text-dark dropdown-toggle text-uppercase" href="#" data-bs-toggle="dropdown" style="font-size: 0.85rem;">Presensi</a>
-                    <ul class="dropdown-menu border-0 shadow-lg p-2 mt-2" style="border-radius: 10px;">
-                        <li><a class="dropdown-item rounded-2" href="rekapabsen.html">Rekap Siswa</a></li>
-                    </ul>
-                </li>
-
-                
-            </ul>
-        </div>
+      <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
+   <div class="container-fluid px-3 px-xl-4">
+    <a class="navbar-brand d-flex align-items-center gap-2 me-auto" href="index.html">
+     <img src="https://i.imgur.com/mRmw86t.jpeg" alt="" width="46" height="46">
+     <span><span class="d-block brand-name">SMP Negeri 8</span><span class="d-block brand-sub">Cikarang Utara</span></span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka navigasi"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+     <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle active" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
+       <ul class="dropdown-menu" aria-labelledby="profilDrop">
+        <li><a class="dropdown-item" href="SejarahSekolah.html">Sejarah</a></li>
+        <li><a class="dropdown-item" href="tujuan.html">Visi &amp; Misi</a></li>
+        <li><a class="dropdown-item" href="StrukturOrganigram.html">Struktur Organisasi</a></li>
+        <li><a class="dropdown-item" href="Profil Guru.html">Guru &amp; Staf</a></li>
+        <li><a class="dropdown-item" href="halloffame.html">Galeri Kepala Sekolah</a></li>
+        <li><a class="dropdown-item" href="organisasiosis.html">Galeri OSIS</a></li>
+        <li><a class="dropdown-item" href="direktorialumni.html">Direktori Alumni</a></li>
+       </ul></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#berita-terbaru">Berita</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#Pojok_Karya">Literasi</a></li>
+      <li class="nav-item"><a class="nav-link" href="galerifasilitas.html">Fasilitas</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="aktivitasDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Aktivitas</a>
+       <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="aktivitasDrop">
+        <li><a class="dropdown-item" href="soalexcel.html">Soal Excel</a></li>
+        <li><a class="dropdown-item" href="memorycardexcel.html">Memory Card</a></li>
+        <li><a class="dropdown-item" href="tebakfungsiexcel.html">Tebak Fungsi</a></li>
+        <li><a class="dropdown-item" href="draganddrop.html">Drag &amp; Drop</a></li>
+        <li><a class="dropdown-item" href="tts.html">Teka-Teki Silang</a></li>
+        <li><a class="dropdown-item" href="acaknama.html">Acak Nama</a></li>
+        <li><a class="dropdown-item" href="pilketos.html">E-Voting OSIS</a></li>
+        <li><a class="dropdown-item" href="apkguruwali.html">Jurnal Guru Wali</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/TKA/portaltkasmp.html" target="_blank" rel="noopener noreferrer">Pembelajaran TKA</a></li>
+        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
+       </ul></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="presensiDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Presensi</a>
+       <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="presensiDrop">
+        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/soalujian/rekapabsen.html" target="_blank" rel="noopener noreferrer">Rekap Siswa</a></li>
+       </ul></li>
+     </ul>
     </div>
-</nav>
+   </div>
+  </nav>
 
     <div class="container my-5 pt-3">
         
