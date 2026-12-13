@@ -143,7 +143,6 @@
     <div class="p-8">
      <!-- Dashboard Tab -->
      <div id="tab-dashboard" class="tab-content space-y-6">
-      <!-- Baris 1: Ringkasan Utama -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
        <div class="bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 rounded-2xl p-5 shadow-sm border border-cyan-500/30">
         <div class="flex items-center justify-between">
@@ -184,7 +183,6 @@
        </div>
       </div>
 
-      <!-- Baris 2: Posisi Barang (Masih di Sarpras vs Dipinjam vs Diserahkan) -->
       <div class="bg-gradient-to-br from-slate-800/60 to-slate-900/60 rounded-2xl p-6 border border-slate-700">
        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div>
@@ -215,7 +213,6 @@
        </div>
       </div>
 
-      <!-- Baris 3: Ringkasan Aktivitas / Pemakaian Harian Aktif -->
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl p-6 shadow-sm border border-slate-700">
        <h2 class="text-lg font-semibold text-teal-400 mb-3">⏱️ Pemakaian Sementara / Harian yang Masih Berjalan</h2>
        <div id="recent-activity" class="space-y-2 text-sm text-slate-300">
@@ -287,7 +284,7 @@
      </div>
 
      <!-- Barang Modal Tab -->
-     <div id="tab-barangmodal" class="tab-content hidden">
+     <div id="tab-barangmodal" class="tab-content hidden space-y-6">
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
@@ -319,10 +316,37 @@
         </table>
        </div>
       </div>
+
+      <!-- Riwayat Realisasi & Transaksi Barang Modal -->
+      <div id="riwayat-panel-barangmodal" class="bg-slate-800/40 rounded-2xl border border-emerald-500/30 p-5 space-y-3">
+       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+         <h3 class="text-base font-semibold text-emerald-400">📋 Riwayat Realisasi &amp; Transaksi Barang Modal</h3>
+         <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian, peminjaman, maupun penyerahan Barang Modal beserta tombol siap cetak BA</p>
+        </div>
+        <input type="text" id="search-riwayat-barangmodal" oninput="renderCategoryHistoryPanel('barangmodal')" placeholder="🔍 Filter riwayat barang modal..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-slate-900/60">
+          <tr>
+           <th class="px-4 py-2 text-left text-slate-400">No / ID</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
+           <th class="px-4 py-2 text-left text-slate-400">Barang</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jumlah</th>
+           <th class="px-4 py-2 text-left text-slate-400">Pemakai / Pihak</th>
+           <th class="px-4 py-2 text-left text-slate-400">Tanggal</th>
+           <th class="px-4 py-2 text-left text-slate-400">Cetak &amp; Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="table-riwayat-barangmodal" class="divide-y divide-slate-700"></tbody>
+        </table>
+       </div>
+      </div>
      </div>
 
      <!-- Habis Pakai Tab -->
-     <div id="tab-habispakai" class="tab-content hidden">
+     <div id="tab-habispakai" class="tab-content hidden space-y-6">
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
@@ -353,19 +377,25 @@
        </div>
       </div>
 
-      <div class="mt-6 bg-slate-800/40 rounded-2xl border border-slate-700 p-5">
-       <h3 class="text-base font-semibold text-teal-400 mb-3">📋 Riwayat Realisasi Penggunaan (Habis Pakai &amp; ATK)</h3>
+      <div id="riwayat-panel-habispakai" class="bg-slate-800/40 rounded-2xl border border-slate-700 p-5 space-y-3">
+       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+         <h3 class="text-base font-semibold text-teal-400">📋 Riwayat Realisasi &amp; Transaksi (Habis Pakai)</h3>
+         <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi Barang Habis Pakai beserta tombol cetak dan hapus (stok kembali ke Sarpras)</p>
+        </div>
+        <input type="text" id="search-riwayat-habispakai" oninput="renderCategoryHistoryPanel('habispakai')" placeholder="🔍 Filter riwayat habis pakai..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+       </div>
        <div class="overflow-x-auto">
         <table class="w-full text-sm">
          <thead class="bg-slate-900/60">
           <tr>
-           <th class="px-4 py-2 text-left text-slate-400">No. Surat</th>
+           <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
            <th class="px-4 py-2 text-left text-slate-400">Barang</th>
-           <th class="px-4 py-2 text-left text-slate-400">Kategori</th>
            <th class="px-4 py-2 text-left text-slate-400">Jumlah</th>
-           <th class="px-4 py-2 text-left text-slate-400">Pemakai</th>
+           <th class="px-4 py-2 text-left text-slate-400">Pemakai / Pihak</th>
            <th class="px-4 py-2 text-left text-slate-400">Tanggal</th>
-           <th class="px-4 py-2 text-left text-slate-400">Cetak</th>
+           <th class="px-4 py-2 text-left text-slate-400">Cetak &amp; Aksi</th>
           </tr>
          </thead>
          <tbody id="table-realisasi" class="divide-y divide-slate-700"></tbody>
@@ -375,7 +405,7 @@
      </div>
 
      <!-- ATK Tab -->
-     <div id="tab-atk" class="tab-content hidden">
+     <div id="tab-atk" class="tab-content hidden space-y-6">
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
@@ -405,10 +435,37 @@
         </table>
        </div>
       </div>
+
+      <!-- Riwayat Realisasi & Transaksi ATK -->
+      <div id="riwayat-panel-atk" class="bg-slate-800/40 rounded-2xl border border-cyan-500/30 p-5 space-y-3">
+       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+         <h3 class="text-base font-semibold text-cyan-400">📋 Riwayat Realisasi &amp; Transaksi ATK</h3>
+         <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi ATK beserta tombol siap cetak BA</p>
+        </div>
+        <input type="text" id="search-riwayat-atk" oninput="renderCategoryHistoryPanel('atk')" placeholder="🔍 Filter riwayat ATK..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-slate-900/60">
+          <tr>
+           <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
+           <th class="px-4 py-2 text-left text-slate-400">Barang</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jumlah</th>
+           <th class="px-4 py-2 text-left text-slate-400">Pemakai / Pihak</th>
+           <th class="px-4 py-2 text-left text-slate-400">Tanggal</th>
+           <th class="px-4 py-2 text-left text-slate-400">Cetak &amp; Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="table-riwayat-atk" class="divide-y divide-slate-700"></tbody>
+        </table>
+       </div>
+      </div>
      </div>
 
      <!-- Persediaan Tab -->
-     <div id="tab-persediaan" class="tab-content hidden">
+     <div id="tab-persediaan" class="tab-content hidden space-y-6">
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
@@ -438,10 +495,37 @@
         </table>
        </div>
       </div>
+
+      <!-- Riwayat Realisasi & Transaksi Persediaan -->
+      <div id="riwayat-panel-persediaan" class="bg-slate-800/40 rounded-2xl border border-sky-500/30 p-5 space-y-3">
+       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+         <h3 class="text-base font-semibold text-sky-400">📋 Riwayat Realisasi &amp; Transaksi Persediaan</h3>
+         <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi Barang Persediaan beserta tombol siap cetak BA</p>
+        </div>
+        <input type="text" id="search-riwayat-persediaan" oninput="renderCategoryHistoryPanel('persediaan')" placeholder="🔍 Filter riwayat persediaan..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-slate-900/60">
+          <tr>
+           <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
+           <th class="px-4 py-2 text-left text-slate-400">Barang</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jumlah</th>
+           <th class="px-4 py-2 text-left text-slate-400">Pemakai / Pihak</th>
+           <th class="px-4 py-2 text-left text-slate-400">Tanggal</th>
+           <th class="px-4 py-2 text-left text-slate-400">Cetak &amp; Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="table-riwayat-persediaan" class="divide-y divide-slate-700"></tbody>
+        </table>
+       </div>
+      </div>
      </div>
 
      <!-- Non Inventaris Tab -->
-     <div id="tab-noninventaris" class="tab-content hidden">
+     <div id="tab-noninventaris" class="tab-content hidden space-y-6">
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
@@ -471,10 +555,37 @@
         </table>
        </div>
       </div>
+
+      <!-- Riwayat Realisasi & Transaksi Non Inventaris -->
+      <div id="riwayat-panel-noninventaris" class="bg-slate-800/40 rounded-2xl border border-indigo-500/30 p-5 space-y-3">
+       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+         <h3 class="text-base font-semibold text-indigo-400">📋 Riwayat Realisasi &amp; Transaksi Non Inventaris</h3>
+         <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi Barang Non Inventaris beserta tombol siap cetak BA</p>
+        </div>
+        <input type="text" id="search-riwayat-noninventaris" oninput="renderCategoryHistoryPanel('noninventaris')" placeholder="🔍 Filter riwayat non inventaris..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-slate-900/60">
+          <tr>
+           <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
+           <th class="px-4 py-2 text-left text-slate-400">Barang</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jumlah</th>
+           <th class="px-4 py-2 text-left text-slate-400">Pemakai / Pihak</th>
+           <th class="px-4 py-2 text-left text-slate-400">Tanggal</th>
+           <th class="px-4 py-2 text-left text-slate-400">Cetak &amp; Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="table-riwayat-noninventaris" class="divide-y divide-slate-700"></tbody>
+        </table>
+       </div>
+      </div>
      </div>
 
      <!-- Hibah Tab -->
-     <div id="tab-hibah" class="tab-content hidden">
+     <div id="tab-hibah" class="tab-content hidden space-y-6">
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
@@ -504,15 +615,42 @@
         </table>
        </div>
       </div>
+
+      <!-- Riwayat Realisasi & Transaksi Hibah -->
+      <div id="riwayat-panel-hibah" class="bg-slate-800/40 rounded-2xl border border-fuchsia-500/30 p-5 space-y-3">
+       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+         <h3 class="text-base font-semibold text-fuchsia-400">📋 Riwayat Realisasi &amp; Transaksi Hibah</h3>
+         <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi Barang Hibah beserta tombol siap cetak BA</p>
+        </div>
+        <input type="text" id="search-riwayat-hibah" oninput="renderCategoryHistoryPanel('hibah')" placeholder="🔍 Filter riwayat hibah..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+       </div>
+       <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+         <thead class="bg-slate-900/60">
+          <tr>
+           <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
+           <th class="px-4 py-2 text-left text-slate-400">Barang</th>
+           <th class="px-4 py-2 text-left text-slate-400">Jumlah</th>
+           <th class="px-4 py-2 text-left text-slate-400">Pemakai / Pihak</th>
+           <th class="px-4 py-2 text-left text-slate-400">Tanggal</th>
+           <th class="px-4 py-2 text-left text-slate-400">Cetak &amp; Aksi</th>
+          </tr>
+         </thead>
+         <tbody id="table-riwayat-hibah" class="divide-y divide-slate-700"></tbody>
+        </table>
+       </div>
+      </div>
      </div>
 
-     <!-- Peminjaman Tab (Reguler + Peminjaman Sementara / Log Penggunaan Harian) -->
+     <!-- Peminjaman Tab -->
      <div id="tab-peminjaman" class="tab-content hidden space-y-8">
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
          <h2 class="text-lg font-semibold text-amber-400">Peminjaman Reguler</h2>
-         <p class="text-xs text-slate-400 mt-0.5">Peminjaman barang modal dengan jadwal pengembalian</p>
+         <p class="text-xs text-slate-400 mt-0.5">Peminjaman barang modal dengan jadwal pengembalian (mendukung multi-item dalam 1 ID Pinjam)</p>
         </div>
         <button onclick="openModal('peminjaman')" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Peminjaman</button>
        </div>
@@ -544,7 +682,7 @@
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
          <h3 class="text-lg font-semibold text-cyan-400">⏱️ Peminjaman Sementara &amp; Catatan Penggunaan Harian</h3>
-         <p class="text-xs text-slate-400 mt-0.5">Catatan terpisah untuk penggunaan jam pelajaran (misal: proyektor jam 07:30–09:00 di ruang kelas)</p>
+         <p class="text-xs text-slate-400 mt-0.5">Catatan terpisah untuk penggunaan jam pelajaran (mendukung multi-item dalam 1 Kode Log &amp; cetak BA)</p>
         </div>
         <div class="flex flex-wrap gap-2">
          <button onclick="openPrintSementaraModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-cyan-300 border border-cyan-500/40 rounded-lg font-medium text-sm transition-all">🖨️ Cetak Lembaran (A4)</button>
@@ -612,7 +750,7 @@
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
          <h2 class="text-lg font-semibold text-purple-400">Data Penyerahan / Serah Terima Barang</h2>
-         <p class="text-xs text-slate-400 mt-0.5">Barang yang diserahkan berpindah dari Sarpras ke pemegang/penerima</p>
+         <p class="text-xs text-slate-400 mt-0.5">Barang yang diserahkan berpindah dari Sarpras ke pemegang/penerima (mendukung multi-item dalam 1 No. BA)</p>
         </div>
         <button onclick="openModal('penyerahan')" class="px-4 py-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Catat Penyerahan</button>
        </div>
@@ -690,13 +828,11 @@
        </div>
       </div>
 
-      <!-- Filter Cepat Laporan -->
       <div class="bg-slate-800/40 rounded-2xl p-4 border border-slate-700 flex flex-col sm:flex-row gap-3 justify-between items-center">
        <input type="text" id="lap-search" oninput="renderAllLaporanSections()" placeholder="🔍 Filter nama barang, pegawai/peminjam, nomor BA/ID, atau kategori..." class="w-full sm:w-96 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
        <span id="lap-summary-badge" class="text-xs text-teal-300 font-medium">Menyiapkan data laporan...</span>
       </div>
 
-      <!-- 1. Rekap Posisi Barang -->
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
        <div class="px-5 py-3.5 border-b border-slate-700 flex justify-between items-center">
         <h3 class="text-base font-semibold text-emerald-400">1. Rekap Posisi &amp; Pemakaian Barang (Semua Kategori)</h3>
@@ -722,7 +858,6 @@
        </div>
       </div>
 
-      <!-- 2. Peminjaman Reguler -->
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
        <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-amber-400">2. Laporan Peminjaman Reguler (Peminjam &amp; Status)</h3></div>
        <div class="overflow-x-auto">
@@ -744,7 +879,6 @@
        </div>
       </div>
 
-      <!-- 3. Peminjaman Sementara / Harian -->
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
        <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-cyan-400">3. Laporan Peminjaman Sementara / Harian</h3></div>
        <div class="overflow-x-auto">
@@ -766,7 +900,6 @@
        </div>
       </div>
 
-      <!-- 4. Pengembalian -->
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
        <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-teal-400">4. Laporan Pengembalian Barang</h3></div>
        <div class="overflow-x-auto">
@@ -787,7 +920,6 @@
        </div>
       </div>
 
-      <!-- 5. Penyerahan / Serah Terima -->
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
        <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-purple-400">5. Laporan Penyerahan / Serah Terima Barang</h3></div>
        <div class="overflow-x-auto">
@@ -808,7 +940,6 @@
        </div>
       </div>
 
-      <!-- 6. Realisasi Pemakaian -->
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
        <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-emerald-400">6. Laporan Realisasi Pemakaian Barang</h3></div>
        <div class="overflow-x-auto">
@@ -828,7 +959,6 @@
        </div>
       </div>
 
-      <!-- 7. Barang Rusak -->
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl border border-slate-700 overflow-hidden">
        <div class="px-5 py-3.5 border-b border-slate-700"><h3 class="text-base font-semibold text-rose-400">7. Laporan Kerusakan Barang</h3></div>
        <div class="overflow-x-auto">
@@ -855,7 +985,7 @@
   <!-- Modal Tambah / Edit -->
   <div id="modal" class="fixed inset-0 z-50 hidden">
    <div class="modal-backdrop absolute inset-0 bg-black/50" onclick="closeModal()"></div>
-   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl max-h-[90%] overflow-auto border border-slate-700 confirm-modal">
+   <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl max-h-[90%] overflow-auto border border-slate-700 confirm-modal">
     <div class="p-5 border-b border-slate-700 flex justify-between items-center">
      <h3 id="modal-title" class="text-lg font-semibold text-teal-400">Tambah Data</h3>
      <button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-300">✕</button>
@@ -880,7 +1010,9 @@
    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl border border-red-500/30 confirm-modal p-6">
     <h3 class="text-lg font-bold text-red-400 mb-2">⚠️ Konfirmasi Penghapusan</h3>
     <p class="text-slate-300 mb-4">Masukkan kode konfirmasi untuk menghapus data ini.</p>
-    <p class="text-sm text-slate-400 mb-4">Kode konfirmasi: <span class="font-mono text-teal-400 font-bold">algian</span></p>
+    <p class="text-sm text-slate-400 mb-4">
+Masukkan kode konfirmasi penghapusan.
+</p>
     <input type="password" id="delete-code" placeholder="Masukkan kode konfirmasi" class="w-full px-4 py-2 bg-slate-700/50 border border-red-500/30 text-white placeholder-slate-400 rounded-lg focus:ring-2 focus:ring-red-500 outline-none mb-4">
     <div id="delete-error" class="hidden text-red-400 text-sm mb-4"></div>
     <div class="flex gap-3 justify-end">
@@ -1029,7 +1161,7 @@
      <p id="sem-p-subtitle" style="margin: 3px 0 0 0; font-size: 9.5pt;">Tanggal Cetak: -</p>
     </div>
 
-    <table style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 9pt;">
+    <table style="width: 100%; border-collapse: collapse: 1px solid #000; font-size: 9pt;">
      <thead>
       <tr style="background: #f1f5f9;">
        <th style="border: 1px solid #000; padding: 5px; width: 32px; text-align: center;">No</th>
@@ -1139,7 +1271,7 @@
    </div>
   </div>
 
-  <!-- Template Cetak Berita Acara Profesional (Format A4) -->
+  <!-- Template Cetak Berita Acara Profesional (Format A4 - Multi-Item) -->
   <div id="print-area" class="hidden">
    <div style="padding: 12mm 16mm; font-family: 'Times New Roman', Times, serif; color: #000; background: #fff; line-height: 1.45;">
     <div style="display: flex; align-items: center; border-bottom: 3px solid #000; padding-bottom: 8px; margin-bottom: 14px; position: relative;">
@@ -1182,7 +1314,7 @@
        <th style="border: 1px solid #000; padding: 6px 8px; width: 170px; text-align: center;">Keterangan / Status</th>
       </tr>
      </thead>
-     <tbody>
+     <tbody id="p-items-tbody">
       <tr>
        <td style="border: 1px solid #000; padding: 7px 8px; text-align: center;">1</td>
        <td style="border: 1px solid #000; padding: 7px 8px; text-align: left;" id="p-barang">-</td>
@@ -1236,29 +1368,54 @@
   </style>
 
   <script>
-    const DELETE_CODE = 'algian';
-    const SB_STORAGE_URL = 'sarpras_sb_url';
-    const SB_STORAGE_KEY = 'sarpras_sb_anon_key';
-    const DEFAULT_SUPABASE_URL = 'https://xtlxkhpiosqulnehmixb.supabase.co';
-    const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bHhraHBpb3NxdWxuZWhtaXhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTIxNTksImV4cCI6MjExMjQ4ODE1OX0.PwKSo-x0RpbJH_WGJA45fK9t8drIhiWOjWljVPnRmOI';
+    let CURRENT_USER = null;
+let DELETE_CODE = '';
 
-    const KNOWN_CATEGORIES = ['Barang Modal', 'Habis Pakai', 'ATK', 'Persediaan', 'Non Inventaris', 'Hibah'];
-    const STOCK_TAB_KEYS = ['barangmodal', 'habispakai', 'atk', 'persediaan', 'noninventaris', 'hibah'];
-    const KATEGORI_BY_KEY = {
-      barangmodal: 'Barang Modal',
-      habispakai: 'Habis Pakai',
-      atk: 'ATK',
-      persediaan: 'Persediaan',
-      noninventaris: 'Non Inventaris',
-      hibah: 'Hibah'
-    };
+const SB_STORAGE_URL = 'sarpras_sb_url';
+const SB_STORAGE_KEY = 'sarpras_sb_anon_key';
+const DEFAULT_SUPABASE_URL = 'https://xtlxkhpiosqulnehmixb.supabase.co';
+const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bHhraHBpb3NxdWxuZWhtaXhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTIxNTksImV4cCI6MjExMjQ4ODE1OX0.PwKSo-x0RpbJH_WGJA45fK9t8drIhiWOjWljVPnRmOI';
 
-    let supabaseClient = null;
-    let cachedRecords = {};
-    let currentModal = null;
-    let editRecordId = null;
-    let deleteTargetKey = null;
-    let deleteTargetId = null;
+const KNOWN_CATEGORIES = [
+    'Barang Modal',
+    'Habis Pakai',
+    'ATK',
+    'Persediaan',
+    'Non Inventaris',
+    'Hibah'
+];
+
+const STOCK_TAB_KEYS = [
+    'barangmodal',
+    'habispakai',
+    'atk',
+    'persediaan',
+    'noninventaris',
+    'hibah'
+];
+
+const KATEGORI_BY_KEY = {
+    barangmodal: 'Barang Modal',
+    habispakai: 'Habis Pakai',
+    atk: 'ATK',
+    persediaan: 'Persediaan',
+    noninventaris: 'Non Inventaris',
+    hibah: 'Hibah'
+};
+
+const MULTI_ITEM_MODAL_KEYS = [
+    'peminjaman',
+    'peminjaman_sementara',
+    'penyerahan'
+];
+
+let supabaseClient = null;
+let cachedRecords = {};
+let currentModal = null;
+let editRecordId = null;
+let deleteTargetKey = null;
+let deleteTargetId = null;
+let multiItemDrafts = [];
 
     const TABLES = {
       pegawai: 'pegawai',
@@ -1510,26 +1667,97 @@
       updateStats();
     }
 
-    function handleLogin(event) {
-      event.preventDefault();
-      const username = document.getElementById('login-username').value;
-      const password = document.getElementById('login-password').value;
-      if (username === 'nedacitra' && password === 'nedacitra') {
-        document.getElementById('login-screen').classList.add('hidden');
-        document.getElementById('app').classList.remove('hidden');
-        initSupabaseClient();
+    async function handleLogin(event) {
+
+    event.preventDefault();
+
+    const username = document
+        .getElementById('login-username')
+        .value
+        .trim();
+
+    const password = document
+        .getElementById('login-password')
+        .value
+        .trim();
+
+    const errorDiv =
+        document.getElementById('login-error');
+
+    try {
+
+        const client =
+            supabaseClient || initSupabaseClient();
+
+        const { data, error } = await client
+            .from('users_admin')
+            .select('*')
+            .eq('username', username)
+            .eq('password', password)
+            .eq('aktif', true);
+
+        console.log('DATA LOGIN:', data);
+        console.log('ERROR LOGIN:', error);
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data || data.length === 0) {
+
+            errorDiv.textContent =
+                '❌ Username atau password salah!';
+
+            errorDiv.classList.remove('hidden');
+
+            return;
+        }
+
+        CURRENT_USER = data[0];
+
+        DELETE_CODE =
+            CURRENT_USER.delete_code || '';
+
+        sessionStorage.setItem(
+            'sarpras_user',
+            JSON.stringify(CURRENT_USER)
+        );
+
+        document
+            .getElementById('login-screen')
+            .classList.add('hidden');
+
+        document
+            .getElementById('app')
+            .classList.remove('hidden');
+
         updateDate();
-        preloadMasterOptions().then(() => updateStats());
-      } else {
-        const errorDiv = document.getElementById('login-error');
-        errorDiv.textContent = '❌ Username atau password salah!';
-        errorDiv.classList.remove('hidden');
-      }
-    }
+
+        await preloadMasterOptions();
+
+        updateStats();
+
+        showToast(
+            `✅ Selamat datang ${CURRENT_USER.username}`,
+            'success'
+        );
+
+    } catch (err) {
+    console.log(err);
+}
+}
 
     function handleLogout() {
-      if (confirm('Anda yakin ingin keluar?')) location.reload();
-    }
+    if (
+        !confirm('Anda yakin ingin keluar?')
+    ) return;
+    sessionStorage.removeItem(
+        'sarpras_user'
+    );
+    CURRENT_USER = null;
+    DELETE_CODE = '';
+    location.reload();
+}
 
     function updateDate() {
       const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
@@ -1610,6 +1838,131 @@
       return [];
     }
 
+    /* === MULTI-ITEM HELPERS UNTUK PENYERAHAN, PEMINJAMAN & PEMINJAMAN SEMENTARA === */
+    function renderMultiItemPickerBox(defaultKategori = 'Barang Modal') {
+      const katOptions = ['Barang Modal', 'Habis Pakai', 'ATK', 'Persediaan', 'Non Inventaris', 'Hibah', 'Lainnya'];
+      return `
+        <div class="p-4 rounded-xl bg-slate-900/70 border border-teal-500/30 space-y-3">
+         <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+           <h4 class="text-sm font-semibold text-teal-300">📦 Daftar Item Barang dalam 1 Berita Acara / Transaksi</h4>
+           <p class="text-xs text-slate-400">Tambahkan beberapa item dengan jumlah berbeda, lalu klik "+ Tambah ke Daftar".</p>
+          </div>
+          <span id="multi-item-count" class="text-xs px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 font-semibold">0 Item</span>
+         </div>
+
+         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-3">
+           <label class="block text-xs text-slate-300 mb-1">Kategori</label>
+           <select id="mi-kategori" onchange="handleMultiItemKategoriChange()" class="w-full px-3 py-2 bg-slate-800 border border-slate-600 text-slate-100 rounded-lg text-xs outline-none">
+            ${katOptions.map(k => `<option value="${k}" ${k === defaultKategori ? 'selected' : ''}>${k}</option>`).join('')}
+           </select>
+          </div>
+          <div class="sm:col-span-5">
+           <label class="block text-xs text-slate-300 mb-1">Pilih Barang (Tersedia)</label>
+           <select id="mi-barang" class="w-full px-3 py-2 bg-slate-800 border border-slate-600 text-slate-100 rounded-lg text-xs outline-none"></select>
+          </div>
+          <div class="sm:col-span-2">
+           <label class="block text-xs text-slate-300 mb-1">Jumlah</label>
+           <input type="number" id="mi-jumlah" min="1" value="1" class="w-full px-3 py-2 bg-slate-800 border border-slate-600 text-slate-100 rounded-lg text-xs outline-none">
+          </div>
+          <div class="sm:col-span-2">
+           <button type="button" onclick="addDraftMultiItem()" class="w-full px-3 py-2 bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-lg text-xs font-semibold hover:shadow transition">+ Tambah</button>
+          </div>
+         </div>
+
+         <div class="overflow-x-auto border border-slate-700 rounded-lg">
+          <table class="w-full text-xs">
+           <thead class="bg-slate-800">
+            <tr>
+             <th class="px-3 py-2 text-left text-slate-300">No</th>
+             <th class="px-3 py-2 text-left text-slate-300">Nama Barang</th>
+             <th class="px-3 py-2 text-left text-slate-300">Kategori</th>
+             <th class="px-3 py-2 text-center text-slate-300">Jumlah</th>
+             <th class="px-3 py-2 text-center text-slate-300">Aksi</th>
+            </tr>
+           </thead>
+           <tbody id="mi-draft-tbody" class="divide-y divide-slate-800 bg-slate-900/50"></tbody>
+          </table>
+         </div>
+        </div>
+      `;
+    }
+
+    function handleMultiItemKategoriChange() {
+      const kat = document.getElementById('mi-kategori')?.value || 'Barang Modal';
+      const sel = document.getElementById('mi-barang');
+      if (!sel) return;
+      const filtered = filterBarangByKategori(kat, true);
+      sel.innerHTML = filtered.length === 0
+        ? `<option value="">Tidak ada stok tersedia (${kat})</option>`
+        : `<option value="">Pilih Barang</option>` + filtered.map(b =>
+            `<option value="${b.nama}" data-stok="${b.stok_sarpras ?? 0}" data-satuan="${b.satuan || ''}">${b.nama} — Tersedia: ${b.stok_sarpras ?? 0} ${b.satuan || ''}</option>`
+          ).join('');
+    }
+
+    function addDraftMultiItem() {
+      const kat = document.getElementById('mi-kategori')?.value || 'Barang Modal';
+      const brgSel = document.getElementById('mi-barang');
+      const namaBarang = brgSel?.value || '';
+      const jml = Number(document.getElementById('mi-jumlah')?.value || 0);
+      const stokTersedia = Number(brgSel?.selectedOptions?.[0]?.dataset?.stok ?? 999999);
+
+      if (!namaBarang) {
+        showToast('⚠️ Pilih barang terlebih dahulu!', 'error');
+        return;
+      }
+      if (jml <= 0) {
+        showToast('⚠️ Jumlah barang harus lebih dari 0!', 'error');
+        return;
+      }
+
+      const existingIdx = multiItemDrafts.findIndex(d => d.nama_barang === namaBarang && d.kategori === kat);
+      const totalKebutuhan = existingIdx >= 0 ? multiItemDrafts[existingIdx].jumlah + jml : jml;
+      if (totalKebutuhan > stokTersedia) {
+        showToast(`⚠️ Jumlah (${totalKebutuhan}) melebihi stok di Sarpras (${stokTersedia})!`, 'error');
+        return;
+      }
+
+      if (existingIdx >= 0) {
+        multiItemDrafts[existingIdx].jumlah += jml;
+      } else {
+        multiItemDrafts.push({ kategori: kat, nama_barang: namaBarang, jumlah: jml });
+      }
+
+      document.getElementById('mi-jumlah').value = 1;
+      renderDraftMultiItems();
+    }
+
+    function removeDraftMultiItem(index) {
+      multiItemDrafts.splice(index, 1);
+      renderDraftMultiItems();
+    }
+
+    function renderDraftMultiItems() {
+      const tbody = document.getElementById('mi-draft-tbody');
+      const countBadge = document.getElementById('multi-item-count');
+      if (countBadge) countBadge.textContent = `${multiItemDrafts.length} Item`;
+      if (!tbody) return;
+
+      if (multiItemDrafts.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-3 py-4 text-center text-slate-400 italic">Belum ada item ditambahkan. Klik "+ Tambah" untuk memasukkan item (atau isi field satuan di atas).</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = multiItemDrafts.map((item, idx) => `
+        <tr>
+          <td class="px-3 py-2 text-slate-300">${idx + 1}</td>
+          <td class="px-3 py-2 text-slate-100 font-medium">${item.nama_barang}</td>
+          <td class="px-3 py-2 text-slate-300">${item.kategori}</td>
+          <td class="px-3 py-2 text-center font-bold text-teal-300">${item.jumlah}</td>
+          <td class="px-3 py-2 text-center">
+            <button type="button" onclick="removeDraftMultiItem(${idx})" class="text-rose-400 hover:text-rose-300 font-semibold">✕ Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
     function buildFieldInput(field, value = '', selectedKategori = '', currentModalType = '') {
       const commonClass = "w-full px-4 py-2.5 border border-slate-600 bg-slate-700/50 text-slate-100 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none";
       const readonlyClass = field.readonly ? "bg-slate-800 text-slate-400 cursor-not-allowed" : "";
@@ -1686,11 +2039,13 @@
       await preloadMasterOptions();
       currentModal = type;
       editRecordId = recordId;
+      multiItemDrafts = [];
       const config = FORM_CONFIGS[type];
       if (!config) return;
 
       const records = cachedRecords[type] || [];
       const existing = recordId ? records.find(r => r.id === recordId) : null;
+      const isMultiAdd = !existing && MULTI_ITEM_MODAL_KEYS.includes(type);
 
       document.getElementById('modal-title').textContent = existing ? `Edit ${config.title}` : config.title;
       document.getElementById('submit-btn-text').textContent = existing ? 'Perbarui Data' : 'Simpan';
@@ -1702,7 +2057,11 @@
       const initialKategori = existing?.kategori ?? preset.kategori ?? 'Barang Modal';
 
       const modalForm = document.getElementById('modal-form');
-      modalForm.innerHTML = config.fields.map(field => {
+      const fieldsToRender = isMultiAdd
+        ? config.fields.filter(f => !['kategori', 'nama_barang', 'jumlah'].includes(f.name))
+        : config.fields;
+
+      let html = fieldsToRender.map(field => {
         let val = existing ? existing[field.name] : (preset[field.name] ?? '');
         if (!existing && val === '') {
           if (field.name === 'no') val = records.length + 1;
@@ -1722,7 +2081,16 @@
         return buildFieldInput(field, val, initialKategori, type);
       }).join('');
 
-      if (['peminjaman', 'peminjaman_sementara', 'penyerahan'].includes(type)) {
+      if (isMultiAdd) {
+        html += renderMultiItemPickerBox(initialKategori);
+      }
+
+      modalForm.innerHTML = html;
+
+      if (isMultiAdd) {
+        handleMultiItemKategoriChange();
+        renderDraftMultiItems();
+      } else if (['peminjaman', 'peminjaman_sementara', 'penyerahan'].includes(type)) {
         populateBarangSelect(modalForm, initialKategori, true, existing?.nama_barang || preset.nama_barang || '');
       } else if (type === 'barangrusak') {
         populateBarangSelect(modalForm, initialKategori, false, existing?.nama_barang || preset.nama_barang || '');
@@ -1738,6 +2106,7 @@
     function closeModal() {
       document.getElementById('modal').classList.add('hidden');
       editRecordId = null;
+      multiItemDrafts = [];
     }
 
     function requestEdit(key, recordId) {
@@ -1845,35 +2214,57 @@
           if (res.error) throw res.error;
           await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, totalDelta: -jml });
         } else if (targetKey === 'peminjaman') {
-          const jml = Number(formObj.jumlah || 0);
-          const prevPin = isEdit ? (cachedRecords.peminjaman || []).find(r => r.id === editRecordId) : null;
-          const prevJml = prevPin ? Number(prevPin.jumlah || 0) : 0;
-          const prevKembali = prevPin ? Number(prevPin.jumlah_kembali || 0) : 0;
-
-          const payload = {
-            no: formObj.no ? Number(formObj.no) : null,
-            id_pinjam: formObj.id_pinjam?.trim(),
-            nama_barang: formObj.nama_barang,
-            kategori: formObj.kategori || 'Barang Modal',
-            nama_peminjam: formObj.nama_peminjam,
-            pengurus_nama: formObj.pengurus_nama,
-            tgl_pinjam: formObj.tgl_pinjam,
-            tgl_kembali_rencana: formObj.tgl_kembali_rencana || null,
-            jumlah: jml,
-            jumlah_kembali: isEdit ? prevKembali : 0,
-            status: isEdit ? (prevPin?.status || 'Dipinjam') : 'Dipinjam'
-          };
-          const res = isEdit
-            ? await client.from('peminjaman').update(payload).eq('id', editRecordId)
-            : await client.from('peminjaman').insert([payload]);
-          if (res.error) throw res.error;
-
           if (!isEdit) {
-            await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, dipinjamDelta: jml });
-          } else if (prevPin && prevPin.status !== 'Selesai') {
-            const deltaPinjam = jml - prevJml;
-            if (deltaPinjam !== 0) {
-              await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -deltaPinjam, dipinjamDelta: deltaPinjam });
+            if (!multiItemDrafts.length) {
+              throw new Error('Tambahkan minimal 1 item barang ke dalam daftar sebelum menyimpan.');
+            }
+            for (let i = 0; i < multiItemDrafts.length; i++) {
+              const item = multiItemDrafts[i];
+              const jml = Number(item.jumlah || 0);
+              const payload = {
+                no: formObj.no ? Number(formObj.no) + i : null,
+                id_pinjam: formObj.id_pinjam?.trim(),
+                nama_barang: item.nama_barang,
+                kategori: item.kategori || 'Barang Modal',
+                nama_peminjam: formObj.nama_peminjam,
+                pengurus_nama: formObj.pengurus_nama,
+                tgl_pinjam: formObj.tgl_pinjam,
+                tgl_kembali_rencana: formObj.tgl_kembali_rencana || null,
+                jumlah: jml,
+                jumlah_kembali: 0,
+                status: 'Dipinjam'
+              };
+              const res = await client.from('peminjaman').insert([payload]);
+              if (res.error) throw res.error;
+              await adjustBarangStock(item.nama_barang, { sarprasDelta: -jml, dipinjamDelta: jml });
+            }
+          } else {
+            const jml = Number(formObj.jumlah || 0);
+            const prevPin = (cachedRecords.peminjaman || []).find(r => r.id === editRecordId);
+            const prevJml = prevPin ? Number(prevPin.jumlah || 0) : 0;
+            const prevKembali = prevPin ? Number(prevPin.jumlah_kembali || 0) : 0;
+
+            const payload = {
+              no: formObj.no ? Number(formObj.no) : null,
+              id_pinjam: formObj.id_pinjam?.trim(),
+              nama_barang: formObj.nama_barang,
+              kategori: formObj.kategori || 'Barang Modal',
+              nama_peminjam: formObj.nama_peminjam,
+              pengurus_nama: formObj.pengurus_nama,
+              tgl_pinjam: formObj.tgl_pinjam,
+              tgl_kembali_rencana: formObj.tgl_kembali_rencana || null,
+              jumlah: jml,
+              jumlah_kembali: prevKembali,
+              status: prevPin?.status || 'Dipinjam'
+            };
+            const res = await client.from('peminjaman').update(payload).eq('id', editRecordId);
+            if (res.error) throw res.error;
+
+            if (prevPin && prevPin.status !== 'Selesai') {
+              const deltaPinjam = jml - prevJml;
+              if (deltaPinjam !== 0) {
+                await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -deltaPinjam, dipinjamDelta: deltaPinjam });
+              }
             }
           }
         } else if (targetKey === 'pengembalian') {
@@ -1923,64 +2314,107 @@
             }]);
           }
         } else if (targetKey === 'peminjaman_sementara') {
-          const jml = Number(formObj.jumlah || 1);
-          const prevSem = isEdit ? (cachedRecords.peminjaman_sementara || []).find(r => r.id === editRecordId) : null;
-          const prevJml = prevSem ? Number(prevSem.jumlah || 1) : 1;
-
-          const payload = {
-            no: formObj.no ? Number(formObj.no) : null,
-            kode_log: formObj.kode_log?.trim(),
-            nama_barang: formObj.nama_barang,
-            kategori: formObj.kategori || 'Barang Modal',
-            nama_peminjam: formObj.nama_peminjam,
-            ruang_kelas: formObj.ruang_kelas?.trim(),
-            keperluan: formObj.keperluan?.trim() || null,
-            tanggal: formObj.tanggal,
-            jam_pinjam: formObj.jam_pinjam,
-            jam_rencana_kembali: formObj.jam_rencana_kembali || null,
-            jumlah: jml,
-            status: isEdit ? (prevSem?.status || 'Dipakai') : 'Dipakai'
-          };
-          const res = isEdit
-            ? await client.from('peminjaman_sementara').update(payload).eq('id', editRecordId)
-            : await client.from('peminjaman_sementara').insert([payload]);
-          if (res.error) throw res.error;
-
           if (!isEdit) {
-            await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, dipinjamDelta: jml });
-          } else if (prevSem && prevSem.status !== 'Selesai') {
-            const deltaPinjam = jml - prevJml;
-            if (deltaPinjam !== 0) {
-              await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -deltaPinjam, dipinjamDelta: deltaPinjam });
+            if (!multiItemDrafts.length) {
+              throw new Error('Tambahkan minimal 1 item barang ke dalam daftar sebelum menyimpan.');
+            }
+            for (let i = 0; i < multiItemDrafts.length; i++) {
+              const item = multiItemDrafts[i];
+              const jml = Number(item.jumlah || 1);
+              const payload = {
+                no: formObj.no ? Number(formObj.no) + i : null,
+                kode_log: formObj.kode_log?.trim(),
+                nama_barang: item.nama_barang,
+                kategori: item.kategori || 'Barang Modal',
+                nama_peminjam: formObj.nama_peminjam,
+                ruang_kelas: formObj.ruang_kelas?.trim(),
+                keperluan: formObj.keperluan?.trim() || null,
+                tanggal: formObj.tanggal,
+                jam_pinjam: formObj.jam_pinjam,
+                jam_rencana_kembali: formObj.jam_rencana_kembali || null,
+                jumlah: jml,
+                status: 'Dipakai'
+              };
+              const res = await client.from('peminjaman_sementara').insert([payload]);
+              if (res.error) throw res.error;
+              await adjustBarangStock(item.nama_barang, { sarprasDelta: -jml, dipinjamDelta: jml });
+            }
+          } else {
+            const jml = Number(formObj.jumlah || 1);
+            const prevSem = (cachedRecords.peminjaman_sementara || []).find(r => r.id === editRecordId);
+            const prevJml = prevSem ? Number(prevSem.jumlah || 1) : 1;
+
+            const payload = {
+              no: formObj.no ? Number(formObj.no) : null,
+              kode_log: formObj.kode_log?.trim(),
+              nama_barang: formObj.nama_barang,
+              kategori: formObj.kategori || 'Barang Modal',
+              nama_peminjam: formObj.nama_peminjam,
+              ruang_kelas: formObj.ruang_kelas?.trim(),
+              keperluan: formObj.keperluan?.trim() || null,
+              tanggal: formObj.tanggal,
+              jam_pinjam: formObj.jam_pinjam,
+              jam_rencana_kembali: formObj.jam_rencana_kembali || null,
+              jumlah: jml,
+              status: prevSem?.status || 'Dipakai'
+            };
+            const res = await client.from('peminjaman_sementara').update(payload).eq('id', editRecordId);
+            if (res.error) throw res.error;
+
+            if (prevSem && prevSem.status !== 'Selesai') {
+              const deltaPinjam = jml - prevJml;
+              if (deltaPinjam !== 0) {
+                await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -deltaPinjam, dipinjamDelta: deltaPinjam });
+              }
             }
           }
         } else if (targetKey === 'penyerahan') {
-          const jml = Number(formObj.jumlah || 1);
-          const prevSerah = isEdit ? (cachedRecords.penyerahan || []).find(r => r.id === editRecordId) : null;
-          const prevJml = prevSerah ? Number(prevSerah.jumlah || 1) : 1;
           const pengurusObj = (cachedRecords.pengurus || []).find(p => p.nama === formObj.pihak_pertama_nama);
-
-          const payload = {
-            no: formObj.no ? Number(formObj.no) : null,
-            no_ba: formObj.no_ba?.trim(),
-            nama_barang: formObj.nama_barang,
-            kategori: formObj.kategori || 'Barang Modal',
-            jumlah: jml,
-            pihak_pertama_nama: formObj.pihak_pertama_nama,
-            pihak_pertama_jabatan: pengurusObj?.jabatan || 'Pengurus Barang / PKS Sarpras',
-            pihak_kedua_nama: formObj.pihak_kedua_nama,
-            pihak_kedua_unit: formObj.pihak_kedua_unit?.trim() || 'SMP Negeri 8 Cikarang Utara',
-            tgl_serah: formObj.tgl_serah,
-            keterangan: formObj.keterangan?.trim() || null
-          };
-          const res = isEdit
-            ? await client.from('penyerahan').update(payload).eq('id', editRecordId)
-            : await client.from('penyerahan').insert([payload]);
-          if (res.error) throw res.error;
-
           if (!isEdit) {
-            await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -jml, diserahkanDelta: jml });
+            if (!multiItemDrafts.length) {
+              throw new Error('Tambahkan minimal 1 item barang ke dalam daftar sebelum menyimpan.');
+            }
+            for (let i = 0; i < multiItemDrafts.length; i++) {
+              const item = multiItemDrafts[i];
+              const jml = Number(item.jumlah || 1);
+              const payload = {
+                no: formObj.no ? Number(formObj.no) + i : null,
+                no_ba: formObj.no_ba?.trim(),
+                nama_barang: item.nama_barang,
+                kategori: item.kategori || 'Barang Modal',
+                jumlah: jml,
+                pihak_pertama_nama: formObj.pihak_pertama_nama,
+                pihak_pertama_jabatan: pengurusObj?.jabatan || 'Pengurus Barang / PKS Sarpras',
+                pihak_kedua_nama: formObj.pihak_kedua_nama,
+                pihak_kedua_unit: formObj.pihak_kedua_unit?.trim() || 'SMP Negeri 8 Cikarang Utara',
+                tgl_serah: formObj.tgl_serah,
+                keterangan: formObj.keterangan?.trim() || null
+              };
+              const res = await client.from('penyerahan').insert([payload]);
+              if (res.error) throw res.error;
+              await adjustBarangStock(item.nama_barang, { sarprasDelta: -jml, diserahkanDelta: jml });
+            }
           } else {
+            const jml = Number(formObj.jumlah || 1);
+            const prevSerah = (cachedRecords.penyerahan || []).find(r => r.id === editRecordId);
+            const prevJml = prevSerah ? Number(prevSerah.jumlah || 1) : 1;
+
+            const payload = {
+              no: formObj.no ? Number(formObj.no) : null,
+              no_ba: formObj.no_ba?.trim(),
+              nama_barang: formObj.nama_barang,
+              kategori: formObj.kategori || 'Barang Modal',
+              jumlah: jml,
+              pihak_pertama_nama: formObj.pihak_pertama_nama,
+              pihak_pertama_jabatan: pengurusObj?.jabatan || 'Pengurus Barang / PKS Sarpras',
+              pihak_kedua_nama: formObj.pihak_kedua_nama,
+              pihak_kedua_unit: formObj.pihak_kedua_unit?.trim() || 'SMP Negeri 8 Cikarang Utara',
+              tgl_serah: formObj.tgl_serah,
+              keterangan: formObj.keterangan?.trim() || null
+            };
+            const res = await client.from('penyerahan').update(payload).eq('id', editRecordId);
+            if (res.error) throw res.error;
+
             const deltaSerah = jml - prevJml;
             if (deltaSerah !== 0) {
               await adjustBarangStock(formObj.nama_barang, { sarprasDelta: -deltaSerah, diserahkanDelta: deltaSerah });
@@ -2065,11 +2499,19 @@
         showToast('❌ Gagal memuat data: ' + error.message, 'error');
         return;
       }
+     
 
+cachedRecords[key] = data || [];
+renderTable(key, cachedRecords[key]);
       cachedRecords[key] = data || [];
       renderTable(key, cachedRecords[key]);
+      cachedRecords[key] = data || [];
+      renderTable(key, cachedRecords[key]);
+      if (['realisasi', 'peminjaman', 'peminjaman_sementara', 'penyerahan', ...STOCK_TAB_KEYS].includes(key)) {
+        refreshAllCategoryHistoryPanels();
+      }
     }
-
+    
     function renderTable(key, records) {
       const tbody = document.getElementById(`table-${key}`);
       const countEl = document.getElementById(`count-${key}`);
@@ -2223,6 +2665,7 @@
               <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs ${isDipakai ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${r.status || 'Dipakai'}</span></td>
               <td class="px-4 py-3 flex items-center gap-2">
                 ${isDipakai ? `<button onclick="selesaikanPeminjamanSementara('${r.id}')" class="px-2 py-1 text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 rounded border border-emerald-500/40" title="Tandai Selesai / Kembali">✅ Kembali</button>` : ''}
+                <button onclick="openBAPreview('peminjaman_sementara', '${r.id}')" class="text-cyan-400 hover:text-cyan-300 font-semibold text-xs" title="Cetak BA Sementara">🖨️ BA</button>
                 <button onclick="requestEdit('peminjaman_sementara', '${r.id}')" class="text-blue-400 hover:text-blue-300" title="Edit">📝</button>
                 <button onclick="initiateDelete('peminjaman_sementara', '${r.id}')" class="text-red-400 hover:text-red-300" title="Hapus">🗑️</button>
               </td>
@@ -2296,6 +2739,7 @@
       showToast('✅ Data berhasil dihapus', 'success');
       cancelDelete();
       await loadData(targetKey);
+      refreshAllCategoryHistoryPanels();
       updateStats();
     }
 
@@ -2304,6 +2748,109 @@
       deleteTargetId = null;
       document.getElementById('delete-modal').classList.add('hidden');
       document.getElementById('delete-error').classList.add('hidden');
+    }
+
+    function getCategoryHistoryItems(catKey) {
+      const targetCat = KATEGORI_BY_KEY[catKey] || catKey;
+      const items = [];
+
+      (cachedRecords.realisasi || []).forEach(r => {
+        if ((r.kategori || '') === targetCat) {
+          items.push({
+            id: r.id,
+            sourceKey: 'realisasi',
+            kodeOrNo: r.no_surat || '-',
+            jenis: 'Realisasi Pakai',
+            barang: r.nama_barang || '-',
+            jumlah: r.jumlah || 0,
+            pihak: r.nama_pemakai || '-',
+            tanggal: r.tanggal || '-'
+          });
+        }
+      });
+
+      (cachedRecords.peminjaman || []).forEach(r => {
+        if ((r.kategori || 'Barang Modal') === targetCat) {
+          items.push({
+            id: r.id,
+            sourceKey: 'peminjaman',
+            kodeOrNo: r.id_pinjam || '-',
+            jenis: `Pinjam (${r.status || 'Dipinjam'})`,
+            barang: r.nama_barang || '-',
+            jumlah: r.jumlah || 0,
+            pihak: r.nama_peminjam || '-',
+            tanggal: r.tgl_pinjam || '-'
+          });
+        }
+      });
+
+      (cachedRecords.peminjaman_sementara || []).forEach(r => {
+        if ((r.kategori || 'Barang Modal') === targetCat) {
+          items.push({
+            id: r.id,
+            sourceKey: 'peminjaman_sementara',
+            kodeOrNo: r.kode_log || '-',
+            jenis: `Sementara (${r.status || 'Dipakai'})`,
+            barang: r.nama_barang || '-',
+            jumlah: r.jumlah ?? 1,
+            pihak: `${r.nama_peminjam || '-'} (${r.ruang_kelas || '-'})`,
+            tanggal: r.tanggal || '-'
+          });
+        }
+      });
+
+      (cachedRecords.penyerahan || []).forEach(r => {
+        if ((r.kategori || 'Barang Modal') === targetCat) {
+          items.push({
+            id: r.id,
+            sourceKey: 'penyerahan',
+            kodeOrNo: r.no_ba || '-',
+            jenis: 'Penyerahan (BA)',
+            barang: r.nama_barang || '-',
+            jumlah: r.jumlah || 1,
+            pihak: `${r.pihak_kedua_nama || '-'} (${r.pihak_kedua_unit || '-'})`,
+            tanggal: r.tgl_serah || '-'
+          });
+        }
+      });
+
+      return items;
+    }
+
+    function renderCategoryHistoryPanel(catKey) {
+      const tbodyId = catKey === 'habispakai' ? 'table-realisasi' : `table-riwayat-${catKey}`;
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+
+      const kw = (document.getElementById(`search-riwayat-${catKey}`)?.value || '').toLowerCase().trim();
+      const rows = getCategoryHistoryItems(catKey).filter(item => {
+        if (!kw) return true;
+        return [item.kodeOrNo, item.jenis, item.barang, item.pihak, item.tanggal]
+          .some(val => String(val || '').toLowerCase().includes(kw));
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-5 text-center text-slate-400 italic">Belum ada riwayat realisasi atau transaksi untuk kategori ini</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
+          <td class="px-4 py-2 font-mono text-emerald-300">${r.kodeOrNo}</td>
+          <td class="px-4 py-2 text-slate-300 text-xs">${r.jenis}</td>
+          <td class="px-4 py-2 text-slate-200 font-medium">${r.barang}</td>
+          <td class="px-4 py-2 text-emerald-400 font-semibold">${r.jumlah}</td>
+          <td class="px-4 py-2 text-slate-300">${r.pihak}</td>
+          <td class="px-4 py-2 text-slate-300">${r.tanggal}</td>
+          <td class="px-4 py-2 flex items-center gap-3">
+            <button onclick="openBAPreview('${r.sourceKey}', '${r.id}')" class="text-teal-400 hover:text-teal-300 font-semibold text-xs">🖨️ Cetak BA</button>
+            <button onclick="initiateDelete('${r.sourceKey}', '${r.id}')" class="text-red-400 hover:text-red-300 text-xs">🗑️ Hapus</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function refreshAllCategoryHistoryPanels() {
+      STOCK_TAB_KEYS.forEach(catKey => renderCategoryHistoryPanel(catKey));
     }
 
     function switchTab(tabName, clickedEl = null) {
@@ -2436,9 +2983,37 @@
       setTimeout(() => toast.remove(), 3000);
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      initSupabaseClient();
-    });
+    document.addEventListener(
+    'DOMContentLoaded',
+    async () => {
+        initSupabaseClient();
+        const savedUser =
+            sessionStorage.getItem(
+                'sarpras_user'
+            );
+        if (!savedUser) return;
+        try {
+            CURRENT_USER =
+                JSON.parse(savedUser);
+            DELETE_CODE =
+                CURRENT_USER.delete_code || '';
+            document.getElementById(
+                'login-screen'
+            ).classList.add('hidden');
+            document.getElementById(
+                'app'
+            ).classList.remove('hidden');
+            updateDate();
+            await preloadMasterOptions();
+            updateStats();
+        } catch (err) {
+            sessionStorage.removeItem(
+                'sarpras_user'
+            );
+        }
+    }
+);
+    
 
     let pendingBAData = null;
     let baPhotoDataUrl = '';
@@ -2447,9 +3022,28 @@
       if (!row) return '-';
       if (type === 'penyerahan') return row.no_ba || '-';
       if (type === 'peminjaman') return row.id_pinjam || '-';
+      if (type === 'peminjaman_sementara') return row.kode_log || '-';
       if (type === 'pengembalian') return row.id_kembali || '-';
       if (type === 'realisasi') return row.no_surat || '-';
       return '-';
+    }
+
+    function getGroupedRowsForBA(type, row) {
+      const list = cachedRecords[type] || [];
+      if (!row) return [];
+      if (type === 'penyerahan' && row.no_ba) {
+        const grouped = list.filter(r => r.no_ba === row.no_ba);
+        return grouped.length ? grouped : [row];
+      }
+      if (type === 'peminjaman' && row.id_pinjam) {
+        const grouped = list.filter(r => r.id_pinjam === row.id_pinjam);
+        return grouped.length ? grouped : [row];
+      }
+      if (type === 'peminjaman_sementara' && row.kode_log) {
+        const grouped = list.filter(r => r.kode_log === row.kode_log);
+        return grouped.length ? grouped : [row];
+      }
+      return [row];
     }
 
     function handleBANumberModeChange() {
@@ -2545,6 +3139,7 @@
     function executePrintBA() {
       if (!pendingBAData) return;
       const { type, row } = pendingBAData;
+      const items = getGroupedRowsForBA(type, row);
       const pengurusAktif = (cachedRecords.pengurus || []).find(p => p.aktif !== false);
       const defaultPihak1 = pengurusAktif?.nama || 'Pengurus Barang / PKS Sarpras';
       const defaultJab1 = pengurusAktif?.jabatan || 'Pengurus Barang / PKS Sarpras';
@@ -2554,7 +3149,7 @@
       const includeKepsek = (document.getElementById('ba-include-kepsek')?.value || 'yes') === 'yes';
 
       let nomor = getDefaultBANumber(type, row);
-      let tglRaw = '', pihak1 = defaultPihak1, jab1 = defaultJab1, pihak2 = '-', unit2 = 'SMP Negeri 8 Cikarang Utara', barang = '-', jumlah = '-', status = '-', judul = 'BERITA ACARA', ket = '';
+      let tglRaw = '', pihak1 = defaultPihak1, jab1 = defaultJab1, pihak2 = '-', unit2 = 'SMP Negeri 8 Cikarang Utara', judul = 'BERITA ACARA', ket = '';
 
       if (type === 'penyerahan') {
         judul = 'BERITA ACARA PENYERAHAN BARANG';
@@ -2563,19 +3158,21 @@
         jab1 = row.pihak_pertama_jabatan || defaultJab1;
         pihak2 = row.pihak_kedua_nama;
         unit2 = row.pihak_kedua_unit || unit2;
-        barang = row.nama_barang;
-        jumlah = row.jumlah;
-        status = `Diserahkan${row.kategori ? ' (' + row.kategori + ')' : ''}`;
         ket = 'PIHAK PERTAMA menyerahkan kepada PIHAK KEDUA, dan PIHAK KEDUA menyatakan telah menerima barang dari PIHAK PERTAMA dengan rincian sebagai berikut:';
       } else if (type === 'peminjaman') {
         judul = 'BERITA ACARA PEMINJAMAN BARANG';
         tglRaw = row.tgl_pinjam;
         pihak1 = row.pengurus_nama || defaultPihak1;
         pihak2 = row.nama_peminjam;
-        barang = row.nama_barang;
-        jumlah = row.jumlah;
-        status = `${row.status || 'Dipinjam'}${row.kategori ? ' (' + row.kategori + ')' : ''}`;
         ket = 'PIHAK PERTAMA meminjamkan kepada PIHAK KEDUA barang dengan rincian sebagai berikut untuk digunakan sesuai ketentuan:';
+      } else if (type === 'peminjaman_sementara') {
+        judul = 'BERITA ACARA PEMINJAMAN SEMENTARA / HARIAN';
+        tglRaw = row.tanggal;
+        pihak1 = defaultPihak1;
+        jab1 = defaultJab1;
+        pihak2 = row.nama_peminjam;
+        unit2 = row.ruang_kelas || 'SMP Negeri 8 Cikarang Utara';
+        ket = `PIHAK PERTAMA memberikan izin pemakaian sementara kepada PIHAK KEDUA (${row.ruang_kelas || '-'}, jam ${(row.jam_pinjam || '-').slice(0, 5)}) dengan rincian barang sebagai berikut:`;
       } else if (type === 'pengembalian') {
         judul = 'BERITA ACARA PENGEMBALIAN BARANG';
         tglRaw = row.tgl_kembali;
@@ -2583,9 +3180,6 @@
         jab1 = 'Pihak Yang Mengembalikan';
         pihak2 = defaultPihak1;
         unit2 = defaultJab1;
-        barang = row.nama_barang;
-        jumlah = row.jumlah_kembali;
-        status = `Dikembalikan (${row.kondisi_kembali || 'Baik'})`;
         ket = 'PIHAK PERTAMA mengembalikan kepada PIHAK KEDUA barang pinjaman dengan rincian sebagai berikut:';
       } else if (type === 'realisasi') {
         judul = `BERITA ACARA PEMAKAIAN BARANG (${(row.kategori || 'HABIS PAKAI').toUpperCase()})`;
@@ -2594,9 +3188,6 @@
         jab1 = defaultJab1;
         pihak2 = row.nama_pemakai;
         unit2 = 'SMP Negeri 8 Cikarang Utara';
-        barang = row.nama_barang;
-        jumlah = row.jumlah;
-        status = `Digunakan (${row.kategori || 'Habis Pakai'})`;
         ket = 'PIHAK PERTAMA telah menyerahkan/merealisasikan kepada PIHAK KEDUA barang untuk keperluan operasional/pembelajaran dengan rincian sebagai berikut:';
       }
 
@@ -2613,9 +3204,42 @@
       document.getElementById('p-nama2').textContent = pihak2 || '-';
       document.getElementById('p-jabatan2').textContent = unit2 || '-';
       document.getElementById('p-keterangan').textContent = ket;
-      document.getElementById('p-barang').textContent = barang || '-';
-      document.getElementById('p-jumlah').textContent = jumlah || '-';
-      document.getElementById('p-status').textContent = status || '-';
+
+      const itemsTbody = document.getElementById('p-items-tbody');
+      if (itemsTbody) {
+        itemsTbody.innerHTML = items.map((it, idx) => {
+          let brgNama = it.nama_barang || '-';
+          let jmlVal = '-';
+          let stVal = '-';
+
+          if (type === 'penyerahan') {
+            jmlVal = it.jumlah ?? 1;
+            stVal = `Diserahkan${it.kategori ? ' (' + it.kategori + ')' : ''}`;
+          } else if (type === 'peminjaman') {
+            jmlVal = it.jumlah ?? 0;
+            stVal = `${it.status || 'Dipinjam'}${it.kategori ? ' (' + it.kategori + ')' : ''}`;
+          } else if (type === 'peminjaman_sementara') {
+            jmlVal = it.jumlah ?? 1;
+            stVal = `${it.status || 'Dipakai'}${it.ruang_kelas ? ' @ ' + it.ruang_kelas : ''}`;
+          } else if (type === 'pengembalian') {
+            jmlVal = it.jumlah_kembali ?? 0;
+            stVal = `Dikembalikan (${it.kondisi_kembali || 'Baik'})`;
+          } else if (type === 'realisasi') {
+            jmlVal = it.jumlah ?? 0;
+            stVal = `Digunakan (${it.kategori || 'Habis Pakai'})`;
+          }
+
+          return `
+            <tr>
+             <td style="border: 1px solid #000; padding: 6px 8px; text-align: center;">${idx + 1}</td>
+             <td style="border: 1px solid #000; padding: 6px 8px; text-align: left;">${brgNama}</td>
+             <td style="border: 1px solid #000; padding: 6px 8px; text-align: center;">${jmlVal}</td>
+             <td style="border: 1px solid #000; padding: 6px 8px; text-align: center;">${stVal}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
       document.getElementById('ttd-1').textContent = pihak1 || '-';
       document.getElementById('ttd-2').textContent = pihak2 || '-';
 
