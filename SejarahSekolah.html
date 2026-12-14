@@ -1,212 +1,272 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sejarah & Profil Sekolah | SMP NEGERI 8 CIKARANG UTARA</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
-    
-    <style>
-        :root {
-            --primary: #004aad;  
-            --accent: #00bcd4;  
-            --secondary: #ff9800; 
-            --bg-light: #e0f7fa;   
-            --font-heading: 'Playfair Display', serif;
-            --font-body: 'Poppins', sans-serif;
-            --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-        body {
-            font-family: var(--font-body);
-            margin: 0;
-            padding: 0;
-            color: #212529;
-            background-color: white;
-            line-height: 1.6;
-        }
-        h1, h2, h3 {
-            font-family: var(--font-heading);
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sejarah &amp; Profil Sekolah — SMP Negeri 8 Cikarang Utara</title>
+  <meta name="description" content="Sejarah, jejak langkah, dan linimasa perkembangan SMP Negeri 8 Cikarang Utara, Kabupaten Bekasi.">
+  <meta name="theme-color" content="#17396b">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-dark: #17396b;
+      --teal: #1c5aa6;
+      --gold: #e2a523;
+      --mist: #f2f1ef;
+      --white: #ffffff;
+      --ink: #2b3434;
+      --muted: #5b6667;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Alegreya Sans", system-ui, sans-serif;
+      color: var(--muted);
+      background: var(--white);
+      font-size: 1.06rem;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4, .brand-name, .site-nav .nav-link, .btn-form, .stat-number, .timeline-date {
+      font-family: "Philosopher", Georgia, serif;
+    }
+    h1, h2, h3, h4 { color: var(--ink); }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
+    .wrap { max-width: 1160px; }
 
-        .top-bar {
-            background-color: var(--primary);
-            color: white;
-            font-size: 0.85rem;
-        }
-        .navbar {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .nav-link {
-            font-weight: 500;
-            color: #333 !important;
-            transition: color 0.3s;
-        }
-        .nav-link:hover, .nav-link.active {
-            color: var(--accent) !important;
-        }
+    /* Bar atas */
+    .topbar { background: var(--teal-dark); color: #c8d6ea; font-size: .88rem; }
+    .topbar a { color: #c8d6ea; text-decoration: none; }
+    .topbar a:hover { color: var(--white); }
+    .topbar .label { color: var(--white); font-weight: 700; }
+    .social { display: flex; gap: .45rem; }
+    .social a { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--white); }
+    .social .fb { background: #3b5998; }
+    .social .ig { background: #c13584; }
+    .social .yt { background: #cd201f; }
+    .social a:hover { opacity: .85; color: var(--white); }
 
-        .hero {
+    /* Navigasi */
+    .site-nav { position: absolute; top: 44px; left: 0; right: 0; z-index: 1030; background: linear-gradient(to bottom, rgba(12, 30, 58, .65), rgba(12, 30, 58, 0)); transition: background .25s, box-shadow .25s; }
+    .site-nav.scrolled { position: fixed; top: 0; background: var(--white); box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+    .site-nav .navbar-brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+    .brand-name { font-weight: 700; font-size: 1.05rem; line-height: 1.1; color: var(--white); }
+    .brand-sub { font-size: .8rem; color: rgba(255,255,255,.85); }
+    .site-nav.scrolled .brand-name { color: var(--teal); }
+    .site-nav.scrolled .brand-sub { color: var(--muted); }
+    .site-nav .nav-link { color: var(--white) !important; font-size: 1rem; padding: 1.5rem .8rem !important; }
+    .site-nav .nav-link:hover, .site-nav .nav-link.show, .site-nav .nav-link.active { color: var(--gold) !important; }
+    .site-nav.scrolled .nav-link { color: var(--ink) !important; }
+    .site-nav.scrolled .nav-link:hover, .site-nav.scrolled .nav-link.active { color: var(--gold) !important; }
+    .site-nav .dropdown-menu { border: 0; border-top: 3px solid var(--gold); border-radius: 0; padding: .4rem 0; margin-top: 0; box-shadow: 0 10px 24px rgba(0,0,0,.12); min-width: 220px; }
+    .site-nav .dropdown-item { font-size: .95rem; padding: .5rem 1.1rem; color: var(--ink); }
+    .site-nav .dropdown-item:hover, .site-nav .dropdown-item.active { background: var(--mist); color: var(--teal); font-weight: 700; }
+    .site-nav .navbar-toggler { color: var(--white); font-size: 1.4rem; }
+    .site-nav.scrolled .navbar-toggler { color: var(--teal); }
 
-            padding-top: 100px; 
-            background: linear-gradient(rgba(0, 74, 173, 0.7), rgba(0, 188, 212, 0.7)), url('https://i.imgur.com/c1n4bWr.png') no-repeat center center/cover;
-            height: 65vh; 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
-        }
-        .hero h1 {
-            color: white;
-            font-size: 4em;
-            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
-        }
+    /* Sub-page Hero */
+    .page-hero {
+      position: relative;
+      min-height: 440px;
+      padding: 9rem 0 4.5rem;
+      display: flex;
+      align-items: flex-end;
+      background: var(--teal-dark) url("https://i.imgur.com/c1n4bWr.png") center 40% / cover no-repeat;
+      color: var(--white);
+    }
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 30, 58, .88) 0%, rgba(12, 30, 58, .55) 60%, rgba(12, 30, 58, .65) 100%);
+    }
+    .page-hero .container { position: relative; }
+    .breadcrumb-nav { font-size: .9rem; margin-bottom: .75rem; color: #c8d6ea; }
+    .breadcrumb-nav a { color: var(--gold); text-decoration: none; }
+    .breadcrumb-nav a:hover { text-decoration: underline; }
+    .page-hero h1 { color: var(--white); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: .75rem; }
+    .page-hero p { color: #e3ebf6; font-size: 1.15rem; max-width: 44rem; margin-bottom: 0; }
 
-        .section {
-            padding: 80px 5%;
-            max-width: 1200px;
-            margin: auto;
-        }
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-        .section-header h2 {
-            font-size: 3em;
-            position: relative;
-            padding-bottom: 10px;
-        }
-        .section-header h2::after {
-            content: '';
-            width: 80px;
-            height: 4px;
-            background-color: var(--secondary);
-            position: absolute;
-            left: 50%;
-            bottom: 0;
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            text-align: center;
-        }
-        .stat-card {
-            padding: 40px 20px;
-            background: linear-gradient(145deg, white, var(--bg-light));
-            border-radius: 15px;
-            box-shadow: var(--shadow-soft);
-            border-left: 5px solid var(--accent);
-            transition: all 0.4s;
-        }
-        .stat-card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-        .stat-card h3 {
-            font-size: 3.5em;
-            color: var(--secondary);
-            margin: 0 0 5px;
-        }
-        .stat-card p {
-            font-weight: 600;
-            color: var(--primary);
-            margin-top: 5px;
-        }
-        .timeline {
-            position: relative;
-            padding: 20px 0;
-        }
-        .timeline::after {
-            content: '';
-            position: absolute;
-            width: 4px;
-            background-color: var(--accent);
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            margin-left: -2px;
-        }
-        .timeline-container {
-            padding: 10px 40px;
-            position: relative;
-            background-color: inherit;
-            width: 50%;
-            box-sizing: border-box;
-        }
-        .timeline-container::after {
-            content: '';
-            position: absolute;
-            width: 25px;
-            height: 25px;
-            background-color: var(--primary);
-            border: 4px solid var(--secondary);
-            top: 15px;
-            border-radius: 50%;
-            z-index: 1;
-        }
-        .timeline-left { left: 0; }
-        .timeline-right { left: 50%; }
-        .timeline-left::after { right: -17px; }
-        .timeline-right::after { left: -17px; }
-        
-        .timeline-content {
-            padding: 20px 30px;
-            background-color: white;
-            position: relative;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            border: 1px solid #ddd;
-        }
-        .timeline-content h3 {
-            color: var(--primary);
-            margin-top: 0;
-            font-size: 1.5em;
-        }
-        .timeline-date {
-            font-weight: 700;
-            color: var(--secondary);
-            margin-bottom: 10px;
-        }
-        .footer {
-            background-color: #333;
-            color: white;
-            padding: 20px 0;
-            text-align: center;
-            font-size: 0.9rem;
-        }
+    /* Bagian Umum */
+    .section { padding: 4.5rem 0; }
+    .section-mist { background: var(--mist); }
+    .section-tint { background: #f3f7fc; }
+    .section-title { color: var(--teal); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: .6rem; }
+    .section-sub { color: var(--muted); max-width: 38rem; margin: 0 auto 2.5rem; }
 
-        @media screen and (max-width: 900px) {
-            .stats-grid { grid-template-columns: 1fr; }
-        }
-        @media screen and (max-width: 600px) {
-            .hero h1 { font-size: 2.5em; }
-            .timeline::after { left: 31px; }
-            .timeline-container { width: 100%; padding-left: 70px; padding-right: 25px; }
-            .timeline-left::after, .timeline-right::after { left: 15px; }
-            .timeline-right { left: 0%; }
-        }
-    </style>
-</head>
-<body>
+    /* Kartu Statistik (selaras dengan .program di index.html) */
+    .stat-card {
+      background: var(--white);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      height: 100%;
+      border-top: 3px solid var(--teal);
+      box-shadow: 0 2px 12px rgba(23, 57, 107, .06);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(23, 57, 107, .12);
+    }
+    .stat-card i {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: .9rem;
+    }
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      line-height: 1.1;
+      margin-bottom: .35rem;
+    }
+    .stat-label {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: .98rem;
+      margin: 0;
+    }
 
-    <div class="top-bar py-2 d-none d-md-block">
-        <div class="container text-end font-monospace">
-            <small><i class="fas fa-phone me-2"></i>(0857) 7429 3159 &nbsp;|&nbsp; <i class="fas fa-envelope me-2"></i>smpn8citra@gmail.com</small>
-        </div>
-    </div>
+    /* Linimasa (Timeline) */
+    .timeline { position: relative; padding: 1rem 0; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      width: 3px;
+      background: rgba(23, 57, 107, .2);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .timeline-row {
+      position: relative;
+      width: 50%;
+      padding: 0 2.5rem 2.5rem;
+    }
+    .timeline-row:last-child { padding-bottom: 0; }
+    .timeline-row.left { left: 0; }
+    .timeline-row.right { left: 50%; }
+    .timeline-row::after {
+      content: "";
+      position: absolute;
+      top: 1.4rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 4px solid var(--teal-dark);
+      z-index: 2;
+    }
+    .timeline-row.left::after { right: -9px; }
+    .timeline-row.right::after { left: -9px; }
 
-    <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
+    .timeline-card {
+      background: var(--white);
+      padding: 1.6rem;
+      border-radius: 2px;
+      border-left: 4px solid var(--teal);
+      box-shadow: 0 4px 16px rgba(23, 57, 107, .07);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .timeline-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(23, 57, 107, .12);
+    }
+    .timeline-date {
+      display: inline-block;
+      background: var(--teal-dark);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: .92rem;
+      padding: .2rem .75rem;
+      border-radius: 2px;
+      margin-bottom: .75rem;
+      letter-spacing: .03em;
+    }
+    .timeline-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .5rem;
+    }
+    .timeline-card p {
+      font-size: .98rem;
+      margin-bottom: 0;
+    }
+    .timeline-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      margin-top: 1rem;
+      background: var(--mist);
+      display: block;
+    }
+
+    /* Footer */
+    footer { background: #dcdcda; color: var(--ink); padding: 4rem 0 0; font-size: .98rem; }
+    footer h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.1rem; }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--teal); text-decoration: underline; }
+    footer .contact li { display: flex; gap: .7rem; }
+    footer .contact i { color: var(--teal-dark); width: 16px; margin-top: .3rem; }
+    footer .footer-logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+    footer .map-frame { width: 100%; height: 170px; border: 0; }
+    .footer-bottom { border-top: 1px solid rgba(0,0,0,.1); margin-top: 3rem; padding: 1.4rem 0; font-size: .9rem; color: var(--muted); position: relative; }
+    .to-top { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: var(--teal-dark); color: var(--white); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px #dcdcda; }
+    .to-top:hover { background: var(--teal); color: var(--white); text-decoration: none; }
+
+    .floating-wa { position: fixed; bottom: 20px; right: 20px; z-index: 1050; display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .floating-wa .wa-label { background: var(--white); color: var(--ink); font-size: .85rem; font-weight: 700; padding: .4rem .75rem; border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    .floating-wa .wa-btn { width: 54px; height: 54px; border-radius: 50%; background: #25a55a; color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+    .floating-wa:hover .wa-btn { background: #1d8a4a; }
+
+    @media (max-width: 991.98px) {
+      .site-nav { top: 0; position: absolute; }
+      .site-nav .navbar-collapse { background: var(--white); margin: .5rem -.75rem 0; padding: .5rem 1.25rem 1rem; max-height: 75vh; overflow-y: auto; }
+      .site-nav .nav-link { color: var(--ink) !important; padding: .6rem 0 !important; }
+      .site-nav .dropdown-menu { box-shadow: none; border-top: 0; background: var(--mist); }
+      .page-hero { padding-top: 7.5rem; min-height: 360px; }
+    }
+    @media (max-width: 767.98px) {
+      .timeline::before { left: 16px; transform: none; }
+      .timeline-row { width: 100%; padding: 0 0 2rem 2.75rem; }
+      .timeline-row.right { left: 0; }
+      .timeline-row.left::after, .timeline-row.right::after { left: 7px; right: auto; }
+    }
+    @media (max-width: 575.98px) {
+      .floating-wa .wa-label { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .stat-card, .timeline-card, .site-nav { transition: none; }
+    }
+  </style>
+ </head>
+ <body>
+  <a href="#konten" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white" style="z-index:2000">Langsung ke konten</a>
+
+  <div class="topbar d-none d-lg-block">
+   <div class="container wrap d-flex justify-content-between align-items-center" style="height:44px">
+    <span class="d-flex gap-4 align-items-center">
+     <span class="label">Info</span>
+     <a href="tel:+6285774293159"><i class="fas fa-phone me-2" aria-hidden="true"></i>(0857) 7429 3159</a>
+     <a href="mailto:smpn8citra@gmail.com"><i class="far fa-envelope me-2" aria-hidden="true"></i>smpn8citra@gmail.com</a>
+    </span>
+    <span class="social">
+     <a href="#" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+     <a href="#" class="ig" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+     <a href="https://www.youtube.com/@nedacitra" class="yt" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+    </span>
+   </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
    <div class="container-fluid px-3 px-xl-4">
     <a class="navbar-brand d-flex align-items-center gap-2 me-auto" href="index.html">
      <img src="https://i.imgur.com/mRmw86t.jpeg" alt="" width="46" height="46">
@@ -215,33 +275,33 @@
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka navigasi"><i class="fas fa-bars" aria-hidden="true"></i></button>
     <div class="collapse navbar-collapse" id="navbarNav">
      <ul class="navbar-nav ms-auto">
-      <li class="nav-item"><a class="nav-link active" aria-current="page" href="https://algian46-sudo.github.io/nedacitra/index.html">Beranda</a></li>
-      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
+      <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle active" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
        <ul class="dropdown-menu" aria-labelledby="profilDrop">
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/SejarahSekolah.html">Sejarah</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tujuan.html">Visi &amp; Misi</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/StrukturOrganigram.html">Struktur Organisasi</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/Profil Guru.html">Guru &amp; Staf</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/halloffame.html">Galeri Kepala Sekolah</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/organisasiosis.html">Galeri OSIS</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/direktorialumni.html">Direktori Alumni</a></li>
+        <li><a class="dropdown-item active" aria-current="page" href="SejarahSekolah.html">Sejarah</a></li>
+        <li><a class="dropdown-item" href="tujuan.html">Visi &amp; Misi</a></li>
+        <li><a class="dropdown-item" href="StrukturOrganigram.html">Struktur Organisasi</a></li>
+        <li><a class="dropdown-item" href="Profil Guru.html">Guru &amp; Staf</a></li>
+        <li><a class="dropdown-item" href="halloffame.html">Galeri Kepala Sekolah</a></li>
+        <li><a class="dropdown-item" href="organisasiosis.html">Galeri OSIS</a></li>
+        <li><a class="dropdown-item" href="direktorialumni.html">Direktori Alumni</a></li>
        </ul></li>
-      <li class="nav-item"><a class="nav-link" href="#berita-terbaru">Berita</a></li>
-      <li class="nav-item"><a class="nav-link" href="#Pojok_Karya">Literasi</a></li>
-      <li class="nav-item"><a class="nav-link" href="https://algian46-sudo.github.io/nedacitra/galerifasilitas.html">Fasilitas</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#berita-terbaru">Berita</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#Pojok_Karya">Literasi</a></li>
+      <li class="nav-item"><a class="nav-link" href="galerifasilitas.html">Fasilitas</a></li>
       <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="aktivitasDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Aktivitas</a>
        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="aktivitasDrop">
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/soalexcel.html">Soal Excel</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/memorycardexcel.html">Memory Card</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tebakfungsiexcel.html">Tebak Fungsi</a></li>
+        <li><a class="dropdown-item" href="soalexcel.html">Soal Excel</a></li>
+        <li><a class="dropdown-item" href="memorycardexcel.html">Memory Card</a></li>
+        <li><a class="dropdown-item" href="tebakfungsiexcel.html">Tebak Fungsi</a></li>
         <li><a class="dropdown-item" href="draganddrop.html">Drag &amp; Drop</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tts.html">Teka-Teki Silang</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/acaknama.html">Acak Nama</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/pilketos.html">E-Voting OSIS</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/apkguruwali.html">Jurnal Guru Wali</a></li>
+        <li><a class="dropdown-item" href="tts.html">Teka-Teki Silang</a></li>
+        <li><a class="dropdown-item" href="acaknama.html">Acak Nama</a></li>
+        <li><a class="dropdown-item" href="pilketos.html">E-Voting OSIS</a></li>
+        <li><a class="dropdown-item" href="apkguruwali.html">Jurnal Guru Wali</a></li>
         <li><hr class="dropdown-divider"></li>
         <li><a class="dropdown-item" href="https://algian46-sudo.github.io/TKA/portaltkasmp.html" target="_blank" rel="noopener noreferrer">Pembelajaran TKA</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
+        <li><a class="dropdown-item" href="tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
        </ul></li>
       <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="presensiDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Presensi</a>
        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="presensiDrop">
@@ -252,149 +312,208 @@
    </div>
   </nav>
 
-
-    <div class="hero">
-        <div>
-            <h1>Jejak Langkah & Warisan Sekolah</h1>
-            <p>Sejak didirikan pada tahun 2021, SMP NEGERI 8 CIKARANG UTARA telah menjadi pilar utama dalam mencetak generasi unggul dengan visi masa depan dan fondasi sejarah yang kuat.</p>
-        </div>
+  <main id="konten">
+   <header class="page-hero">
+    <div class="container wrap">
+     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="index.html">Beranda</a> <span class="mx-2">/</span> <span>Tentang Kami</span> <span class="mx-2">/</span> <span>Sejarah</span>
+     </nav>
+     <h1>Jejak Langkah &amp; Warisan Sekolah</h1>
+     <p>Sejak didirikan pada tahun 2021, SMP Negeri 8 Cikarang Utara terus bertumbuh mencetak generasi unggul dengan visi masa depan dan fondasi karakter yang kuat.</p>
     </div>
+   </header>
 
-    <div class="section">
-        <div class="section-header">
-            <h2>Angka Kisah Kami</h2>
-        </div>
-        <div class="stats-grid">
-            
-            <div class="stat-card">
-                <p>Total Alumni (Sejak 2021)</p>
-                <h3 id="alumni-count">0</h3>
-                <i class="fas fa-user-graduate fa-2x" style="color: var(--primary);"></i>
-            </div>
-            
-            <div class="stat-card">
-                <p>Siswa Aktif Saat Ini</p>
-                <h3 id="active-student-count">0</h3>
-                <i class="fas fa-users fa-2x" style="color: var(--primary);"></i>
-            </div>
-
-            <div class="stat-card">
-                <p>Tahun Pengalaman</p>
-                <h3 id="experience-year">0</h3>
-                <i class="fas fa-calendar-alt fa-2x" style="color: var(--primary);"></i>
-            </div>
-            
-        </div>
+   <section class="section" aria-labelledby="angka-title">
+    <div class="container wrap">
+     <div class="text-center mb-5">
+      <h2 id="angka-title" class="section-title">Angka Kisah Kami</h2>
+      <p class="section-sub mb-0">Pertumbuhan civitas akademika SMP Negeri 8 Cikarang Utara dari masa ke masa.</p>
+     </div>
+     <div class="row g-4">
+      <div class="col-md-4">
+       <div class="stat-card">
+        <i class="fas fa-user-graduate" aria-hidden="true"></i>
+        <div class="stat-number" id="alumni-count">0</div>
+        <p class="stat-label">Total Alumni (Sejak 2021)</p>
+       </div>
+      </div>
+      <div class="col-md-4">
+       <div class="stat-card">
+        <i class="fas fa-users" aria-hidden="true"></i>
+        <div class="stat-number" id="active-student-count">0</div>
+        <p class="stat-label">Siswa Aktif Saat Ini</p>
+       </div>
+      </div>
+      <div class="col-md-4">
+       <div class="stat-card">
+        <i class="fas fa-calendar-check" aria-hidden="true"></i>
+        <div class="stat-number" id="experience-year">0</div>
+        <p class="stat-label">Tahun Pengabdian</p>
+       </div>
+      </div>
+     </div>
     </div>
+   </section>
 
-    <div class="section" style="background-color: var(--bg-light);">
-        <div class="section-header">
-            <h2>Linimasa Transformasi</h2>
-            <p>Tonggak sejarah penting yang membentuk SMP NEGERI 8 CIKARANG UTARA hingga saat ini.</p>
-        </div>
-
-        <div class="timeline" id="timeline-list">
-            </div>
+   <section class="section section-tint" aria-labelledby="linimasa-title">
+    <div class="container wrap">
+     <div class="text-center">
+      <h2 id="linimasa-title" class="section-title">Linimasa Transformasi</h2>
+      <p class="section-sub">Tonggak sejarah penting yang membentuk SMP Negeri 8 Cikarang Utara hingga saat ini.</p>
+     </div>
+     <div class="timeline" id="timeline-list"></div>
     </div>
-    
-    <footer class="footer">
-        <div class="container">
-            &copy; 2025-2026 SMP NEGERI 8 CIKARANG UTARA. All Rights Reserved.
-        </div>
-    </footer>
+   </section>
+  </main>
 
+  <footer>
+   <div class="container wrap">
+    <div class="row g-4 g-lg-5">
+     <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+       <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo SMP Negeri 8 Cikarang Utara" class="footer-logo" loading="lazy">
+       <p class="m-0 lh-sm" style="font-family:Philosopher,serif;font-weight:700;font-size:1.15rem">SMP Negeri 8<br>Cikarang Utara</p>
+      </div>
+      <ul class="list-unstyled contact d-flex flex-column gap-2 m-0">
+       <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Cikarang Utara, Kab. Bekasi, Jawa Barat</span></li>
+       <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+6285774293159">(0857) 7429 3159</a></li>
+       <li><i class="far fa-envelope" aria-hidden="true"></i><a href="mailto:smpn8citra@gmail.com">smpn8citra@gmail.com</a></li>
+       <li><i class="fab fa-youtube" aria-hidden="true"></i><a href="https://www.youtube.com/@nedacitra" target="_blank" rel="noopener noreferrer">@nedacitra</a></li>
+      </ul>
+      <a href="https://algian46-sudo.github.io/soalujian/absen_manual.html" target="_blank" rel="noopener noreferrer" aria-label="Absen manual" class="small opacity-50">-</a>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Sekolah</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="SejarahSekolah.html">Sejarah</a></li>
+       <li><a href="tujuan.html">Visi &amp; Misi</a></li>
+       <li><a href="Profil Guru.html">Guru &amp; Staf</a></li>
+       <li><a href="direktorialumni.html">Alumni</a></li>
+      </ul>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Tautan</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="index.html">Beranda</a></li>
+       <li><a href="semua_berita.html">Berita</a></li>
+       <li><a href="#">PPDB Online</a></li>
+       <li><a href="rekapabsen.html">Rekap Absensi</a></li>
+      </ul>
+     </div>
+     <div class="col-md-6 col-lg-4">
+      <h2>Lokasi</h2>
+      <iframe class="map-frame" title="Peta lokasi sekolah" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.85810573533675!2d107.13409709483001!3d-6.299206642136949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699ac578d8417f%3A0x8fee848803899c4f!2sSD%20Negeri%20Wangun%20Harja%2003!5e0!3m2!1sid!2sid!4v1766307027047!5m2!1sid!2sid" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     </div>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <a href="#konten" class="to-top" aria-label="Kembali ke atas"><i class="fas fa-angle-up" aria-hidden="true"></i></a>
+    <div class="container wrap"><p class="m-0">&copy; 2025&ndash;2026 SMP Negeri 8 Cikarang Utara</p></div>
+   </div>
+  </footer>
 
-    <script>
-        // --- DATA ---
-        const foundingYear = 2021;
-        const currentYear = new Date().getFullYear();
-        const yearExperience = currentYear - foundingYear;
-        
-        const dummyStats = {
-            alumni: 140,
-            activeStudents: 210
-        };
+  <a href="https://wa.me/6285774293159?text=Halo%20Admin,%20saya%20ingin%20bertanya" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Hubungi kami melalui WhatsApp">
+   <span class="wa-label">Hubungi Kami</span><span class="wa-btn"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+  </a>
 
-        const timelineData = [
-            {
-                year: '2021',
-                title: 'Pendirian Resmi Sekolah',
-                description: 'Didirikan oleh Bapak Yoyok Iyos Darmoyo, M.Pd di lokasi awal dengan manumpang di SMP Negri 4 Cikarang Utara, dengan hanya 2 ruang kelas dan 70 siswa angkatan pertama.',
-                image: 'https://via.placeholder.com/300x200/ff9800/ffffff?text=1965+FOUNDATION'
-            },
-            {
-                year: '2022',
-                title: 'Pemindahan Lokasi KBM',
-                description: 'Berpindah lokasi kegiatan belajar mengajar di Desa Wangunharja dan kembali menumpang di SD 03 Wangunharja, dan melanjutkan KBM.',
-                image: 'https://i.imgur.com/PitUmCA.png'
-            },
-            {
-                year: '2024',
-                title: 'Akreditasi Pertama dengan predikat A (Unggul)',
-                description: 'Sekolah meraih akreditasi A dan diakui sebagai sekolah unggulan di tingkat Nasional, dan menjadi titik balik sekolah untuk terus berkembang dan menuju ke arah yang lebih baik',
-                image: 'https://i.imgur.com/JpFlmn7.png'
-            },
-            {
-                year: '2024',
-                title: 'Transformasi Digital',
-                description: 'Seluruh sistem administrasi dan pembelajaran diintegrasikan ke platform digital. Mulai menerapkan kurikulum berbasis proyek.',
-                image: 'https://i.imgur.com/U2kA8hF.png'
-            },
-            {
-                year: currentYear.toString(),
-                title: 'Fokus Masa Depan & Inovasi',
-                description: `Saat ini fokus pada program kewirausahaan dan kerjasama internasional untuk meningkatkan daya saing global bagi lulusan.`,
-                image: 'https://via.placeholder.com/300x200/004aad/ffffff?text=CURRENT+FOCUS'
-            }
-        ];
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const siteNav = document.getElementById("siteNav");
+    function updateNav() { siteNav.classList.toggle("scrolled", window.scrollY > 60); }
+    window.addEventListener("scroll", updateNav, { passive: true });
+    document.getElementById("navbarNav").addEventListener("show.bs.collapse", () => siteNav.classList.add("scrolled"));
+    document.getElementById("navbarNav").addEventListener("hidden.bs.collapse", updateNav);
+    updateNav();
 
+    const foundingYear = 2021;
+    const currentYear = new Date().getFullYear();
+    const yearExperience = currentYear - foundingYear;
 
-        // --- FUNGSI ---
+    const dummyStats = {
+      alumni: 140,
+      activeStudents: 210
+    };
 
-        function initSejarah() {
-            document.getElementById('alumni-count').textContent = formatNumber(dummyStats.alumni);
-            document.getElementById('active-student-count').textContent = formatNumber(dummyStats.activeStudents);
-            document.getElementById('experience-year').textContent = yearExperience;
+    const timelineData = [
+      {
+        year: "2021",
+        title: "Pendirian Resmi Sekolah",
+        description: "Didirikan oleh Bapak Yoyok Iyos Darmoyo, M.Pd di lokasi awal dengan menumpang di SMP Negeri 4 Cikarang Utara, memiliki 2 ruang kelas dan 70 siswa angkatan pertama.",
+        image: ""
+      },
+      {
+        year: "2022",
+        title: "Pemindahan Lokasi KBM",
+        description: "Berpindah lokasi kegiatan belajar mengajar ke Desa Wangunharja dan menumpang di SDN Wangunharja 03 untuk melanjutkan keberlangsungan KBM.",
+        image: "https://i.imgur.com/PitUmCA.png"
+      },
+      {
+        year: "2024",
+        title: "Akreditasi Pertama Predikat A (Unggul)",
+        description: "Sekolah meraih akreditasi A dan diakui sebagai sekolah unggul, menjadi titik balik bagi sekolah untuk terus berkembang menuju arah yang lebih baik.",
+        image: "https://i.imgur.com/JpFlmn7.png"
+      },
+      {
+        year: "2024",
+        title: "Transformasi Digital",
+        description: "Seluruh sistem administrasi dan pembelajaran diintegrasikan ke platform digital serta mulai menerapkan kurikulum berbasis projek.",
+        image: "https://i.imgur.com/U2kA8hF.png"
+      },
+      {
+        year: String(currentYear),
+        title: "Fokus Masa Depan & Inovasi",
+        description: "Fokus pada penguatan literasi digital, kewirausahaan, dan karakter Profil Pelajar Pancasila untuk meningkatkan daya saing lulusan.",
+        image: ""
+      }
+    ];
 
-            renderTimeline(timelineData);
+    function formatNumber(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function renderTimeline(data) {
+      const container = document.getElementById("timeline-list");
+      container.replaceChildren();
+
+      data.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = `timeline-row ${index % 2 === 0 ? "left" : "right"}`;
+
+        const card = document.createElement("div");
+        card.className = "timeline-card";
+
+        const dateBadge = document.createElement("span");
+        dateBadge.className = "timeline-date";
+        dateBadge.textContent = item.year;
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+
+        const desc = document.createElement("p");
+        desc.textContent = item.description;
+
+        card.append(dateBadge, heading, desc);
+
+        if (item.image) {
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.alt = item.title;
+          img.loading = "lazy";
+          img.onerror = () => img.remove();
+          card.appendChild(img);
         }
 
-        function formatNumber(num) {
-            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-        }
+        row.appendChild(card);
+        container.appendChild(row);
+      });
+    }
 
-        function renderTimeline(data) {
-            const container = document.getElementById('timeline-list');
-            
-            data.forEach((item, index) => {
-                const position = index % 2 === 0 ? 'timeline-left' : 'timeline-right';
-                
-                const timelineItem = document.createElement('div');
-                timelineItem.className = `timeline-container ${position}`;
-
-                timelineItem.innerHTML = `
-                    <div class="timeline-content">
-                        <div class="timeline-date">${item.year}</div>
-                        <h3>${item.title}</h3>
-                        <p>${item.description}</p>
-                        ${item.image ? `<img src="${item.image}" alt="${item.title}" style="max-width: 100%; border-radius: 5px; margin-top: 15px;">` : ''}
-                    </div>
-                `;
-                container.appendChild(timelineItem);
-            });
-        }
-        
-        document.addEventListener('DOMContentLoaded', initSejarah);
-    </script>
-    
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("alumni-count").textContent = formatNumber(dummyStats.alumni);
+      document.getElementById("active-student-count").textContent = formatNumber(dummyStats.activeStudents);
+      document.getElementById("experience-year").textContent = yearExperience;
+      renderTimeline(timelineData);
+    });
+  </script>
+ </body>
 </html>
-
-
-
-
-
-
-

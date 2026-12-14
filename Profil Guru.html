@@ -1,272 +1,334 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Guru - SMP Negeri 8 Cikarang Utara</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
-    
-    <style>
-       
-        :root {
-            --primary-color: #004aad;
-            --secondary-color: #007bff;
-            --accent-color: #ffc107;
-            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-        }
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guru &amp; Staf — SMP Negeri 8 Cikarang Utara</title>
+  <meta name="description" content="Profil pendidik dan tenaga kependidikan SMP Negeri 8 Cikarang Utara, Kabupaten Bekasi.">
+  <meta name="theme-color" content="#17396b">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-dark: #17396b;
+      --teal: #1c5aa6;
+      --gold: #e2a523;
+      --mist: #f2f1ef;
+      --white: #ffffff;
+      --ink: #2b3434;
+      --muted: #5b6667;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Alegreya Sans", system-ui, sans-serif;
+      color: var(--muted);
+      background: var(--white);
+      font-size: 1.06rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .brand-name, .site-nav .nav-link, .teacher-name, .btn-filter {
+      font-family: "Philosopher", Georgia, serif;
+    }
+    h1, h2, h3, h4 { color: var(--ink); }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
+    .wrap { max-width: 1160px; }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg-gradient);
-            color: #444;
-            overflow-x: hidden;
-        }
+    /* Bar atas */
+    .topbar { background: var(--teal-dark); color: #c8d6ea; font-size: .88rem; }
+    .topbar a { color: #c8d6ea; text-decoration: none; }
+    .topbar a:hover { color: var(--white); }
+    .topbar .label { color: var(--white); font-weight: 700; }
+    .social { display: flex; gap: .45rem; }
+    .social a { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--white); }
+    .social .fb { background: #3b5998; }
+    .social .ig { background: #c13584; }
+    .social .yt { background: #cd201f; }
+    .social a:hover { opacity: .85; color: var(--white); }
 
-       
-        .top-bar { background: var(--primary-color); color: white; }
-        .top-bar small { font-weight: 500; }
+    /* Navigasi */
+    .site-nav { position: absolute; top: 44px; left: 0; right: 0; z-index: 1030; background: linear-gradient(to bottom, rgba(12, 30, 58, .65), rgba(12, 30, 58, 0)); transition: background .25s, box-shadow .25s; }
+    .site-nav.scrolled { position: fixed; top: 0; background: var(--white); box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+    .site-nav .navbar-brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+    .brand-name { font-weight: 700; font-size: 1.05rem; line-height: 1.1; color: var(--white); }
+    .brand-sub { font-size: .8rem; color: rgba(255,255,255,.85); }
+    .site-nav.scrolled .brand-name { color: var(--teal); }
+    .site-nav.scrolled .brand-sub { color: var(--muted); }
+    .site-nav .nav-link { color: var(--white) !important; font-size: 1rem; padding: 1.5rem .8rem !important; }
+    .site-nav .nav-link:hover, .site-nav .nav-link.show, .site-nav .nav-link.active { color: var(--gold) !important; }
+    .site-nav.scrolled .nav-link { color: var(--ink) !important; }
+    .site-nav.scrolled .nav-link:hover, .site-nav.scrolled .nav-link.active { color: var(--gold) !important; }
+    .site-nav .dropdown-menu { border: 0; border-top: 3px solid var(--gold); border-radius: 0; padding: .4rem 0; margin-top: 0; box-shadow: 0 10px 24px rgba(0,0,0,.12); min-width: 220px; }
+    .site-nav .dropdown-item { font-size: .95rem; padding: .5rem 1.1rem; color: var(--ink); }
+    .site-nav .dropdown-item:hover, .site-nav .dropdown-item.active { background: var(--mist); color: var(--teal); font-weight: 700; }
+    .site-nav .navbar-toggler { color: var(--white); font-size: 1.4rem; }
+    .site-nav.scrolled .navbar-toggler { color: var(--teal); }
 
-        
-        .navbar {
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            background: rgba(255, 255, 255, 0.95) !important;
-            backdrop-filter: blur(10px);
-        }
-        .nav-link { font-weight: 500; color: #333; transition: color 0.3s; }
-        .nav-link:hover, .nav-link.active { color: var(--primary-color) !important; }
-        .btn-login {
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            border: none;
-            transition: transform 0.2s;
-        }
-        .btn-login:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0,74,173,0.3); }
+    /* Sub-page Hero */
+    .page-hero {
+      position: relative;
+      min-height: 390px;
+      padding: 8.5rem 0 4rem;
+      display: flex;
+      align-items: flex-end;
+      background: var(--teal-dark) url("GALERI%20PHOTO/GEDUNG%20FULL.png") center 40% / cover no-repeat;
+      color: var(--white);
+    }
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 30, 58, .88) 0%, rgba(12, 30, 58, .58) 60%, rgba(12, 30, 58, .65) 100%);
+    }
+    .page-hero .container { position: relative; }
+    .breadcrumb-nav { font-size: .9rem; margin-bottom: .75rem; color: #c8d6ea; }
+    .breadcrumb-nav a { color: var(--gold); text-decoration: none; }
+    .breadcrumb-nav a:hover { text-decoration: underline; }
+    .page-hero h1 { color: var(--white); font-weight: 700; font-size: clamp(2rem, 4.5vw, 2.9rem); margin-bottom: .6rem; }
+    .page-hero p { color: #e3ebf6; font-size: 1.12rem; max-width: 44rem; margin-bottom: 0; }
 
-        
-        .modern-card {
-            background: white;
-            border-radius: 20px;
-            border: none;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            margin-bottom: 30px;
-        }
+    /* Bagian Umum */
+    .section { padding: 4.5rem 0; }
+    .section-tint { background: #f3f7fc; }
+    .section-title { color: var(--teal); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: .4rem; }
 
-        /* STYLE KHUSUS KARTU GURU BIAR BAGUS */
-        .teacher-card {
-            text-align: center;
-            padding: 30px 20px;
-            height: 100%;
-        }
+    /* Tombol Filter */
+    .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.5rem; }
+    .btn-filter {
+      background: var(--white);
+      color: var(--teal-dark);
+      border: 1px solid rgba(23, 57, 107, .22);
+      border-radius: 2px;
+      padding: .5rem 1.25rem;
+      font-weight: 700;
+      font-size: .95rem;
+      transition: all .2s;
+    }
+    .btn-filter:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-filter.active {
+      background: var(--teal-dark);
+      color: var(--gold);
+      border-color: var(--teal-dark);
+    }
 
-        .teacher-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 35px rgba(0, 74, 173, 0.15);
-        }
+    /* Kartu Guru & Staf */
+    .teacher-card {
+      background: var(--white);
+      border-radius: 2px;
+      border-top: 3px solid var(--teal);
+      box-shadow: 0 3px 14px rgba(23, 57, 107, .06);
+      padding: 1.85rem 1.35rem;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform .2s, box-shadow .2s, border-top-color .2s;
+    }
+    .teacher-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(23, 57, 107, .12);
+      border-top-color: var(--gold);
+    }
+    .kepsek-card {
+      border-top: 4px solid var(--gold);
+      background: #fdfbf6;
+      padding: 2.25rem 1.75rem;
+    }
+    .teacher-img-wrap {
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      padding: 4px;
+      border: 2px solid rgba(23, 57, 107, .16);
+      margin-bottom: 1rem;
+      transition: border-color .2s;
+    }
+    .kepsek-card .teacher-img-wrap {
+      width: 142px;
+      height: 142px;
+      border-color: var(--gold);
+    }
+    .teacher-card:hover .teacher-img-wrap { border-color: var(--gold); }
+    .teacher-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--mist);
+      display: block;
+    }
+    .teacher-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .35rem;
+      line-height: 1.3;
+    }
+    .teacher-name-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .teacher-name-btn:hover { color: var(--teal); text-decoration: underline; }
+    .teacher-role {
+      display: inline-block;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: #f3f7fc;
+      padding: .2rem .75rem;
+      border-radius: 2px;
+      margin-bottom: .5rem;
+    }
+    .kepsek-card .teacher-role {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .teacher-nip {
+      font-size: .84rem;
+      color: var(--muted);
+      margin-bottom: .75rem;
+    }
+    .teacher-detail-link {
+      margin-top: auto;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-decoration: none;
+    }
+    .teacher-detail-link:hover { color: var(--teal-dark); text-decoration: underline; }
 
-        .teacher-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px; 
-            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-            transition: height 0.3s;
-        }
+    /* Modal Detail */
+    .modal-content { border: 0; border-radius: 2px; overflow: hidden; }
+    .modal-header { background: var(--teal-dark); color: var(--white); }
+    .modal-title { color: var(--white); font-weight: 700; }
+    .modal-left-col {
+      text-align: center;
+      border-right: 1px solid rgba(23, 57, 107, .12);
+    }
+    .modal-profile-img {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      margin-bottom: .75rem;
+    }
+    .modal-role-badge {
+      display: inline-block;
+      background: var(--mist);
+      color: var(--teal-dark);
+      font-family: "Philosopher", serif;
+      font-weight: 700;
+      font-size: .85rem;
+      padding: .25rem .75rem;
+      border-radius: 2px;
+    }
+    .modal-name {
+      font-family: "Philosopher", serif;
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: 1.45rem;
+      margin-bottom: .15rem;
+    }
+    .modal-nip {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .detail-item {
+      margin-bottom: .65rem;
+      border-bottom: 1px dashed rgba(23, 57, 107, .15);
+      padding-bottom: .5rem;
+    }
+    .detail-item:last-child { border-bottom: 0; margin-bottom: 0; }
+    .detail-label {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: .84rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      display: block;
+    }
+    .detail-value { color: var(--ink); font-size: .98rem; }
 
-        .teacher-card:hover::before {
-            height: 8px;
-        }
+    /* Footer */
+    footer { background: #dcdcda; color: var(--ink); padding: 4rem 0 0; font-size: .98rem; }
+    footer h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.1rem; }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--teal); text-decoration: underline; }
+    footer .contact li { display: flex; gap: .7rem; }
+    footer .contact i { color: var(--teal-dark); width: 16px; margin-top: .3rem; }
+    footer .footer-logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+    footer .map-frame { width: 100%; height: 170px; border: 0; }
+    .footer-bottom { border-top: 1px solid rgba(0,0,0,.1); margin-top: 3rem; padding: 1.4rem 0; font-size: .9rem; color: var(--muted); position: relative; }
+    .to-top { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: var(--teal-dark); color: var(--white); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px #dcdcda; }
+    .to-top:hover { background: var(--teal); color: var(--white); text-decoration: none; }
 
-        /* Buat Foto Guru */
-        .teacher-img-container {
-            width: 130px;
-            height: 130px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            padding: 5px;
-            border: 2px dashed #ddd;
-            position: relative;
-            transition: all 0.4s ease;
-        }
+    .floating-wa { position: fixed; bottom: 20px; right: 20px; z-index: 1050; display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .floating-wa .wa-label { background: var(--white); color: var(--ink); font-size: .85rem; font-weight: 700; padding: .4rem .75rem; border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    .floating-wa .wa-btn { width: 54px; height: 54px; border-radius: 50%; background: #25a55a; color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+    .floating-wa:hover .wa-btn { background: #1d8a4a; }
 
-        .teacher-card:hover .teacher-img-container {
-            border-color: var(--primary-color);
-            border-style: solid;
-            transform: rotate(5deg) scale(1.05); 
-        }
+    @media (max-width: 991.98px) {
+      .site-nav { top: 0; position: absolute; }
+      .site-nav .navbar-collapse { background: var(--white); margin: .5rem -.75rem 0; padding: .5rem 1.25rem 1rem; max-height: 75vh; overflow-y: auto; }
+      .site-nav .nav-link { color: var(--ink) !important; padding: .6rem 0 !important; }
+      .site-nav .dropdown-menu { box-shadow: none; border-top: 0; background: var(--mist); }
+      .page-hero { padding-top: 7.5rem; min-height: 340px; }
+    }
+    @media (max-width: 767.98px) {
+      .modal-left-col {
+        border-right: 0;
+        border-bottom: 1px solid rgba(23, 57, 107, .12);
+        padding-bottom: 1.25rem;
+      }
+    }
+    @media (max-width: 575.98px) {
+      .floating-wa .wa-label { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .teacher-card, .site-nav { transition: none; }
+    }
+  </style>
+ </head>
+ <body>
+  <a href="#konten" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white" style="z-index:2000">Langsung ke konten</a>
 
-        .teacher-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            background-color: #f0f0f0;
-        }
+  <div class="topbar d-none d-lg-block">
+   <div class="container wrap d-flex justify-content-between align-items-center" style="height:44px">
+    <span class="d-flex gap-4 align-items-center">
+     <span class="label">Info</span>
+     <a href="tel:+6285774293159"><i class="fas fa-phone me-2" aria-hidden="true"></i>(0857) 7429 3159</a>
+     <a href="mailto:smpn8citra@gmail.com"><i class="far fa-envelope me-2" aria-hidden="true"></i>smpn8citra@gmail.com</a>
+    </span>
+    <span class="social">
+     <a href="#" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+     <a href="#" class="ig" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+     <a href="https://www.youtube.com/@nedacitra" class="yt" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+    </span>
+   </div>
+  </div>
 
-        /* Teksnya */
-        .teacher-name {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 5px;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-        
-        .teacher-name:hover {
-            color: var(--secondary-color);
-            text-decoration: underline;
-        }
-        
-        .teacher-role {
-            font-size: 0.9rem;
-            color: #777;
-            font-weight: 500;
-            margin-bottom: 15px;
-            background-color: #eef2f7;
-            display: inline-block;
-            padding: 4px 12px;
-            border-radius: 20px;
-        }
-
-        .teacher-nip {
-            font-size: 0.8rem;
-            color: #aaa;
-        }
-
-        .social-links {
-            margin-top: 15px;
-            opacity: 0; 
-            transform: translateY(10px);
-            transition: all 0.3s ease;
-        }
-
-        .teacher-card:hover .social-links {
-            opacity: 1; 
-            transform: translateY(0);
-        }
-
-        .social-links a {
-            color: #aaa;
-            margin: 0 8px;
-            font-size: 1.1rem;
-            transition: color 0.3s;
-        }
-        .social-links a:hover { color: var(--primary-color); }
-
-        .kepsek-card {
-            background: linear-gradient(to bottom right, #fff, #f0f8ff);
-            border: 1px solid rgba(0, 74, 173, 0.1);
-        }
-        .kepsek-card .teacher-img-container {
-            width: 160px;
-            height: 160px;
-            border-color: var(--accent-color);
-        }
-
-
-        .fade-in-up {
-            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
-        
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* MODAL POPUP */
-        .modal-header-profile {
-            background-color: #dc3545; 
-            color: white;
-            border-bottom: none;
-        }
-        .modal-header-profile .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
-        
-        .modal-left-col {
-            text-align: center;
-            border-right: 1px solid #eee;
-        }
-        .modal-profile-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #fff;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            margin-bottom: 15px;
-        }
-        .modal-role-title {
-            color: #dc3545;
-            font-weight: 800;
-            text-transform: uppercase;
-            font-size: 1.1rem;
-            margin-top: 10px;
-        }
-
-        .modal-name {
-            color: #007bff;
-            font-weight: 700;
-            font-size: 1.4rem;
-            margin-bottom: 0;
-        }
-        .modal-nip {
-            color: #6c757d;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            display: block;
-        }
-        
-        .detail-item {
-            margin-bottom: 10px;
-            border-bottom: 1px dashed #ddd; 
-            padding-bottom: 8px;
-        }
-        .detail-item:last-child {
-            border-bottom: none;
-        }
-        .detail-label {
-            color: #004aad; 
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: block;
-            margin-bottom: 2px;
-        }
-        .detail-value {
-            color: #333;
-            font-size: 0.95rem;
-        }
-        
-        @media (max-width: 768px) {
-            .modal-left-col {
-                border-right: none;
-                border-bottom: 1px solid #eee;
-                margin-bottom: 20px;
-                padding-bottom: 20px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <div class="top-bar py-2 d-none d-md-block">
-        <div class="container text-end font-monospace">
-            <small><i class="fas fa-phone me-2"></i>(0857) 7429 3159 &nbsp;|&nbsp; <i class="fas fa-envelope me-2"></i>smpn8citra@gmail.com</small>
-        </div>
-    </div>
-
-    <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
+  <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
    <div class="container-fluid px-3 px-xl-4">
     <a class="navbar-brand d-flex align-items-center gap-2 me-auto" href="index.html">
      <img src="https://i.imgur.com/mRmw86t.jpeg" alt="" width="46" height="46">
@@ -275,33 +337,33 @@
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka navigasi"><i class="fas fa-bars" aria-hidden="true"></i></button>
     <div class="collapse navbar-collapse" id="navbarNav">
      <ul class="navbar-nav ms-auto">
-      <li class="nav-item"><a class="nav-link active" aria-current="page" href="https://algian46-sudo.github.io/nedacitra/index.html">Beranda</a></li>
-      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
+      <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle active" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
        <ul class="dropdown-menu" aria-labelledby="profilDrop">
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/SejarahSekolah.html">Sejarah</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tujuan.html">Visi &amp; Misi</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/StrukturOrganigram.html">Struktur Organisasi</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/Profil Guru.html">Guru &amp; Staf</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/halloffame.html">Galeri Kepala Sekolah</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/organisasiosis.html">Galeri OSIS</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/direktorialumni.html">Direktori Alumni</a></li>
+        <li><a class="dropdown-item" href="SejarahSekolah.html">Sejarah</a></li>
+        <li><a class="dropdown-item" href="tujuan.html">Visi &amp; Misi</a></li>
+        <li><a class="dropdown-item" href="StrukturOrganigram.html">Struktur Organisasi</a></li>
+        <li><a class="dropdown-item active" aria-current="page" href="Profil Guru.html">Guru &amp; Staf</a></li>
+        <li><a class="dropdown-item" href="halloffame.html">Galeri Kepala Sekolah</a></li>
+        <li><a class="dropdown-item" href="organisasiosis.html">Galeri OSIS</a></li>
+        <li><a class="dropdown-item" href="direktorialumni.html">Direktori Alumni</a></li>
        </ul></li>
-      <li class="nav-item"><a class="nav-link" href="#berita-terbaru">Berita</a></li>
-      <li class="nav-item"><a class="nav-link" href="#Pojok_Karya">Literasi</a></li>
-      <li class="nav-item"><a class="nav-link" href="https://algian46-sudo.github.io/nedacitra/galerifasilitas.html">Fasilitas</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#berita-terbaru">Berita</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#Pojok_Karya">Literasi</a></li>
+      <li class="nav-item"><a class="nav-link" href="galerifasilitas.html">Fasilitas</a></li>
       <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="aktivitasDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Aktivitas</a>
        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="aktivitasDrop">
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/soalexcel.html">Soal Excel</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/memorycardexcel.html">Memory Card</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tebakfungsiexcel.html">Tebak Fungsi</a></li>
+        <li><a class="dropdown-item" href="soalexcel.html">Soal Excel</a></li>
+        <li><a class="dropdown-item" href="memorycardexcel.html">Memory Card</a></li>
+        <li><a class="dropdown-item" href="tebakfungsiexcel.html">Tebak Fungsi</a></li>
         <li><a class="dropdown-item" href="draganddrop.html">Drag &amp; Drop</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tts.html">Teka-Teki Silang</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/acaknama.html">Acak Nama</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/pilketos.html">E-Voting OSIS</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/apkguruwali.html">Jurnal Guru Wali</a></li>
+        <li><a class="dropdown-item" href="tts.html">Teka-Teki Silang</a></li>
+        <li><a class="dropdown-item" href="acaknama.html">Acak Nama</a></li>
+        <li><a class="dropdown-item" href="pilketos.html">E-Voting OSIS</a></li>
+        <li><a class="dropdown-item" href="apkguruwali.html">Jurnal Guru Wali</a></li>
         <li><hr class="dropdown-divider"></li>
         <li><a class="dropdown-item" href="https://algian46-sudo.github.io/TKA/portaltkasmp.html" target="_blank" rel="noopener noreferrer">Pembelajaran TKA</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
+        <li><a class="dropdown-item" href="tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
        </ul></li>
       <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="presensiDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Presensi</a>
        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="presensiDrop">
@@ -312,602 +374,771 @@
    </div>
   </nav>
 
-    <div class="container my-5 pt-3">
-        
-        <div class="text-center mb-5 fade-in-up">
-            <h1 class="display-5 fw-bold mb-2" style="color: #004aad;">PROFIL PENDIDIK</h1>
-            <h2 class="fs-4 text-muted fw-normal">DAN TENAGA KEPENDIDIKAN</h2>
-            <div style="height: 4px; width: 80px; background: var(--accent-color); margin: 20px auto; border-radius: 2px;"></div>
-            <p class="text-muted w-75 mx-auto">Klik nama guru untuk melihat detail lengkap profil, riwayat pendidikan, dan tugas mengajar.</p>
-        </div>
-
-        <div class="row justify-content-center mb-5 fade-in-up delay-1">
-            <div class="col-md-6 col-lg-4">
-                <div class="modern-card teacher-card kepsek-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/bNuqo1A.png" alt="Kepala Sekolah" class="teacher-img">
-                    </div>
-                    <h3 class="teacher-name" 
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/bNuqo1A.png"
-                        data-nama="Hasanah Aisah, M.Pd"
-                        data-role="KEPALA SEKOLAH"
-                        data-nip="19690203 199802 2 005"
-                        data-tgl="03 Februari 1969"
-                        data-kontak="0812-XXXX-XXXX"
-                        data-email="hasanah.aisah12@admin.smp.belajar.id"
-                        data-tugas="Pengelolaan Sekolah, Kepemimpinan"
-                        data-pendidikan="S2 Manajemen Pendidikan (Universitas Negeri Jakarta)"
-                        data-alamat="-">
-                        Hasanah Aisah, M.Pd
-                    </h3>
-                    <span class="teacher-role bg-warning text-dark">Kepala Sekolah</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19690203 199802 2 005</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="text-center mb-4 fade-in-up delay-2">
-            <div class="btn-group" role="group">
-                <button type="button" class="btn btn-outline-primary active">Semua</button>
-                <button type="button" class="btn btn-outline-primary">Guru Mapel</button>
-                <button type="button" class="btn btn-outline-primary">Staff TU</button>
-            </div>
-        </div>
-
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 fade-in-up delay-3">
-            
-            <!-- GURU 1 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/kpV87dI.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/kpV87dI.png"
-                        data-nama="Purwaningsih, S.Pd"
-                        data-role="GURU MATEMATIKA"
-                        data-nip="19690511 199802 2 002"
-                        data-tgl="11 Mei 1969"
-                        data-kontak="0856-XXXX-XXXX"
-                        data-email="purwaningsih15@guru.smp.belajar.id"
-                        data-tugas="Mengajar Matematika"
-                        data-pendidikan="S1 Pendidikan Matematika (IKIP PGRI)"
-                        data-alamat="-">
-                        Purwaningsih, S.Pd
-                    </h4>
-                    <span class="teacher-role">Guru Matematika</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19850520 201001 1 005</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 2 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/REdif30.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/REdif30.png"
-                        data-nama="Sri Yulianti, S.Pd"
-                        data-role="GURU BHS. INDONESIA"
-                        data-nip="19990926 202521 1 010"
-                        data-tgl="26 September 1999"
-                        data-kontak="0813-XXXX-XXXX"
-                        data-email="sri694@guru.smp.belajar.id"
-                        data-tugas="Mengajar Bahasa Indonesia Kelas 9"
-                        data-pendidikan="S1 Pendidikan Bahasa dan Sastra Indonesia (UNIVERSITAS INDRAPRASTA PGRI)"
-                        data-alamat="-">
-                        Sri Yulianti, S.Pd
-                    </h4>
-                    <span class="teacher-role">Guru Bahasa Indonesia</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19990926 202521 1 010</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 3 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/wLKyvhl.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/wLKyvhl.png"
-                        data-nama="Sevilla Dela Amirudin, S.Pd"
-                        data-role="GURU IPA/MATEMATIKA"
-                        data-nip="-"
-                        data-tgl="-"
-                        data-kontak="-"
-                        data-email="sevilla@smpn8cu.sch.id"
-                        data-tugas="Mengajar IPA & Matematika"
-                        data-pendidikan="S1 Pendidikan Fisika (Universitas Islam Negeri Syarif Hidayatullah (Jakarta))"
-                        data-alamat="-">
-                        Sevilla Dela Amirudin, S.Pd
-                    </h4>
-                    <span class="teacher-role">Guru IPA/Matematika</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. -</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 4 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/nom0nRn.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/nom0nRn.png"
-                        data-nama="Uswatul Hasanah, S.Pd"
-                        data-role="GURU BHS. INGGRIS"
-                        data-nip="19910322 202421 2 007"
-                        data-tgl="22 Maret 1991"
-                        data-kontak="0878-XXXX-XXXX"
-                        data-email="uswatul.hasanah3244@guru.smp.belajar.id"
-                        data-tugas="Mengajar Bahasa Inggris"
-                        data-pendidikan="S1 Pendidikan Bahasa Inggris (UNIVERSITAS SERAMBI MEKKAH ACEH)"
-                        data-alamat="-">
-                        Uswatul Hasanah, S.Pd
-                    </h4>
-                    <span class="teacher-role">Guru Bahasa Inggris</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP.19910322 202421 2 007</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-            
-             <!-- GURU 5 -->
-             <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/DfsMY0y.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/DfsMY0y.png"
-                        data-nama="Algian Manggara, S.Agr"
-                        data-role="GURU PRAKARYA/IPA"
-                        data-nip="19940412 202521 1 046"
-                        data-tgl="12 April 1994"
-                        data-kontak="0877-XXXX-XXXX"
-                        data-email="algian.manggara14@guru.smp.belajar.id"
-                        data-tugas="Mengajar Prakarya dan IPA"
-                        data-pendidikan="S1 Agroteknologi (UNIVERSITAS SURYAKANCANA)"
-                        data-alamat="Jl. Sadewa, RT/RW 001/001, Des. Wangunharja, Kec. Cikarang Utara, Kab. Bekasi, Jawa Barat">
-                        Algian Manggara, S.Agr
-                    </h4>
-                    <span class="teacher-role">Guru Prakarya / IPA</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19940412 202521 1 046</p>
-                    <div class="social-links">
-                        <!--<a href="#"><i class="fab fa-whatsapp"></i></a>-->
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-             <!-- GURU 6 -->
-             <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/iPlLW3G.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/iPlLW3G.png"
-                        data-nama="Euis Sa'adah, S.Ag"
-                        data-role="GURU PEND. PANCASILA"
-                        data-nip="19701101 202421 2 002"
-                        data-tgl="01 November 1970"
-                        data-kontak="0815-XXXX-XXXX"
-                        data-email="euissaadah11@guru.smp.belajar.id"
-                        data-tugas="Mengajar Pendidikan Pancasila"
-                        data-pendidikan="S1 Peradilan Agama (Fakultas Syari’ah, IAIN SGD Bandung)"
-                        data-alamat="-">
-                        Euis Sa'adah, S.Ag
-                    </h4>
-                    <span class="teacher-role">Guru Pendidikan Pancasila</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19701101 202421 2 002</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 7 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/WdEJpU9.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/WdEJpU9.png"
-                        data-nama="Toyib, S.Pd"
-                        data-role="GURU PAI"
-                        data-nip="20000513 202521 1 030"
-                        data-tgl="13 Mei 2000"
-                        data-kontak="0852-XXXX-XXXX"
-                        data-email="toyib.746@guru.smp.belajar.id"
-                        data-tugas="Mengajar Pendidikan Agama Islam"
-                        data-pendidikan="S1 PAI (STIT Al Mahal Al Ulya Bekasi)"
-                        data-alamat="-">
-                        Toyib, S.Pd
-                    </h4>
-                    <span class="teacher-role">Guru Pendidikan Agama Islam</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 20000513 202521 1 030</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-             <!-- GURU 8 -->
-             <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/nFK9hNn.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/nFK9hNn.png"
-                        data-nama="Dapih Mahrizal, S.Pd"
-                        data-role="GURU PJOK"
-                        data-nip="19820302 202221 1 002"
-                        data-tgl="02 Maret 1982"
-                        data-kontak="0812-XXXX-XXXX"
-                        data-email="dapih@smpn8cu.sch.id"
-                        data-tugas="Mengajar PJOK dan Ekskul Olahraga"
-                        data-pendidikan="S1 PJKR (UNIVERSITAS ISLAM 45 BEKASI)"
-                        data-alamat="-">
-                        Dapih Mahrizal, S.Pd
-                    </h4>
-                    <span class="teacher-role">Guru PJOK</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19820302 202221 1 002</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 9 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/4U85Kj9.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/4U85Kj9.png"
-                        data-nama="Anita Sari, S.M"
-                        data-role="GURU IPS / BHS SUNDA"
-                        data-nip="19990515 202521 2 058"
-                        data-tgl="15 Mei 1999"
-                        data-kontak="-"
-                        data-email="anita.sari7318@guru.smp.belajar.id"
-                        data-tugas="Mengajar IPS dan Muatan Lokal"
-                        data-pendidikan="S1 Manajement (UNIVERSITAS PELITA BANGSA)"
-                        data-alamat="-">
-                        Anita Sari, S.M
-                    </h4>
-                    <span class="teacher-role">Guru IPS / Bahasa Sunda</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19990515 202521 2 058</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-             <!-- GURU 10 -->
-             <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/CMkRJjD.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/CMkRJjD.png"
-                        data-nama="Reshamayori Alvianita, S.Sos"
-                        data-role="GURU IPS"
-                        data-nip="19951010 202421 2 011"
-                        data-tgl="10 Oktober 1995"
-                        data-kontak="-"
-                        data-email="reshamayori.alvianita46@guru.smp.belajar.id"
-                        data-tugas="Mengajar Ilmu Pengetahuan Sosial"
-                        data-pendidikan="S1 Sosiologi (UIN Sunan Gunung Djati (Bandung))"
-                        data-alamat="-">
-                        Reshamayori Alvianita, S.Sos
-                    </h4>
-                    <span class="teacher-role">Guru IPS</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19951010 202421 2 011</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 11 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/jcXGqZd.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/jcXGqZd.png"
-                        data-nama="Nurul Intan S. M, S.Pd"
-                        data-role="GURU BHS. INGGRIS"
-                        data-nip="19940907 202521 2 066"
-                        data-tgl="07 September 1994"
-                        data-kontak="-"
-                        data-email="nurulmargarita79@guru.smp.belajar.id"
-                        data-tugas="Mengajar Bahasa Inggris"
-                        data-pendidikan="S1 Pendidikan Bahasa Inggris (UNIVERSITAS MUHAMMADIYAH PURWOKERTO)"
-                        data-alamat="-">
-                        Nurul Intan Septiana Margarita, S.Pd
-                    </h4>
-                    <span class="teacher-role">Guru Bahasa Inggris</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19940907 202521 2 066</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 12 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/0AUZJuR.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/0AUZJuR.png"
-                        data-nama="Nur Amalia, S.E"
-                        data-role="GURU BHS IND/TIK"
-                        data-nip="-"
-                        data-tgl="09 Agustus 1997"
-                        data-kontak="-"
-                        data-email="nur.amalia15207@guru.smp.belajar.id"
-                        data-tugas="Mengajar Bhs Indonesia & Informatika"
-                        data-pendidikan="S1 Ekonomi Pembangunan (Universitas Islam Bandung)"
-                        data-alamat="-">
-                        Nur Amalia, S.E
-                    </h4>
-                    <span class="teacher-role">Guru Bahasa Indonesia/Informatika</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. -</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 13 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/BmJu9TN.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/BmJu9TN.png"
-                        data-nama="Siva Nurlatifah, S.Pd"
-                        data-role="STAFF TATA USAHA"
-                        data-nip="-"
-                        data-tgl="-"
-                        data-kontak="-"
-                        data-email="siva@smpn8cu.sch.id"
-                        data-tugas="Administrasi Sekolah"
-                        data-pendidikan="S1 Pendidikan Bahasa dan Sastra Inggris"
-                        data-alamat="-">
-                        Siva Nurlatifah, S.Pd
-                    </h4>
-                    <span class="teacher-role">Staf Tata Usaha</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. -</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 14 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/fu11Nvo.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/fu11Nvo.png"
-                        data-nama="Ira Yulyanti, S.Kom"
-                        data-role="OPERATOR / STAFF TU"
-                        data-nip="19980717 202521 2 051"
-                        data-tgl="17 Juli 1998"
-                        data-kontak="-"
-                        data-email="ira@smpn8cu.sch.id"
-                        data-tugas="Operator Dapodik & Administrasi"
-                        data-pendidikan="S1 Komputer (UNIVERSITAS PELITA BANGSA)"
-                        data-alamat="-">
-                        Ira Yulyanti, S.Kom
-                    </h4>
-                    <span class="teacher-role">Opertaor/Staff TU</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. 19980717 202521 2 051</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GURU 15 -->
-            <div class="col">
-                <div class="modern-card teacher-card">
-                    <div class="teacher-img-container">
-                        <img src="https://i.imgur.com/wAP5cDU.png" alt="Guru" class="teacher-img">
-                    </div>
-                    <h4 class="teacher-name"
-                        data-bs-toggle="modal" 
-                        data-bs-target="#detailGuruModal"
-                        data-foto="https://i.imgur.com/wAP5cDU.png"
-                        data-nama="Endang Budi Rahayu"
-                        data-role="TENAGA KEPENDIDIKAN"
-                        data-nip="-"
-                        data-tgl="-"
-                        data-kontak="-"
-                        data-email="endang@smpn8cu.sch.id"
-                        data-tugas="Layanan Umum Sekolah"
-                        data-pendidikan="SMA"
-                        data-alamat="-">
-                        Endang Budi Rahayu
-                    </h4>
-                    <span class="teacher-role">Tenaga Kependidikan</span>
-                    <p class="teacher-nip mt-2 mb-0">NIP. -</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+  <main id="konten">
+   <header class="page-hero">
+    <div class="container wrap">
+     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="index.html">Beranda</a> <span class="mx-2">/</span> <span>Tentang Kami</span> <span class="mx-2">/</span> <span>Guru &amp; Staf</span>
+     </nav>
+     <h1>Guru &amp; Tenaga Kependidikan</h1>
+     <p>Daftar pendidik dan tenaga kependidikan SMP Negeri 8 Cikarang Utara. Klik nama untuk melihat detail profil, riwayat pendidikan, dan tugas.</p>
     </div>
+   </header>
 
-    <footer class="bg-white py-4 mt-auto border-top">
-        <div class="container text-center">
-            <p class="mb-0 text-muted">&copy; 2025-2026 SMP Negeri 8 Cikarang Utara. All rights reserved.</p>
-        </div>
-    </footer>
+   <section class="section section-tint" aria-labelledby="daftar-title">
+    <div class="container wrap">
+     <div class="text-center mb-4">
+      <h2 id="daftar-title" class="section-title">Pimpinan, Dewan Guru &amp; Staf</h2>
+      <p class="mb-0">Pilih kategori di bawah untuk menyaring daftar pendidik dan tenaga kependidikan.</p>
+     </div>
 
-    <!-- MODAL POPUP BOOTSTRAP -->
-    <div class="modal fade" id="detailGuruModal" tabindex="-1" aria-labelledby="detailGuruModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content overflow-hidden border-0">
-                <div class="modal-header modal-header-profile p-3">
-                    <h5 class="modal-title" id="detailGuruModalLabel"><i class="fas fa-id-card me-2"></i>Detail Profil</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="row">
-                        <div class="col-md-4 modal-left-col d-flex flex-column align-items-center justify-content-center">
-                            <img src="" alt="Foto Guru" class="modal-profile-img" id="modalFoto">
-                            <div class="modal-role-title" id="modalRole">GURU</div>
-                        </div>
-                        <div class="col-md-8">
-                            <h2 class="modal-name" id="modalNama">Nama Guru</h2>
-                            <span class="modal-nip" id="modalNip">NIP. -</span>
-                            
-                            <div class="mt-4">
-                                <div class="detail-item">
-                                    <span class="detail-label">Tanggal Lahir:</span>
-                                    <span class="detail-value" id="modalTgl">-</span>
-                                </div>
-                                <div class="detail-item">
-                                    <span class="detail-label">Nomor Kontak:</span>
-                                    <span class="detail-value" id="modalKontak">-</span>
-                                </div>
-                                <div class="detail-item">
-                                    <span class="detail-label">Email:</span>
-                                    <span class="detail-value" id="modalEmail">-</span>
-                                </div>
-                                <div class="detail-item">
-                                    <span class="detail-label">Tugas Mengajar:</span>
-                                    <span class="detail-value" id="modalTugas">-</span>
-                                </div>
-                                <div class="detail-item">
-                                    <span class="detail-label">Riwayat Pendidikan:</span>
-                                    <span class="detail-value" id="modalPendidikan">-</span>
-                                </div>
-                                <div class="detail-item">
-                                    <span class="detail-label">Alamat Rumah:</span>
-                                    <span class="detail-value" id="modalAlamat">-</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+     <!-- Kepala Sekolah -->
+     <div class="row justify-content-center mb-5" id="kepsek-row">
+      <div class="col-md-6 col-lg-4">
+       <div class="teacher-card kepsek-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/bNuqo1A.png" alt="Hasanah Aisah, M.Pd" class="teacher-img" loading="lazy">
         </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal"
+          data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/bNuqo1A.png"
+          data-nama="Hasanah Aisah, M.Pd"
+          data-role="KEPALA SEKOLAH"
+          data-nip="19690203 199802 2 005"
+          data-tgl="03 Februari 1969"
+          data-kontak="0812-XXXX-XXXX"
+          data-email="hasanah.aisah12@admin.smp.belajar.id"
+          data-tugas="Pengelolaan Sekolah, Kepemimpinan"
+          data-pendidikan="S2 Manajemen Pendidikan (Universitas Negeri Jakarta)"
+          data-alamat="-">Hasanah Aisah, M.Pd</button>
+        </h3>
+        <span class="teacher-role">Kepala Sekolah</span>
+        <p class="teacher-nip">NIP. 19690203 199802 2 005</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal"
+         data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/bNuqo1A.png"
+         data-nama="Hasanah Aisah, M.Pd"
+         data-role="KEPALA SEKOLAH"
+         data-nip="19690203 199802 2 005"
+         data-tgl="03 Februari 1969"
+         data-kontak="0812-XXXX-XXXX"
+         data-email="hasanah.aisah12@admin.smp.belajar.id"
+         data-tugas="Pengelolaan Sekolah, Kepemimpinan"
+         data-pendidikan="S2 Manajemen Pendidikan (Universitas Negeri Jakarta)"
+         data-alamat="-">Lihat detail profil <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+     </div>
+
+     <!-- Filter Kategori -->
+     <div class="filter-bar" role="group" aria-label="Filter kategori pendidik dan staf">
+      <button type="button" class="btn-filter active" data-filter="all">Semua</button>
+      <button type="button" class="btn-filter" data-filter="guru">Guru Mapel</button>
+      <button type="button" class="btn-filter" data-filter="staf">Staf TU &amp; Tendik</button>
+     </div>
+
+     <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="staff-grid">
+      <!-- GURU 1 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/kpV87dI.png" alt="Purwaningsih, S.Pd" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/kpV87dI.png"
+          data-nama="Purwaningsih, S.Pd"
+          data-role="GURU MATEMATIKA"
+          data-nip="19690511 199802 2 002"
+          data-tgl="11 Mei 1969"
+          data-kontak="0856-XXXX-XXXX"
+          data-email="purwaningsih15@guru.smp.belajar.id"
+          data-tugas="Mengajar Matematika"
+          data-pendidikan="S1 Pendidikan Matematika (IKIP PGRI)"
+          data-alamat="-">Purwaningsih, S.Pd</button>
+        </h3>
+        <span class="teacher-role">Guru Matematika</span>
+        <p class="teacher-nip">NIP. 19690511 199802 2 002</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/kpV87dI.png"
+         data-nama="Purwaningsih, S.Pd"
+         data-role="GURU MATEMATIKA"
+         data-nip="19690511 199802 2 002"
+         data-tgl="11 Mei 1969"
+         data-kontak="0856-XXXX-XXXX"
+         data-email="purwaningsih15@guru.smp.belajar.id"
+         data-tugas="Mengajar Matematika"
+         data-pendidikan="S1 Pendidikan Matematika (IKIP PGRI)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 2 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/REdif30.png" alt="Sri Yulianti, S.Pd" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/REdif30.png"
+          data-nama="Sri Yulianti, S.Pd"
+          data-role="GURU BHS. INDONESIA"
+          data-nip="19990926 202521 1 010"
+          data-tgl="26 September 1999"
+          data-kontak="0813-XXXX-XXXX"
+          data-email="sri694@guru.smp.belajar.id"
+          data-tugas="Mengajar Bahasa Indonesia Kelas 9"
+          data-pendidikan="S1 Pendidikan Bahasa dan Sastra Indonesia (Universitas Indraprasta PGRI)"
+          data-alamat="-">Sri Yulianti, S.Pd</button>
+        </h3>
+        <span class="teacher-role">Guru Bahasa Indonesia</span>
+        <p class="teacher-nip">NIP. 19990926 202521 1 010</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/REdif30.png"
+         data-nama="Sri Yulianti, S.Pd"
+         data-role="GURU BHS. INDONESIA"
+         data-nip="19990926 202521 1 010"
+         data-tgl="26 September 1999"
+         data-kontak="0813-XXXX-XXXX"
+         data-email="sri694@guru.smp.belajar.id"
+         data-tugas="Mengajar Bahasa Indonesia Kelas 9"
+         data-pendidikan="S1 Pendidikan Bahasa dan Sastra Indonesia (Universitas Indraprasta PGRI)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 3 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/wLKyvhl.png" alt="Sevilla Dela Amirudin, S.Pd" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/wLKyvhl.png"
+          data-nama="Sevilla Dela Amirudin, S.Pd"
+          data-role="GURU IPA / MATEMATIKA"
+          data-nip="-"
+          data-tgl="-"
+          data-kontak="-"
+          data-email="sevilla@smpn8cu.sch.id"
+          data-tugas="Mengajar IPA &amp; Matematika"
+          data-pendidikan="S1 Pendidikan Fisika (UIN Syarif Hidayatullah Jakarta)"
+          data-alamat="-">Sevilla Dela Amirudin, S.Pd</button>
+        </h3>
+        <span class="teacher-role">Guru IPA / Matematika</span>
+        <p class="teacher-nip">NIP. -</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/wLKyvhl.png"
+         data-nama="Sevilla Dela Amirudin, S.Pd"
+         data-role="GURU IPA / MATEMATIKA"
+         data-nip="-"
+         data-tgl="-"
+         data-kontak="-"
+         data-email="sevilla@smpn8cu.sch.id"
+         data-tugas="Mengajar IPA &amp; Matematika"
+         data-pendidikan="S1 Pendidikan Fisika (UIN Syarif Hidayatullah Jakarta)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 4 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/nom0nRn.png" alt="Uswatul Hasanah, S.Pd" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/nom0nRn.png"
+          data-nama="Uswatul Hasanah, S.Pd"
+          data-role="GURU BHS. INGGRIS"
+          data-nip="19910322 202421 2 007"
+          data-tgl="22 Maret 1991"
+          data-kontak="0878-XXXX-XXXX"
+          data-email="uswatul.hasanah3244@guru.smp.belajar.id"
+          data-tugas="Mengajar Bahasa Inggris"
+          data-pendidikan="S1 Pendidikan Bahasa Inggris (Universitas Serambi Mekkah Aceh)"
+          data-alamat="-">Uswatul Hasanah, S.Pd</button>
+        </h3>
+        <span class="teacher-role">Guru Bahasa Inggris</span>
+        <p class="teacher-nip">NIP. 19910322 202421 2 007</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/nom0nRn.png"
+         data-nama="Uswatul Hasanah, S.Pd"
+         data-role="GURU BHS. INGGRIS"
+         data-nip="19910322 202421 2 007"
+         data-tgl="22 Maret 1991"
+         data-kontak="0878-XXXX-XXXX"
+         data-email="uswatul.hasanah3244@guru.smp.belajar.id"
+         data-tugas="Mengajar Bahasa Inggris"
+         data-pendidikan="S1 Pendidikan Bahasa Inggris (Universitas Serambi Mekkah Aceh)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 5 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/DfsMY0y.png" alt="Algian Manggara, S.Agr" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/DfsMY0y.png"
+          data-nama="Algian Manggara, S.Agr"
+          data-role="GURU PRAKARYA / IPA"
+          data-nip="19940412 202521 1 046"
+          data-tgl="12 April 1994"
+          data-kontak="0877-XXXX-XXXX"
+          data-email="algian.manggara14@guru.smp.belajar.id"
+          data-tugas="Mengajar Prakarya dan IPA"
+          data-pendidikan="S1 Agroteknologi (Universitas Suryakancana)"
+          data-alamat="Jl. Sadewa, RT/RW 001/001, Des. Wangunharja, Kec. Cikarang Utara, Kab. Bekasi">Algian Manggara, S.Agr</button>
+        </h3>
+        <span class="teacher-role">Guru Prakarya / IPA</span>
+        <p class="teacher-nip">NIP. 19940412 202521 1 046</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/DfsMY0y.png"
+         data-nama="Algian Manggara, S.Agr"
+         data-role="GURU PRAKARYA / IPA"
+         data-nip="19940412 202521 1 046"
+         data-tgl="12 April 1994"
+         data-kontak="0877-XXXX-XXXX"
+         data-email="algian.manggara14@guru.smp.belajar.id"
+         data-tugas="Mengajar Prakarya dan IPA"
+         data-pendidikan="S1 Agroteknologi (Universitas Suryakancana)"
+         data-alamat="Jl. Sadewa, RT/RW 001/001, Des. Wangunharja, Kec. Cikarang Utara, Kab. Bekasi">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 6 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/iPlLW3G.png" alt="Euis Sa'adah, S.Ag" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/iPlLW3G.png"
+          data-nama="Euis Sa'adah, S.Ag"
+          data-role="GURU PEND. PANCASILA"
+          data-nip="19701101 202421 2 002"
+          data-tgl="01 November 1970"
+          data-kontak="0815-XXXX-XXXX"
+          data-email="euissaadah11@guru.smp.belajar.id"
+          data-tugas="Mengajar Pendidikan Pancasila"
+          data-pendidikan="S1 Peradilan Agama (Fakultas Syari'ah, IAIN SGD Bandung)"
+          data-alamat="-">Euis Sa'adah, S.Ag</button>
+        </h3>
+        <span class="teacher-role">Guru Pendidikan Pancasila</span>
+        <p class="teacher-nip">NIP. 19701101 202421 2 002</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/iPlLW3G.png"
+         data-nama="Euis Sa'adah, S.Ag"
+         data-role="GURU PEND. PANCASILA"
+         data-nip="19701101 202421 2 002"
+         data-tgl="01 November 1970"
+         data-kontak="0815-XXXX-XXXX"
+         data-email="euissaadah11@guru.smp.belajar.id"
+         data-tugas="Mengajar Pendidikan Pancasila"
+         data-pendidikan="S1 Peradilan Agama (Fakultas Syari'ah, IAIN SGD Bandung)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 7 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/WdEJpU9.png" alt="Toyib, S.Pd" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/WdEJpU9.png"
+          data-nama="Toyib, S.Pd"
+          data-role="GURU PAI"
+          data-nip="20000513 202521 1 030"
+          data-tgl="13 Mei 2000"
+          data-kontak="0852-XXXX-XXXX"
+          data-email="toyib.746@guru.smp.belajar.id"
+          data-tugas="Mengajar Pendidikan Agama Islam"
+          data-pendidikan="S1 PAI (STIT Al Mahal Al Ulya Bekasi)"
+          data-alamat="-">Toyib, S.Pd</button>
+        </h3>
+        <span class="teacher-role">Guru Pendidikan Agama Islam</span>
+        <p class="teacher-nip">NIP. 20000513 202521 1 030</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/WdEJpU9.png"
+         data-nama="Toyib, S.Pd"
+         data-role="GURU PAI"
+         data-nip="20000513 202521 1 030"
+         data-tgl="13 Mei 2000"
+         data-kontak="0852-XXXX-XXXX"
+         data-email="toyib.746@guru.smp.belajar.id"
+         data-tugas="Mengajar Pendidikan Agama Islam"
+         data-pendidikan="S1 PAI (STIT Al Mahal Al Ulya Bekasi)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 8 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/nFK9hNn.png" alt="Dapih Mahrizal, S.Pd" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/nFK9hNn.png"
+          data-nama="Dapih Mahrizal, S.Pd"
+          data-role="GURU PJOK"
+          data-nip="19820302 202221 1 002"
+          data-tgl="02 Maret 1982"
+          data-kontak="0812-XXXX-XXXX"
+          data-email="dapih@smpn8cu.sch.id"
+          data-tugas="Mengajar PJOK dan Ekskul Olahraga"
+          data-pendidikan="S1 PJKR (Universitas Islam 45 Bekasi)"
+          data-alamat="-">Dapih Mahrizal, S.Pd</button>
+        </h3>
+        <span class="teacher-role">Guru PJOK</span>
+        <p class="teacher-nip">NIP. 19820302 202221 1 002</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/nFK9hNn.png"
+         data-nama="Dapih Mahrizal, S.Pd"
+         data-role="GURU PJOK"
+         data-nip="19820302 202221 1 002"
+         data-tgl="02 Maret 1982"
+         data-kontak="0812-XXXX-XXXX"
+         data-email="dapih@smpn8cu.sch.id"
+         data-tugas="Mengajar PJOK dan Ekskul Olahraga"
+         data-pendidikan="S1 PJKR (Universitas Islam 45 Bekasi)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 9 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/4U85Kj9.png" alt="Anita Sari, S.M" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/4U85Kj9.png"
+          data-nama="Anita Sari, S.M"
+          data-role="GURU IPS / BHS. SUNDA"
+          data-nip="19990515 202521 2 058"
+          data-tgl="15 Mei 1999"
+          data-kontak="-"
+          data-email="anita.sari7318@guru.smp.belajar.id"
+          data-tugas="Mengajar IPS dan Muatan Lokal"
+          data-pendidikan="S1 Manajemen (Universitas Pelita Bangsa)"
+          data-alamat="-">Anita Sari, S.M</button>
+        </h3>
+        <span class="teacher-role">Guru IPS / Bahasa Sunda</span>
+        <p class="teacher-nip">NIP. 19990515 202521 2 058</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/4U85Kj9.png"
+         data-nama="Anita Sari, S.M"
+         data-role="GURU IPS / BHS. SUNDA"
+         data-nip="19990515 202521 2 058"
+         data-tgl="15 Mei 1999"
+         data-kontak="-"
+         data-email="anita.sari7318@guru.smp.belajar.id"
+         data-tugas="Mengajar IPS dan Muatan Lokal"
+         data-pendidikan="S1 Manajemen (Universitas Pelita Bangsa)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 10 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/CMkRJjD.png" alt="Reshamayori Alvianita, S.Sos" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/CMkRJjD.png"
+          data-nama="Reshamayori Alvianita, S.Sos"
+          data-role="GURU IPS"
+          data-nip="19951010 202421 2 011"
+          data-tgl="10 Oktober 1995"
+          data-kontak="-"
+          data-email="reshamayori.alvianita46@guru.smp.belajar.id"
+          data-tugas="Mengajar Ilmu Pengetahuan Sosial"
+          data-pendidikan="S1 Sosiologi (UIN Sunan Gunung Djati Bandung)"
+          data-alamat="-">Reshamayori Alvianita, S.Sos</button>
+        </h3>
+        <span class="teacher-role">Guru IPS</span>
+        <p class="teacher-nip">NIP. 19951010 202421 2 011</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/CMkRJjD.png"
+         data-nama="Reshamayori Alvianita, S.Sos"
+         data-role="GURU IPS"
+         data-nip="19951010 202421 2 011"
+         data-tgl="10 Oktober 1995"
+         data-kontak="-"
+         data-email="reshamayori.alvianita46@guru.smp.belajar.id"
+         data-tugas="Mengajar Ilmu Pengetahuan Sosial"
+         data-pendidikan="S1 Sosiologi (UIN Sunan Gunung Djati Bandung)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 11 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/jcXGqZd.png" alt="Nurul Intan Septiana Margarita, S.Pd" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/jcXGqZd.png"
+          data-nama="Nurul Intan Septiana Margarita, S.Pd"
+          data-role="GURU BHS. INGGRIS"
+          data-nip="19940907 202521 2 066"
+          data-tgl="07 September 1994"
+          data-kontak="-"
+          data-email="nurulmargarita79@guru.smp.belajar.id"
+          data-tugas="Mengajar Bahasa Inggris"
+          data-pendidikan="S1 Pendidikan Bahasa Inggris (Universitas Muhammadiyah Purwokerto)"
+          data-alamat="-">Nurul Intan Septiana Margarita, S.Pd</button>
+        </h3>
+        <span class="teacher-role">Guru Bahasa Inggris</span>
+        <p class="teacher-nip">NIP. 19940907 202521 2 066</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/jcXGqZd.png"
+         data-nama="Nurul Intan Septiana Margarita, S.Pd"
+         data-role="GURU BHS. INGGRIS"
+         data-nip="19940907 202521 2 066"
+         data-tgl="07 September 1994"
+         data-kontak="-"
+         data-email="nurulmargarita79@guru.smp.belajar.id"
+         data-tugas="Mengajar Bahasa Inggris"
+         data-pendidikan="S1 Pendidikan Bahasa Inggris (Universitas Muhammadiyah Purwokerto)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- GURU 12 -->
+      <div class="col staff-item" data-category="guru">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/0AUZJuR.png" alt="Nur Amalia, S.E" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/0AUZJuR.png"
+          data-nama="Nur Amalia, S.E"
+          data-role="GURU BHS. IND / INFORMATIKA"
+          data-nip="-"
+          data-tgl="09 Agustus 1997"
+          data-kontak="-"
+          data-email="nur.amalia15207@guru.smp.belajar.id"
+          data-tugas="Mengajar Bhs. Indonesia &amp; Informatika"
+          data-pendidikan="S1 Ekonomi Pembangunan (Universitas Islam Bandung)"
+          data-alamat="-">Nur Amalia, S.E</button>
+        </h3>
+        <span class="teacher-role">Guru Bahasa Indonesia / Informatika</span>
+        <p class="teacher-nip">NIP. -</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/0AUZJuR.png"
+         data-nama="Nur Amalia, S.E"
+         data-role="GURU BHS. IND / INFORMATIKA"
+         data-nip="-"
+         data-tgl="09 Agustus 1997"
+         data-kontak="-"
+         data-email="nur.amalia15207@guru.smp.belajar.id"
+         data-tugas="Mengajar Bhs. Indonesia &amp; Informatika"
+         data-pendidikan="S1 Ekonomi Pembangunan (Universitas Islam Bandung)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- STAF 13 -->
+      <div class="col staff-item" data-category="staf">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/BmJu9TN.png" alt="Siva Nurlatifah, S.Pd" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/BmJu9TN.png"
+          data-nama="Siva Nurlatifah, S.Pd"
+          data-role="STAF TATA USAHA"
+          data-nip="-"
+          data-tgl="-"
+          data-kontak="-"
+          data-email="siva@smpn8cu.sch.id"
+          data-tugas="Administrasi Sekolah"
+          data-pendidikan="S1 Pendidikan Bahasa dan Sastra Inggris"
+          data-alamat="-">Siva Nurlatifah, S.Pd</button>
+        </h3>
+        <span class="teacher-role">Staf Tata Usaha</span>
+        <p class="teacher-nip">NIP. -</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/BmJu9TN.png"
+         data-nama="Siva Nurlatifah, S.Pd"
+         data-role="STAF TATA USAHA"
+         data-nip="-"
+         data-tgl="-"
+         data-kontak="-"
+         data-email="siva@smpn8cu.sch.id"
+         data-tugas="Administrasi Sekolah"
+         data-pendidikan="S1 Pendidikan Bahasa dan Sastra Inggris"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- STAF 14 -->
+      <div class="col staff-item" data-category="staf">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/fu11Nvo.png" alt="Ira Yulyanti, S.Kom" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/fu11Nvo.png"
+          data-nama="Ira Yulyanti, S.Kom"
+          data-role="OPERATOR / STAF TU"
+          data-nip="19980717 202521 2 051"
+          data-tgl="17 Juli 1998"
+          data-kontak="-"
+          data-email="ira@smpn8cu.sch.id"
+          data-tugas="Operator Dapodik &amp; Administrasi"
+          data-pendidikan="S1 Komputer (Universitas Pelita Bangsa)"
+          data-alamat="-">Ira Yulyanti, S.Kom</button>
+        </h3>
+        <span class="teacher-role">Operator / Staf TU</span>
+        <p class="teacher-nip">NIP. 19980717 202521 2 051</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/fu11Nvo.png"
+         data-nama="Ira Yulyanti, S.Kom"
+         data-role="OPERATOR / STAF TU"
+         data-nip="19980717 202521 2 051"
+         data-tgl="17 Juli 1998"
+         data-kontak="-"
+         data-email="ira@smpn8cu.sch.id"
+         data-tugas="Operator Dapodik &amp; Administrasi"
+         data-pendidikan="S1 Komputer (Universitas Pelita Bangsa)"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+
+      <!-- STAF 15 -->
+      <div class="col staff-item" data-category="staf">
+       <div class="teacher-card">
+        <div class="teacher-img-wrap">
+         <img src="https://i.imgur.com/wAP5cDU.png" alt="Endang Budi Rahayu" class="teacher-img" loading="lazy">
+        </div>
+        <h3 class="teacher-name">
+         <button type="button" class="teacher-name-btn"
+          data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+          data-foto="https://i.imgur.com/wAP5cDU.png"
+          data-nama="Endang Budi Rahayu"
+          data-role="TENAGA KEPENDIDIKAN"
+          data-nip="-"
+          data-tgl="-"
+          data-kontak="-"
+          data-email="endang@smpn8cu.sch.id"
+          data-tugas="Layanan Umum Sekolah"
+          data-pendidikan="SMA"
+          data-alamat="-">Endang Budi Rahayu</button>
+        </h3>
+        <span class="teacher-role">Tenaga Kependidikan</span>
+        <p class="teacher-nip">NIP. -</p>
+        <button type="button" class="teacher-detail-link"
+         data-bs-toggle="modal" data-bs-target="#detailGuruModal"
+         data-foto="https://i.imgur.com/wAP5cDU.png"
+         data-nama="Endang Budi Rahayu"
+         data-role="TENAGA KEPENDIDIKAN"
+         data-nip="-"
+         data-tgl="-"
+         data-kontak="-"
+         data-email="endang@smpn8cu.sch.id"
+         data-tugas="Layanan Umum Sekolah"
+         data-pendidikan="SMA"
+         data-alamat="-">Lihat detail <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></button>
+       </div>
+      </div>
+     </div>
     </div>
+   </section>
+  </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-        const detailModal = document.getElementById('detailGuruModal');
-        detailModal.addEventListener('show.bs.modal', function (event) {
-            const button = event.relatedTarget;
+  <!-- Modal Detail Profil -->
+  <div class="modal fade" id="detailGuruModal" tabindex="-1" aria-labelledby="detailGuruModalLabel" aria-hidden="true">
+   <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="detailGuruModalLabel"><i class="fas fa-id-card me-2" aria-hidden="true"></i>Detail Profil</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-4 align-items-center">
+       <div class="col-md-4 modal-left-col d-flex flex-column align-items-center justify-content-center">
+        <img src="" alt="Foto Profil" class="modal-profile-img" id="modalFoto">
+        <div class="modal-role-badge" id="modalRole">GURU</div>
+       </div>
+       <div class="col-md-8">
+        <h3 class="modal-name" id="modalNama">Nama</h3>
+        <span class="modal-nip" id="modalNip">NIP. -</span>
+        <div class="detail-item">
+         <span class="detail-label">Tanggal Lahir</span>
+         <span class="detail-value" id="modalTgl">-</span>
+        </div>
+        <div class="detail-item">
+         <span class="detail-label">Nomor Kontak</span>
+         <span class="detail-value" id="modalKontak">-</span>
+        </div>
+        <div class="detail-item">
+         <span class="detail-label">Email</span>
+         <span class="detail-value" id="modalEmail">-</span>
+        </div>
+        <div class="detail-item">
+         <span class="detail-label">Tugas / Mengajar</span>
+         <span class="detail-value" id="modalTugas">-</span>
+        </div>
+        <div class="detail-item">
+         <span class="detail-label">Riwayat Pendidikan</span>
+         <span class="detail-value" id="modalPendidikan">-</span>
+        </div>
+        <div class="detail-item">
+         <span class="detail-label">Alamat Rumah</span>
+         <span class="detail-value" id="modalAlamat">-</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
 
-            const foto = button.getAttribute('data-foto');
-            const nama = button.getAttribute('data-nama');
-            const role = button.getAttribute('data-role');
-            const nip = button.getAttribute('data-nip');
-            const tgl = button.getAttribute('data-tgl');
-            const kontak = button.getAttribute('data-kontak');
-            const email = button.getAttribute('data-email');
-            const tugas = button.getAttribute('data-tugas');
-            const pendidikan = button.getAttribute('data-pendidikan');
-            const alamat = button.getAttribute('data-alamat');
+  <footer>
+   <div class="container wrap">
+    <div class="row g-4 g-lg-5">
+     <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+       <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo SMP Negeri 8 Cikarang Utara" class="footer-logo" loading="lazy">
+       <p class="m-0 lh-sm" style="font-family:Philosopher,serif;font-weight:700;font-size:1.15rem">SMP Negeri 8<br>Cikarang Utara</p>
+      </div>
+      <ul class="list-unstyled contact d-flex flex-column gap-2 m-0">
+       <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Cikarang Utara, Kab. Bekasi, Jawa Barat</span></li>
+       <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+6285774293159">(0857) 7429 3159</a></li>
+       <li><i class="far fa-envelope" aria-hidden="true"></i><a href="mailto:smpn8citra@gmail.com">smpn8citra@gmail.com</a></li>
+       <li><i class="fab fa-youtube" aria-hidden="true"></i><a href="https://www.youtube.com/@nedacitra" target="_blank" rel="noopener noreferrer">@nedacitra</a></li>
+      </ul>
+      <a href="https://algian46-sudo.github.io/soalujian/absen_manual.html" target="_blank" rel="noopener noreferrer" aria-label="Absen manual" class="small opacity-50">-</a>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Sekolah</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="SejarahSekolah.html">Sejarah</a></li>
+       <li><a href="tujuan.html">Visi &amp; Misi</a></li>
+       <li><a href="Profil Guru.html">Guru &amp; Staf</a></li>
+       <li><a href="direktorialumni.html">Alumni</a></li>
+      </ul>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Tautan</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="index.html">Beranda</a></li>
+       <li><a href="semua_berita.html">Berita</a></li>
+       <li><a href="#">PPDB Online</a></li>
+       <li><a href="rekapabsen.html">Rekap Absensi</a></li>
+      </ul>
+     </div>
+     <div class="col-md-6 col-lg-4">
+      <h2>Lokasi</h2>
+      <iframe class="map-frame" title="Peta lokasi sekolah" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.85810573533675!2d107.13409709483001!3d-6.299206642136949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699ac578d8417f%3A0x8fee848803899c4f!2sSD%20Negeri%20Wangun%20Harja%2003!5e0!3m2!1sid!2sid!4v1766307027047!5m2!1sid!2sid" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     </div>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <a href="#konten" class="to-top" aria-label="Kembali ke atas"><i class="fas fa-angle-up" aria-hidden="true"></i></a>
+    <div class="container wrap"><p class="m-0">&copy; 2025&ndash;2026 SMP Negeri 8 Cikarang Utara</p></div>
+   </div>
+  </footer>
 
-            detailModal.querySelector('#modalFoto').src = foto;
-            detailModal.querySelector('#modalNama').textContent = nama;
-            detailModal.querySelector('#modalRole').textContent = role;
-            detailModal.querySelector('#modalNip').textContent = 'NIP. ' + nip;
-            detailModal.querySelector('#modalTgl').textContent = tgl;
-            detailModal.querySelector('#modalKontak').textContent = kontak;
-            detailModal.querySelector('#modalEmail').textContent = email;
-            detailModal.querySelector('#modalTugas').textContent = tugas;
-            detailModal.querySelector('#modalPendidikan').textContent = pendidikan;
-            detailModal.querySelector('#modalAlamat').textContent = alamat;
+  <a href="https://wa.me/6285774293159?text=Halo%20Admin,%20saya%20ingin%20bertanya" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Hubungi kami melalui WhatsApp">
+   <span class="wa-label">Hubungi Kami</span><span class="wa-btn"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const siteNav = document.getElementById("siteNav");
+    function updateNav() { siteNav.classList.toggle("scrolled", window.scrollY > 60); }
+    window.addEventListener("scroll", updateNav, { passive: true });
+    document.getElementById("navbarNav").addEventListener("show.bs.collapse", () => siteNav.classList.add("scrolled"));
+    document.getElementById("navbarNav").addEventListener("hidden.bs.collapse", updateNav);
+    updateNav();
+
+    // Filter kategori Guru Mapel & Staf TU / Tendik
+    const filterButtons = document.querySelectorAll(".btn-filter");
+    const staffItems = document.querySelectorAll(".staff-item");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+        staffItems.forEach((item) => {
+          const cat = item.getAttribute("data-category");
+          item.classList.toggle("d-none", filter !== "all" && filter !== cat);
         });
-    </script>
-</body>
+      });
+    });
 
+    // Isi modal detail profil
+    const detailModal = document.getElementById("detailGuruModal");
+    detailModal.addEventListener("show.bs.modal", (event) => {
+      const trigger = event.relatedTarget;
+      if (!trigger) return;
+      detailModal.querySelector("#modalFoto").src = trigger.getAttribute("data-foto") || "";
+      detailModal.querySelector("#modalFoto").alt = trigger.getAttribute("data-nama") || "Foto Profil";
+      detailModal.querySelector("#modalNama").textContent = trigger.getAttribute("data-nama") || "-";
+      detailModal.querySelector("#modalRole").textContent = trigger.getAttribute("data-role") || "-";
+      detailModal.querySelector("#modalNip").textContent = "NIP. " + (trigger.getAttribute("data-nip") || "-");
+      detailModal.querySelector("#modalTgl").textContent = trigger.getAttribute("data-tgl") || "-";
+      detailModal.querySelector("#modalKontak").textContent = trigger.getAttribute("data-kontak") || "-";
+      detailModal.querySelector("#modalEmail").textContent = trigger.getAttribute("data-email") || "-";
+      detailModal.querySelector("#modalTugas").textContent = trigger.getAttribute("data-tugas") || "-";
+      detailModal.querySelector("#modalPendidikan").textContent = trigger.getAttribute("data-pendidikan") || "-";
+      detailModal.querySelector("#modalAlamat").textContent = trigger.getAttribute("data-alamat") || "-";
+    });
+  </script>
+ </body>
 </html>
-
-
-
-
-

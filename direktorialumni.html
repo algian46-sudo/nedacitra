@@ -1,296 +1,764 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Database Alumni - SMP Negeri 8 Cikarang Utara</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; margin: 0; }
-        
-        .sky-gradient-bg {
-            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-        }
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direktori Alumni — SMP Negeri 8 Cikarang Utara</title>
+  <meta name="description" content="Direktori dan database resmi alumni SMP Negeri 8 Cikarang Utara, Kabupaten Bekasi.">
+  <meta name="theme-color" content="#17396b">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-dark: #17396b;
+      --teal: #1c5aa6;
+      --gold: #e2a523;
+      --mist: #f2f1ef;
+      --white: #ffffff;
+      --ink: #2b3434;
+      --muted: #5b6667;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Alegreya Sans", system-ui, sans-serif;
+      color: var(--muted);
+      background: var(--white);
+      font-size: 1.06rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .brand-name, .site-nav .nav-link, .btn-gold, .btn-navy, .alumni-name {
+      font-family: "Philosopher", Georgia, serif;
+    }
+    h1, h2, h3, h4 { color: var(--ink); }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
+    .wrap { max-width: 1160px; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    /* Bar atas */
+    .topbar { background: var(--teal-dark); color: #c8d6ea; font-size: .88rem; }
+    .topbar a { color: #c8d6ea; text-decoration: none; }
+    .topbar a:hover { color: var(--white); }
+    .topbar .label { color: var(--white); font-weight: 700; }
+    .social { display: flex; gap: .45rem; }
+    .social a { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--white); }
+    .social .fb { background: #3b5998; }
+    .social .ig { background: #c13584; }
+    .social .yt { background: #cd201f; }
+    .social a:hover { opacity: .85; color: var(--white); }
 
-        .subject-card {
-            opacity: 0;
-            animation: fadeIn 0.5s ease-out forwards;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+    /* Navigasi */
+    .site-nav { position: absolute; top: 44px; left: 0; right: 0; z-index: 1030; background: linear-gradient(to bottom, rgba(12, 30, 58, .65), rgba(12, 30, 58, 0)); transition: background .25s, box-shadow .25s; }
+    .site-nav.scrolled { position: fixed; top: 0; background: var(--white); box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+    .site-nav .navbar-brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+    .brand-name { font-weight: 700; font-size: 1.05rem; line-height: 1.1; color: var(--white); }
+    .brand-sub { font-size: .8rem; color: rgba(255,255,255,.85); }
+    .site-nav.scrolled .brand-name { color: var(--teal); }
+    .site-nav.scrolled .brand-sub { color: var(--muted); }
+    .site-nav .nav-link { color: var(--white) !important; font-size: 1rem; padding: 1.5rem .8rem !important; }
+    .site-nav .nav-link:hover, .site-nav .nav-link.show, .site-nav .nav-link.active { color: var(--gold) !important; }
+    .site-nav.scrolled .nav-link { color: var(--ink) !important; }
+    .site-nav.scrolled .nav-link:hover, .site-nav.scrolled .nav-link.active { color: var(--gold) !important; }
+    .site-nav .dropdown-menu { border: 0; border-top: 3px solid var(--gold); border-radius: 0; padding: .4rem 0; margin-top: 0; box-shadow: 0 10px 24px rgba(0,0,0,.12); min-width: 220px; }
+    .site-nav .dropdown-item { font-size: .95rem; padding: .5rem 1.1rem; color: var(--ink); }
+    .site-nav .dropdown-item:hover, .site-nav .dropdown-item.active { background: var(--mist); color: var(--teal); font-weight: 700; }
+    .site-nav .navbar-toggler { color: var(--white); font-size: 1.4rem; }
+    .site-nav.scrolled .navbar-toggler { color: var(--teal); }
 
-        .subject-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
+    /* Sub-page Hero */
+    .page-hero {
+      position: relative;
+      min-height: 410px;
+      padding: 8.5rem 0 4rem;
+      display: flex;
+      align-items: flex-end;
+      background: var(--teal-dark) url("GALERI%20PHOTO/GEDUNG%20FULL.png") center 40% / cover no-repeat;
+      color: var(--white);
+    }
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 30, 58, .88) 0%, rgba(12, 30, 58, .58) 60%, rgba(12, 30, 58, .65) 100%);
+    }
+    .page-hero .container { position: relative; }
+    .breadcrumb-nav { font-size: .9rem; margin-bottom: .75rem; color: #c8d6ea; }
+    .breadcrumb-nav a { color: var(--gold); text-decoration: none; }
+    .breadcrumb-nav a:hover { text-decoration: underline; }
+    .page-hero h1 { color: var(--white); font-weight: 700; font-size: clamp(2rem, 4.5vw, 2.9rem); margin-bottom: .6rem; }
+    .page-hero p { color: #e3ebf6; font-size: 1.12rem; max-width: 44rem; }
 
-        .loader {
-            border: 3px solid #e2e8f0;
-            border-top: 3px solid #3b82f6;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            animation: spin 0.8s linear infinite;
-        }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    /* Tombol */
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+      border: 0;
+      border-radius: 2px;
+      font-weight: 700;
+      padding: .75rem 1.45rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      font-size: .92rem;
+    }
+    .btn-gold:hover { background: var(--white); color: var(--ink); }
+    .btn-navy {
+      background: var(--teal-dark);
+      color: var(--white);
+      border: 0;
+      border-radius: 2px;
+      font-weight: 700;
+      padding: .75rem 1.45rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      font-size: .92rem;
+    }
+    .btn-navy:hover { background: var(--teal); color: var(--white); }
 
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    </style>
-</head>
-<body class="min-h-screen">
+    /* Bagian Umum */
+    .section { padding: 4.5rem 0; }
+    .section-tint { background: #f3f7fc; }
+    .section-title { color: var(--teal); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: .25rem; }
 
-    <nav class="sticky top-0 z-40 sky-gradient-bg shadow-lg text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 md:h-24">
-                <div class="flex items-center gap-4">
-                    <a href="index.html" class="hover:opacity-80 transition flex items-center gap-3">
-                        <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo" class="w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-white/30 shadow-sm">
-                        <div class="hidden sm:block">
-                            <h1 class="text-lg md:text-xl font-bold leading-none tracking-tight">DIREKTORI ALUMNI</h1>
-                            <p class="text-[10px] md:text-xs font-medium text-blue-100 mt-1 uppercase tracking-widest">SMP Negeri 8 Cikarang Utara</p>
-                        </div>
-                    </a>
-                </div>
+    /* Toolbar Filter & Status */
+    .filter-panel {
+      background: var(--white);
+      padding: 1.25rem 1.5rem;
+      border-top: 3px solid var(--teal-dark);
+      box-shadow: 0 3px 14px rgba(23, 57, 107, .06);
+      margin-bottom: 2.25rem;
+    }
+    .filter-panel .form-control, .filter-panel .form-select {
+      border-radius: 2px;
+      border-color: rgba(23, 57, 107, .22);
+      font-size: .98rem;
+    }
+    .filter-panel .form-control:focus, .filter-panel .form-select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 .2rem rgba(28, 90, 166, .15);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: var(--mist);
+      color: var(--teal-dark);
+      font-size: .85rem;
+      font-weight: 700;
+      padding: .35rem .85rem;
+      border-radius: 2px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #25a55a;
+    }
 
-                <div class="flex items-center gap-3">
-                    <a href="index.html" class="hidden md:flex items-center gap-2 text-sm font-semibold hover:text-blue-100 transition mr-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                        Beranda
-                    </a>
-                    <button onclick="toggleModal('formModal')" class="bg-white text-blue-600 hover:bg-blue-50 py-2.5 px-6 rounded-xl shadow-md transition duration-300 font-bold text-sm flex items-center gap-2 transform active:scale-95">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
-                        <span class="hidden xs:block">Gabung Database</span>
-                        <span class="xs:hidden uppercase">Daftar</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
+    /* Kartu Alumni */
+    .alumni-card {
+      background: var(--white);
+      border-radius: 2px;
+      border-top: 3px solid var(--teal);
+      box-shadow: 0 3px 14px rgba(23, 57, 107, .06);
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, border-top-color .2s;
+    }
+    .alumni-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(23, 57, 107, .12);
+      border-top-color: var(--gold);
+    }
+    .alumni-img-wrap {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      padding: 4px;
+      border: 2px solid rgba(23, 57, 107, .16);
+      margin-bottom: .95rem;
+      transition: border-color .2s;
+    }
+    .alumni-card:hover .alumni-img-wrap { border-color: var(--gold); }
+    .alumni-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--mist);
+      display: block;
+    }
+    .alumni-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .35rem;
+      line-height: 1.3;
+    }
+    .alumni-batch {
+      display: inline-block;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: #f3f7fc;
+      padding: .18rem .7rem;
+      border-radius: 2px;
+      margin-bottom: .65rem;
+    }
+    .alumni-link {
+      margin-top: auto;
+      font-size: .86rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+    .alumni-card:hover .alumni-link { color: var(--teal-dark); text-decoration: underline; }
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-gray-200 pb-6 gap-4">
-            <div>
-                <h2 class="text-2xl font-extrabold text-slate-800">Daftar Alumni Terbaru</h2>
-                <p class="text-slate-500 text-sm mt-1">Menampilkan rekan-rekan alumni yang telah terverifikasi dalam sistem.</p>
-            </div>
-            <div class="text-right">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">
-                    <span class="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></span>
-                    Sistem Terkoneksi
-                </span>
-            </div>
-        </div>
+    /* Modal */
+    .modal-content { border: 0; border-radius: 2px; overflow: hidden; }
+    .modal-header { background: var(--teal-dark); color: var(--white); }
+    .modal-title { color: var(--white); font-weight: 700; }
+    .form-label-sm {
+      font-size: .82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--teal-dark);
+      margin-bottom: .3rem;
+    }
+    .modal-body .form-control, .modal-body .form-select {
+      border-radius: 2px;
+      background: #f8fafc;
+      border-color: rgba(23, 57, 107, .2);
+    }
+    .upload-box {
+      background: #f3f7fc;
+      border: 2px dashed rgba(28, 90, 166, .35);
+      border-radius: 2px;
+      padding: 1rem;
+    }
+    .detail-quote {
+      background: var(--mist);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.15rem;
+      font-style: italic;
+      color: var(--ink);
+      font-size: .98rem;
+      text-align: left;
+    }
+    .detail-meta-box {
+      background: #f3f7fc;
+      padding: .65rem;
+      border-radius: 2px;
+    }
+    .detail-meta-label {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+    }
+    .detail-meta-val {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    /* Footer */
+    footer { background: #dcdcda; color: var(--ink); padding: 4rem 0 0; font-size: .98rem; }
+    footer h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.1rem; }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--teal); text-decoration: underline; }
+    footer .contact li { display: flex; gap: .7rem; }
+    footer .contact i { color: var(--teal-dark); width: 16px; margin-top: .3rem; }
+    footer .footer-logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+    footer .map-frame { width: 100%; height: 170px; border: 0; }
+    .footer-bottom { border-top: 1px solid rgba(0,0,0,.1); margin-top: 3rem; padding: 1.4rem 0; font-size: .9rem; color: var(--muted); position: relative; }
+    .to-top { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: var(--teal-dark); color: var(--white); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px #dcdcda; }
+    .to-top:hover { background: var(--teal); color: var(--white); text-decoration: none; }
+
+    .floating-wa { position: fixed; bottom: 20px; right: 20px; z-index: 1050; display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .floating-wa .wa-label { background: var(--white); color: var(--ink); font-size: .85rem; font-weight: 700; padding: .4rem .75rem; border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    .floating-wa .wa-btn { width: 54px; height: 54px; border-radius: 50%; background: #25a55a; color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+    .floating-wa:hover .wa-btn { background: #1d8a4a; }
+
+    @media (max-width: 991.98px) {
+      .site-nav { top: 0; position: absolute; }
+      .site-nav .navbar-collapse { background: var(--white); margin: .5rem -.75rem 0; padding: .5rem 1.25rem 1rem; max-height: 75vh; overflow-y: auto; }
+      .site-nav .nav-link { color: var(--ink) !important; padding: .6rem 0 !important; }
+      .site-nav .dropdown-menu { box-shadow: none; border-top: 0; background: var(--mist); }
+      .page-hero { padding-top: 7.5rem; min-height: 360px; }
+    }
+    @media (max-width: 575.98px) {
+      .floating-wa .wa-label { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .alumni-card, .site-nav { transition: none; }
+    }
+  </style>
+ </head>
+ <body>
+  <a href="#konten" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white" style="z-index:2000">Langsung ke konten</a>
+
+  <div class="topbar d-none d-lg-block">
+   <div class="container wrap d-flex justify-content-between align-items-center" style="height:44px">
+    <span class="d-flex gap-4 align-items-center">
+     <span class="label">Info</span>
+     <a href="tel:+6285774293159"><i class="fas fa-phone me-2" aria-hidden="true"></i>(0857) 7429 3159</a>
+     <a href="mailto:smpn8citra@gmail.com"><i class="far fa-envelope me-2" aria-hidden="true"></i>smpn8citra@gmail.com</a>
+    </span>
+    <span class="social">
+     <a href="#" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+     <a href="#" class="ig" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+     <a href="https://www.youtube.com/@nedacitra" class="yt" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+    </span>
+   </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
+   <div class="container-fluid px-3 px-xl-4">
+    <a class="navbar-brand d-flex align-items-center gap-2 me-auto" href="index.html">
+     <img src="https://i.imgur.com/mRmw86t.jpeg" alt="" width="46" height="46">
+     <span><span class="d-block brand-name">SMP Negeri 8</span><span class="d-block brand-sub">Cikarang Utara</span></span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka navigasi"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+     <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle active" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
+       <ul class="dropdown-menu" aria-labelledby="profilDrop">
+        <li><a class="dropdown-item" href="SejarahSekolah.html">Sejarah</a></li>
+        <li><a class="dropdown-item" href="tujuan.html">Visi &amp; Misi</a></li>
+        <li><a class="dropdown-item" href="StrukturOrganigram.html">Struktur Organisasi</a></li>
+        <li><a class="dropdown-item" href="Profil Guru.html">Guru &amp; Staf</a></li>
+        <li><a class="dropdown-item" href="halloffame.html">Galeri Kepala Sekolah</a></li>
+        <li><a class="dropdown-item" href="organisasiosis.html">Galeri OSIS</a></li>
+        <li><a class="dropdown-item active" aria-current="page" href="direktorialumni.html">Direktori Alumni</a></li>
+       </ul></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#berita-terbaru">Berita</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#Pojok_Karya">Literasi</a></li>
+      <li class="nav-item"><a class="nav-link" href="galerifasilitas.html">Fasilitas</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="aktivitasDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Aktivitas</a>
+       <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="aktivitasDrop">
+        <li><a class="dropdown-item" href="soalexcel.html">Soal Excel</a></li>
+        <li><a class="dropdown-item" href="memorycardexcel.html">Memory Card</a></li>
+        <li><a class="dropdown-item" href="tebakfungsiexcel.html">Tebak Fungsi</a></li>
+        <li><a class="dropdown-item" href="draganddrop.html">Drag &amp; Drop</a></li>
+        <li><a class="dropdown-item" href="tts.html">Teka-Teki Silang</a></li>
+        <li><a class="dropdown-item" href="acaknama.html">Acak Nama</a></li>
+        <li><a class="dropdown-item" href="pilketos.html">E-Voting OSIS</a></li>
+        <li><a class="dropdown-item" href="apkguruwali.html">Jurnal Guru Wali</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/TKA/portaltkasmp.html" target="_blank" rel="noopener noreferrer">Pembelajaran TKA</a></li>
+        <li><a class="dropdown-item" href="tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
+       </ul></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="presensiDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Presensi</a>
+       <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="presensiDrop">
+        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/soalujian/rekapabsen.html" target="_blank" rel="noopener noreferrer">Rekap Siswa</a></li>
+       </ul></li>
+     </ul>
     </div>
+   </div>
+  </nav>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div id="loadingStatus" class="flex flex-col items-center justify-center py-20">
-            <div class="loader"></div>
-            <p class="mt-4 text-slate-400 text-sm font-medium">Sinkronisasi data...</p>
-        </div>
-
-        <div id="alumniContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            </div>
-    </main>
-
-    <div id="formModal" class="fixed inset-0 bg-slate-900/60 hidden flex items-center justify-center p-4 z-50 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div class="sticky top-0 bg-white p-6 border-b flex justify-between items-center z-10">
-                <div class="flex items-center gap-3">
-                    <div class="p-2 bg-blue-50 rounded-lg">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="text-blue-600 w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </div>
-                    <h2 class="text-xl font-bold text-slate-800">Registrasi Data Alumni</h2>
-                </div>
-                <button onclick="toggleModal('formModal')" class="p-2 hover:bg-slate-100 rounded-full transition text-slate-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                </button>
-            </div>
-            
-            <form id="alumniForm" class="p-8 grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="space-y-1">
-                    <label class="text-[11px] font-bold text-slate-400 uppercase ml-1">NIS</label>
-                    <input type="text" name="nis" placeholder="Nomor Induk Siswa" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" required>
-                </div>
-                <div class="space-y-1">
-                    <label class="text-[11px] font-bold text-slate-400 uppercase ml-1">Nama Lengkap</label>
-                    <input type="text" name="nama" placeholder="Sesuai Ijazah" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition" required>
-                </div>
-                <div class="space-y-1">
-                    <label class="text-[11px] font-bold text-slate-400 uppercase ml-1">Jenis Kelamin</label>
-                    <select name="jk" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition" required>
-                        <option value="">Pilih...</option>
-                        <option value="Laki-laki">Laki-laki</option>
-                        <option value="Perempuan">Perempuan</option>
-                    </select>
-                </div>
-                <div class="space-y-1">
-                    <label class="text-[11px] font-bold text-slate-400 uppercase ml-1">Tanggal Lahir</label>
-                    <input type="date" name="tgl_lahir" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition" required>
-                </div>
-                <div class="space-y-1">
-                    <label class="text-[11px] font-bold text-slate-400 uppercase ml-1">Tahun Lulus</label>
-                    <input type="number" name="thn_lulus" placeholder="Contoh: 2024" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition" required>
-                </div>
-                <div class="space-y-1">
-                    <label class="text-[11px] font-bold text-slate-400 uppercase ml-1">WhatsApp</label>
-                    <input type="text" name="hp" placeholder="08xxxx" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition" required>
-                </div>
-                
-                <div class="md:col-span-2 p-4 bg-blue-50/50 border-2 border-dashed border-blue-200 rounded-2xl">
-                    <label class="text-[11px] font-bold text-blue-500 uppercase block mb-2">Unggah Foto Formal (Maks. 2MB)</label>
-                    <input type="file" id="fotoFile" accept="image/*" class="text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer" required>
-                </div>
-
-                <div class="md:col-span-2 space-y-1">
-                    <label class="text-[11px] font-bold text-slate-400 uppercase ml-1">Kesan & Pesan</label>
-                    <textarea name="kesan" placeholder="Tuliskan memori singkat Anda..." class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl h-24 outline-none focus:ring-2 focus:ring-blue-500 transition" required></textarea>
-                </div>
-                
-                <button type="submit" id="btnSubmit" class="md:col-span-2 bg-blue-600 text-white font-bold py-4 rounded-xl shadow-lg hover:bg-blue-700 transition flex items-center justify-center gap-2">
-                    KIRIM DATA ALUMNI
-                </button>
-            </form>
-        </div>
+  <main id="konten">
+   <header class="page-hero">
+    <div class="container wrap">
+     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="index.html">Beranda</a> <span class="mx-2">/</span> <span>Tentang Kami</span> <span class="mx-2">/</span> <span>Direktori Alumni</span>
+     </nav>
+     <h1>Direktori Alumni</h1>
+     <p class="mb-4">Jejaring resmi lulusan SMP Negeri 8 Cikarang Utara. Pererat silaturahmi dan daftarkan diri Anda ke dalam database alumni sekolah.</p>
+     <button type="button" class="btn btn-gold" data-bs-toggle="modal" data-bs-target="#formModal">
+      <i class="fas fa-user-plus me-2" aria-hidden="true"></i>Gabung Database Alumni
+     </button>
     </div>
+   </header>
 
-    <div id="detailModal" class="fixed inset-0 bg-slate-900/70 hidden flex items-center justify-center p-4 z-50 backdrop-blur-md">
-        <div class="bg-white rounded-[2rem] max-w-sm w-full p-8 relative animate-in fade-in zoom-in duration-300">
-            <button onclick="toggleModal('detailModal')" class="absolute top-6 right-6 p-2 text-slate-300 hover:text-slate-600 transition">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-            </button>
-            <div id="detailContent" class="flex flex-col items-center text-center pt-4">
-                </div>
+   <section class="section section-tint" aria-labelledby="daftar-alumni-title">
+    <div class="container wrap">
+     <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+       <h2 id="daftar-alumni-title" class="section-title">Daftar Alumni Terdaftar</h2>
+       <p class="mb-0">Klik kartu alumni untuk melihat profil singkat, angkatan, serta kesan dan pesan.</p>
+      </div>
+      <span class="status-pill" id="syncBadge">
+       <span class="status-dot" aria-hidden="true"></span>
+       <span id="syncText">Menghubungkan sistem...</span>
+      </span>
+     </div>
+
+     <!-- Panel Pencarian & Filter Angkatan -->
+     <div class="filter-panel">
+      <div class="row g-3 align-items-center">
+       <div class="col-md-7">
+        <label for="searchAlumni" class="visually-hidden">Cari nama alumni</label>
+        <div class="input-group">
+         <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted" aria-hidden="true"></i></span>
+         <input type="search" id="searchAlumni" class="form-control border-start-0" placeholder="Cari nama alumni...">
         </div>
+       </div>
+       <div class="col-md-5">
+        <label for="filterYear" class="visually-hidden">Filter tahun lulus</label>
+        <select id="filterYear" class="form-select">
+         <option value="all">Semua Tahun Lulus</option>
+        </select>
+       </div>
+      </div>
+     </div>
+
+     <div id="loadingStatus" class="text-center py-5" aria-live="polite">
+      <div class="spinner-border" style="color:var(--teal)" role="status">
+       <span class="visually-hidden">Memuat data...</span>
+      </div>
+      <p class="mt-3 mb-0">Sinkronisasi data alumni&hellip;</p>
+     </div>
+
+     <div id="alumniContainer" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4" aria-live="polite"></div>
     </div>
+   </section>
+  </main>
 
-    <footer class="mt-20 py-12 bg-slate-900 text-slate-500 text-center">
-        <div class="max-w-7xl mx-auto px-4">
-            <img src="https://i.imgur.com/mRmw86t.jpeg" class="w-12 h-12 rounded-full mx-auto mb-4 opacity-50 grayscale">
-            <p class="text-[11px] uppercase tracking-[0.4em] font-bold">SMP Negeri 8 Cikarang Utara</p>
-            <p class="text-[10px] mt-2">© 2026 Official Alumni Database System</p>
+  <!-- Modal Registrasi Alumni -->
+  <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true">
+   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="formModalLabel"><i class="fas fa-user-graduate me-2" aria-hidden="true"></i>Registrasi Data Alumni</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <form id="alumniForm" class="row g-3">
+       <div class="col-md-6">
+        <label for="inputNis" class="form-label-sm">NIS</label>
+        <input type="text" id="inputNis" name="nis" placeholder="Nomor Induk Siswa" class="form-control" required>
+       </div>
+       <div class="col-md-6">
+        <label for="inputNama" class="form-label-sm">Nama Lengkap</label>
+        <input type="text" id="inputNama" name="nama" placeholder="Sesuai Ijazah" class="form-control" required>
+       </div>
+       <div class="col-md-6">
+        <label for="inputJk" class="form-label-sm">Jenis Kelamin</label>
+        <select id="inputJk" name="jk" class="form-select" required>
+         <option value="">Pilih...</option>
+         <option value="Laki-laki">Laki-laki</option>
+         <option value="Perempuan">Perempuan</option>
+        </select>
+       </div>
+       <div class="col-md-6">
+        <label for="inputTgl" class="form-label-sm">Tanggal Lahir</label>
+        <input type="date" id="inputTgl" name="tgl_lahir" class="form-control" required>
+       </div>
+       <div class="col-md-6">
+        <label for="inputThn" class="form-label-sm">Tahun Lulus</label>
+        <input type="number" id="inputThn" name="thn_lulus" placeholder="Contoh: 2024" min="2022" max="2099" class="form-control" required>
+       </div>
+       <div class="col-md-6">
+        <label for="inputHp" class="form-label-sm">WhatsApp</label>
+        <input type="text" id="inputHp" name="hp" placeholder="08xxxxxxxxxx" class="form-control" required>
+       </div>
+       <div class="col-12">
+        <div class="upload-box">
+         <label for="fotoFile" class="form-label-sm d-block mb-2"><i class="fas fa-camera me-1" aria-hidden="true"></i>Unggah Foto Formal (Maks. 2MB)</label>
+         <input type="file" id="fotoFile" accept="image/*" class="form-control form-control-sm" required>
         </div>
-    </footer>
+       </div>
+       <div class="col-12">
+        <label for="inputKesan" class="form-label-sm">Kesan &amp; Pesan</label>
+        <textarea id="inputKesan" name="kesan" placeholder="Tuliskan memori atau pesan singkat untuk sekolah..." class="form-control" rows="3" required></textarea>
+       </div>
+       <div class="col-12 pt-2">
+        <button type="submit" id="btnSubmit" class="btn btn-navy w-100 py-3">
+         <i class="fas fa-paper-plane me-2" aria-hidden="true"></i>Kirim Data Alumni
+        </button>
+       </div>
+      </form>
+     </div>
+    </div>
+   </div>
+  </div>
 
-    <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbyuHSss8A6Q7EiwMD8afTVPyudAVb4DQOi8N0myRFTLvCPQ0afIkfAMRpmadPwh6VA/exec";
+  <!-- Modal Detail Alumni -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="detailModalLabel">Profil Alumni</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4 text-center" id="detailContent"></div>
+    </div>
+   </div>
+  </div>
 
-        function toggleModal(id) {
-            document.getElementById(id).classList.toggle('hidden');
-        }
+  <footer>
+   <div class="container wrap">
+    <div class="row g-4 g-lg-5">
+     <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+       <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo SMP Negeri 8 Cikarang Utara" class="footer-logo" loading="lazy">
+       <p class="m-0 lh-sm" style="font-family:Philosopher,serif;font-weight:700;font-size:1.15rem">SMP Negeri 8<br>Cikarang Utara</p>
+      </div>
+      <ul class="list-unstyled contact d-flex flex-column gap-2 m-0">
+       <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Cikarang Utara, Kab. Bekasi, Jawa Barat</span></li>
+       <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+6285774293159">(0857) 7429 3159</a></li>
+       <li><i class="far fa-envelope" aria-hidden="true"></i><a href="mailto:smpn8citra@gmail.com">smpn8citra@gmail.com</a></li>
+       <li><i class="fab fa-youtube" aria-hidden="true"></i><a href="https://www.youtube.com/@nedacitra" target="_blank" rel="noopener noreferrer">@nedacitra</a></li>
+      </ul>
+      <a href="https://algian46-sudo.github.io/soalujian/absen_manual.html" target="_blank" rel="noopener noreferrer" aria-label="Absen manual" class="small opacity-50">-</a>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Sekolah</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="SejarahSekolah.html">Sejarah</a></li>
+       <li><a href="tujuan.html">Visi &amp; Misi</a></li>
+       <li><a href="Profil Guru.html">Guru &amp; Staf</a></li>
+       <li><a href="direktorialumni.html">Alumni</a></li>
+      </ul>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Tautan</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="index.html">Beranda</a></li>
+       <li><a href="semua_berita.html">Berita</a></li>
+       <li><a href="#">PPDB Online</a></li>
+       <li><a href="rekapabsen.html">Rekap Absensi</a></li>
+      </ul>
+     </div>
+     <div class="col-md-6 col-lg-4">
+      <h2>Lokasi</h2>
+      <iframe class="map-frame" title="Peta lokasi sekolah" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.85810573533675!2d107.13409709483001!3d-6.299206642136949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699ac578d8417f%3A0x8fee848803899c4f!2sSD%20Negeri%20Wangun%20Harja%2003!5e0!3m2!1sid!2sid!4v1766307027047!5m2!1sid!2sid" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     </div>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <a href="#konten" class="to-top" aria-label="Kembali ke atas"><i class="fas fa-angle-up" aria-hidden="true"></i></a>
+    <div class="container wrap"><p class="m-0">&copy; 2025&ndash;2026 SMP Negeri 8 Cikarang Utara</p></div>
+   </div>
+  </footer>
 
-        window.onload = loadData;
+  <a href="https://wa.me/6285774293159?text=Halo%20Admin,%20saya%20ingin%20bertanya" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Hubungi kami melalui WhatsApp">
+   <span class="wa-label">Hubungi Kami</span><span class="wa-btn"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+  </a>
 
-        async function loadData() {
-            const container = document.getElementById('alumniContainer');
-            const status = document.getElementById('loadingStatus');
-            
-            try {
-                const response = await fetch(API_URL);
-                const data = await response.json();
-                
-                status.classList.add('hidden');
-                container.innerHTML = '';
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const siteNav = document.getElementById("siteNav");
+    function updateNav() { siteNav.classList.toggle("scrolled", window.scrollY > 60); }
+    window.addEventListener("scroll", updateNav, { passive: true });
+    document.getElementById("navbarNav").addEventListener("show.bs.collapse", () => siteNav.classList.add("scrolled"));
+    document.getElementById("navbarNav").addEventListener("hidden.bs.collapse", updateNav);
+    updateNav();
 
-                if(data.length === 0) {
-                    container.innerHTML = '<div class="col-span-full text-center py-20 bg-slate-100 rounded-3xl border-2 border-dashed border-slate-200 text-slate-400">Belum ada alumni terdaftar.</div>';
-                    return;
-                }
+    const API_URL = "https://script.google.com/macros/s/AKfycbyuHSss8A6Q7EiwMD8afTVPyudAVb4DQOi8N0myRFTLvCPQ0afIkfAMRpmadPwh6VA/exec";
+    let allAlumni = [];
 
-                data.reverse().forEach((item, index) => {
-                    const fotoUrl = `https://lh3.googleusercontent.com/d/${item.fotoId}`;
-                    container.innerHTML += `
-                        <div onclick='showDetail(${JSON.stringify(item)})' class="subject-card bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col items-center cursor-pointer group" style="animation-delay: ${index * 0.05}s">
-                            <div class="w-24 h-24 mb-4 rounded-full p-1 bg-slate-50 group-hover:bg-blue-50 transition duration-500">
-                                <img src="${fotoUrl}" class="w-full h-full rounded-full object-cover border-2 border-white shadow-sm" 
-                                     onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(item.nama)}&background=f1f5f9&color=64748b&size=128'">
-                            </div>
-                            <h2 class="text-sm font-bold text-slate-800 uppercase tracking-tight line-clamp-1">${item.nama}</h2>
-                            <p class="text-[10px] font-bold text-blue-500 mt-1 uppercase">Lulus Tahun ${item.thn_lulus}</p>
-                        </div>
-                    `;
-                });
-            } catch (err) {
-                status.innerHTML = '<p class="text-red-500 text-xs">Gagal memuat data.</p>';
-            }
-        }
+    function avatarFallback(nama) {
+      return `https://ui-avatars.com/api/?name=${encodeURIComponent(nama || "Alumni")}&background=17396b&color=ffffff&size=200`;
+    }
 
-        function showDetail(item) {
-            const content = document.getElementById('detailContent');
-            const fotoUrl = `https://lh3.googleusercontent.com/d/${item.fotoId}`;
+    function populateYearFilter(list) {
+      const select = document.getElementById("filterYear");
+      const years = [...new Set(list.map((d) => String(d.thn_lulus || "").trim()).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+      select.innerHTML = '<option value="all">Semua Tahun Lulus</option>';
+      years.forEach((yr) => {
+        const opt = document.createElement("option");
+        opt.value = yr;
+        opt.textContent = "Angkatan " + yr;
+        select.appendChild(opt);
+      });
+    }
 
-            content.innerHTML = `
-                <img src="${fotoUrl}" class="w-28 h-28 rounded-full border-4 border-slate-50 shadow-lg object-cover mb-4" 
-                     onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(item.nama)}&background=f1f5f9&color=64748b&size=200'">
-                <h3 class="text-lg font-bold text-slate-800 uppercase">${item.nama}</h3>
-                <p class="text-xs font-bold text-blue-500 uppercase tracking-widest mb-6">Alumni Angkatan ${item.thn_lulus}</p>
-                
-                <div class="w-full bg-slate-50 p-6 rounded-2xl text-slate-600 text-xs leading-relaxed italic relative border border-slate-100">
-                    "${item.kesan || 'Bangga menjadi bagian dari SMPN 8 Cikarang Utara.'}"
-                </div>
+    function renderAlumniList(list) {
+      const container = document.getElementById("alumniContainer");
+      container.replaceChildren();
 
-                <div class="mt-8 flex gap-3 w-full">
-                    <div class="flex-1 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                        <p class="text-[9px] font-bold text-slate-400 uppercase">NIS</p>
-                        <p class="text-xs font-bold text-slate-700">${item.nis}</p>
-                    </div>
-                    <div class="flex-1 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                        <p class="text-[9px] font-bold text-slate-400 uppercase">Gender</p>
-                        <p class="text-xs font-bold text-slate-700">${item.jk}</p>
-                    </div>
-                </div>
-            `;
-            toggleModal('detailModal');
-        }
+      if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "col-12 text-center py-5 bg-white border";
+        empty.textContent = "Tidak ada data alumni yang sesuai.";
+        container.appendChild(empty);
+        return;
+      }
 
-        document.getElementById('alumniForm').onsubmit = async function(e) {
+      list.forEach((item) => {
+        const col = document.createElement("div");
+        col.className = "col";
+
+        const card = document.createElement("div");
+        card.className = "alumni-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.addEventListener("click", () => showDetail(item));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            const btn = document.getElementById('btnSubmit');
-            const fileInput = document.getElementById('fotoFile').files[0];
-            
-            if (fileInput.size > 2 * 1024 * 1024) {
-                alert("Foto terlalu besar (Max 2MB)");
-                return;
-            }
+            showDetail(item);
+          }
+        });
 
-            btn.disabled = true;
-            btn.innerHTML = "MENGIRIM...";
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "alumni-img-wrap";
+        const img = document.createElement("img");
+        img.className = "alumni-img";
+        img.alt = item.nama || "Foto Alumni";
+        img.loading = "lazy";
+        img.src = item.fotoId ? `https://lh3.googleusercontent.com/d/${item.fotoId}` : avatarFallback(item.nama);
+        img.onerror = () => { img.onerror = null; img.src = avatarFallback(item.nama); };
+        imgWrap.appendChild(img);
 
-            const reader = new FileReader();
-            reader.onload = async function(ev) {
-                const base64Data = ev.target.result.split(',')[1];
-                const formData = {
-                    nis: document.getElementsByName('nis')[0].value,
-                    nama: document.getElementsByName('nama')[0].value,
-                    jk: document.getElementsByName('jk')[0].value,
-                    thn_lulus: document.getElementsByName('thn_lulus')[0].value,
-                    hp: document.getElementsByName('hp')[0].value,
-                    kesan: document.getElementsByName('kesan')[0].value,
-                    foto_base64: base64Data,
-                    foto_type: fileInput.type,
-                    foto_name: fileInput.name
-                };
+        const nameEl = document.createElement("h3");
+        nameEl.className = "alumni-name";
+        nameEl.textContent = item.nama || "Tanpa Nama";
 
-                try {
-                    const resp = await fetch(API_URL, { method: 'POST', body: JSON.stringify(formData) });
-                    alert("Data berhasil disimpan!");
-                    location.reload();
-                } catch (err) {
-                    alert("Terjadi kesalahan.");
-                    btn.disabled = false;
-                }
-            };
-            reader.readAsDataURL(fileInput);
+        const batchEl = document.createElement("span");
+        batchEl.className = "alumni-batch";
+        batchEl.textContent = "Lulus Tahun " + (item.thn_lulus || "-");
+
+        const linkEl = document.createElement("span");
+        linkEl.className = "alumni-link";
+        linkEl.innerHTML = 'Lihat profil <i class="fas fa-angle-right ms-1" aria-hidden="true"></i>';
+
+        card.append(imgWrap, nameEl, batchEl, linkEl);
+        col.appendChild(card);
+        container.appendChild(col);
+      });
+    }
+
+    function applyFilters() {
+      const keyword = document.getElementById("searchAlumni").value.trim().toLowerCase();
+      const year = document.getElementById("filterYear").value;
+      const filtered = allAlumni.filter((item) => {
+        const matchName = String(item.nama || "").toLowerCase().includes(keyword);
+        const matchYear = year === "all" || String(item.thn_lulus || "").trim() === year;
+        return matchName && matchYear;
+      });
+      renderAlumniList(filtered);
+    }
+
+    async function loadData() {
+      const status = document.getElementById("loadingStatus");
+      const syncText = document.getElementById("syncText");
+
+      try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error("Gagal memuat");
+        const data = await response.json();
+
+        status.classList.add("d-none");
+        allAlumni = Array.isArray(data) ? [...data].reverse() : [];
+        syncText.textContent = `${allAlumni.length} Alumni Terdata`;
+
+        populateYearFilter(allAlumni);
+        renderAlumniList(allAlumni);
+      } catch {
+        status.innerHTML = '<p class="text-danger mb-0">Gagal memuat data alumni. Silakan muat ulang halaman.</p>';
+        syncText.textContent = "Koneksi terputus";
+      }
+    }
+
+    function showDetail(item) {
+      const content = document.getElementById("detailContent");
+      content.replaceChildren();
+
+      const img = document.createElement("img");
+      img.src = item.fotoId ? `https://lh3.googleusercontent.com/d/${item.fotoId}` : avatarFallback(item.nama);
+      img.alt = item.nama || "Foto Alumni";
+      img.className = "rounded-circle mb-3";
+      img.style.cssText = "width:124px;height:124px;object-fit:cover;border:3px solid var(--gold);";
+      img.onerror = () => { img.onerror = null; img.src = avatarFallback(item.nama); };
+
+      const title = document.createElement("h3");
+      title.className = "h4 fw-bold mb-1";
+      title.style.color = "var(--teal-dark)";
+      title.textContent = item.nama || "Alumni";
+
+      const badge = document.createElement("span");
+      badge.className = "alumni-batch mb-3";
+      badge.textContent = "Alumni Angkatan " + (item.thn_lulus || "-");
+
+      const quote = document.createElement("div");
+      quote.className = "detail-quote mb-3";
+      quote.textContent = `"${item.kesan || "Bangga menjadi bagian dari SMP Negeri 8 Cikarang Utara."}"`;
+
+      const row = document.createElement("div");
+      row.className = "row g-2";
+      row.innerHTML = `
+        <div class="col-6">
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">NIS</span>
+            <span class="detail-meta-val">${String(item.nis || "-")}</span>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="detail-meta-box">
+            <span class="detail-meta-label">Jenis Kelamin</span>
+            <span class="detail-meta-val">${String(item.jk || "-")}</span>
+          </div>
+        </div>
+      `;
+
+      content.append(img, title, badge, quote, row);
+      const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("detailModal"));
+      modal.show();
+    }
+
+    document.getElementById("searchAlumni").addEventListener("input", applyFilters);
+    document.getElementById("filterYear").addEventListener("change", applyFilters);
+
+    document.getElementById("alumniForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmit");
+      const fileInput = document.getElementById("fotoFile").files[0];
+
+      if (!fileInput) return;
+      if (fileInput.size > 2 * 1024 * 1024) {
+        alert("Ukuran foto terlalu besar (Maksimal 2MB).");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Mengirim data...";
+
+      const reader = new FileReader();
+      reader.onload = async function (ev) {
+        const base64Data = ev.target.result.split(",")[1];
+        const formData = {
+          nis: document.getElementsByName("nis")[0].value,
+          nama: document.getElementsByName("nama")[0].value,
+          jk: document.getElementsByName("jk")[0].value,
+          tgl_lahir: document.getElementsByName("tgl_lahir")[0].value,
+          thn_lulus: document.getElementsByName("thn_lulus")[0].value,
+          hp: document.getElementsByName("hp")[0].value,
+          kesan: document.getElementsByName("kesan")[0].value,
+          foto_base64: base64Data,
+          foto_type: fileInput.type,
+          foto_name: fileInput.name
         };
-    </script>
-</body>
 
+        try {
+          await fetch(API_URL, { method: "POST", body: JSON.stringify(formData) });
+          alert("Data alumni berhasil disimpan!");
+          location.reload();
+        } catch {
+          alert("Terjadi kesalahan saat mengirim data. Silakan coba lagi.");
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-paper-plane me-2" aria-hidden="true"></i>Kirim Data Alumni';
+        }
+      };
+      reader.readAsDataURL(fileInput);
+    });
+
+    document.addEventListener("DOMContentLoaded", loadData);
+  </script>
+ </body>
 </html>

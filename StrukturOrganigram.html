@@ -1,192 +1,303 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Struktur Organisasi - SMP Negeri 8 Cikarang Utara</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
-    
-    <style>
-        :root {
-            --primary-color: #004aad;
-            --secondary-color: #007bff;
-            --accent-color: #ffc107;
-            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-        }
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Struktur Organisasi — SMP Negeri 8 Cikarang Utara</title>
+  <meta name="description" content="Struktur organisasi pimpinan, komite sekolah, wakil kepala sekolah, PKS, dan tenaga kependidikan SMP Negeri 8 Cikarang Utara.">
+  <meta name="theme-color" content="#17396b">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-dark: #17396b;
+      --teal: #1c5aa6;
+      --gold: #e2a523;
+      --mist: #f2f1ef;
+      --white: #ffffff;
+      --ink: #2b3434;
+      --muted: #5b6667;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Alegreya Sans", system-ui, sans-serif;
+      color: var(--muted);
+      background: var(--white);
+      font-size: 1.06rem;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, .brand-name, .site-nav .nav-link, .org-role, .org-name {
+      font-family: "Philosopher", Georgia, serif;
+    }
+    h1, h2, h3, h4, h5 { color: var(--ink); }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
+    .wrap { max-width: 1160px; }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--bg-gradient);
-            color: #444;
-            overflow-x: hidden;
-        }
-        .top-bar { background: var(--primary-color); color: white; }
-        .navbar {
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            background: rgba(255, 255, 255, 0.95) !important;
-            backdrop-filter: blur(10px);
-        }
-        .nav-link { font-weight: 500; color: #333; transition: color 0.3s; }
-        .nav-link:hover, .nav-link.active { color: var(--primary-color) !important; }
-        .btn-login {
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            border: none;
-            transition: transform 0.2s;
-        }
-        .btn-login:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0,74,173,0.3); }
+    /* Bar atas */
+    .topbar { background: var(--teal-dark); color: #c8d6ea; font-size: .88rem; }
+    .topbar a { color: #c8d6ea; text-decoration: none; }
+    .topbar a:hover { color: var(--white); }
+    .topbar .label { color: var(--white); font-weight: 700; }
+    .social { display: flex; gap: .45rem; }
+    .social a { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--white); }
+    .social .fb { background: #3b5998; }
+    .social .ig { background: #c13584; }
+    .social .yt { background: #cd201f; }
+    .social a:hover { opacity: .85; color: var(--white); }
 
-        /* === STYLE STRUKTUR ORGANISASI === */
-        .org-tree ul {
-            padding-top: 20px; 
-            position: relative;
-            transition: all 0.5s;
-            display: flex;
-            justify-content: center;
-        }
+    /* Navigasi */
+    .site-nav { position: absolute; top: 44px; left: 0; right: 0; z-index: 1030; background: linear-gradient(to bottom, rgba(12, 30, 58, .65), rgba(12, 30, 58, 0)); transition: background .25s, box-shadow .25s; }
+    .site-nav.scrolled { position: fixed; top: 0; background: var(--white); box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+    .site-nav .navbar-brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+    .brand-name { font-weight: 700; font-size: 1.05rem; line-height: 1.1; color: var(--white); }
+    .brand-sub { font-size: .8rem; color: rgba(255,255,255,.85); }
+    .site-nav.scrolled .brand-name { color: var(--teal); }
+    .site-nav.scrolled .brand-sub { color: var(--muted); }
+    .site-nav .nav-link { color: var(--white) !important; font-size: 1rem; padding: 1.5rem .8rem !important; }
+    .site-nav .nav-link:hover, .site-nav .nav-link.show, .site-nav .nav-link.active { color: var(--gold) !important; }
+    .site-nav.scrolled .nav-link { color: var(--ink) !important; }
+    .site-nav.scrolled .nav-link:hover, .site-nav.scrolled .nav-link.active { color: var(--gold) !important; }
+    .site-nav .dropdown-menu { border: 0; border-top: 3px solid var(--gold); border-radius: 0; padding: .4rem 0; margin-top: 0; box-shadow: 0 10px 24px rgba(0,0,0,.12); min-width: 220px; }
+    .site-nav .dropdown-item { font-size: .95rem; padding: .5rem 1.1rem; color: var(--ink); }
+    .site-nav .dropdown-item:hover, .site-nav .dropdown-item.active { background: var(--mist); color: var(--teal); font-weight: 700; }
+    .site-nav .navbar-toggler { color: var(--white); font-size: 1.4rem; }
+    .site-nav.scrolled .navbar-toggler { color: var(--teal); }
 
-        .org-tree li {
-            float: left; text-align: center;
-            list-style-type: none;
-            position: relative;
-            padding: 20px 10px 0 10px;
-            transition: all 0.5s;
-        }
+    /* Sub-page Hero */
+    .page-hero {
+      position: relative;
+      min-height: 390px;
+      padding: 8.5rem 0 4rem;
+      display: flex;
+      align-items: flex-end;
+      background: var(--teal-dark) url("GALERI%20PHOTO/GEDUNG%20FULL.png") center 40% / cover no-repeat;
+      color: var(--white);
+    }
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 30, 58, .88) 0%, rgba(12, 30, 58, .58) 60%, rgba(12, 30, 58, .65) 100%);
+    }
+    .page-hero .container { position: relative; }
+    .breadcrumb-nav { font-size: .9rem; margin-bottom: .75rem; color: #c8d6ea; }
+    .breadcrumb-nav a { color: var(--gold); text-decoration: none; }
+    .breadcrumb-nav a:hover { text-decoration: underline; }
+    .page-hero h1 { color: var(--white); font-weight: 700; font-size: clamp(2rem, 4.5vw, 2.9rem); margin-bottom: .6rem; }
+    .page-hero p { color: #e3ebf6; font-size: 1.12rem; max-width: 42rem; margin-bottom: 0; }
 
-        .org-tree li::before, .org-tree li::after {
-            content: '';
-            position: absolute; top: 0; right: 50%;
-            border-top: 2px solid #ccc;
-            width: 50%; height: 20px;
-        }
-        .org-tree li::after {
-            right: auto; left: 50%;
-            border-left: 2px solid #ccc;
-        }
+    /* Bagian Umum */
+    .section { padding: 4.5rem 0; }
+    .section-tint { background: #f3f7fc; }
+    .section-title { color: var(--teal); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: .4rem; }
 
-        .org-tree li:only-child::after, .org-tree li:only-child::before {
-            display: none;
-        }
-        .org-tree li:only-child{ padding-top: 0;}
+    /* Bagan Struktur Organisasi */
+    .org-tree { overflow-x: auto; padding-bottom: 1rem; }
+    .org-tree ul {
+      padding-top: 22px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding-left: 0;
+    }
+    .org-tree li {
+      float: left;
+      text-align: center;
+      list-style-type: none;
+      position: relative;
+      padding: 22px 10px 0;
+    }
+    .org-tree li::before, .org-tree li::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 50%;
+      border-top: 2px solid rgba(23, 57, 107, .25);
+      width: 50%;
+      height: 22px;
+    }
+    .org-tree li::after {
+      right: auto;
+      left: 50%;
+      border-left: 2px solid rgba(23, 57, 107, .25);
+    }
+    .org-tree li:only-child::after, .org-tree li:only-child::before { display: none; }
+    .org-tree li:only-child { padding-top: 0; }
+    .org-tree li:first-child::before, .org-tree li:last-child::after { border: 0 none; }
+    .org-tree li:last-child::before { border-right: 2px solid rgba(23, 57, 107, .25); border-radius: 0 4px 0 0; }
+    .org-tree li:first-child::after { border-radius: 4px 0 0 0; }
+    .org-tree ul ul::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      border-left: 2px solid rgba(23, 57, 107, .25);
+      width: 0;
+      height: 22px;
+    }
 
-        .org-tree li:first-child::before, .org-tree li:last-child::after{
-            border: 0 none;
-        }
-        
-        .org-tree li:last-child::before{
-            border-right: 2px solid #ccc;
-            border-radius: 0 5px 0 0;
-        }
-        .org-tree li:first-child::after{
-            border-radius: 5px 0 0 0;
-        }
+    .org-card {
+      background: var(--white);
+      border-radius: 2px;
+      padding: 1.35rem 1.1rem;
+      display: inline-block;
+      width: 215px;
+      box-shadow: 0 3px 14px rgba(23, 57, 107, .07);
+      border-top: 3px solid var(--teal);
+      transition: transform .2s, box-shadow .2s, border-top-color .2s;
+      position: relative;
+      z-index: 1;
+    }
+    .org-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(23, 57, 107, .14);
+      border-top-color: var(--gold);
+    }
+    .level-1 .org-card {
+      border-top: 4px solid var(--gold);
+      background: #fdfbf6;
+    }
+    .level-2 .org-card { border-top-color: var(--teal-dark); }
+    .level-3 .org-card { border-top-color: var(--teal); }
+    .level-4 .org-card { border-top-color: var(--gold); }
 
-        .org-tree ul ul::before{
-            content: '';
-            position: absolute; top: 0; left: 50%;
-            border-left: 2px solid #ccc;
-            width: 0; height: 20px;
-        }
+    .org-img {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--mist);
+      margin-bottom: .75rem;
+      cursor: pointer;
+      transition: border-color .2s;
+    }
+    .org-card:hover .org-img { border-color: var(--gold); }
+    .org-role {
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: .25rem;
+      display: block;
+      letter-spacing: .04em;
+    }
+    .level-1 .org-role { color: var(--teal-dark); }
+    .org-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .15rem;
+      line-height: 1.3;
+    }
+    .org-nip {
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .org-hint {
+      font-size: .75rem;
+      color: var(--teal);
+      margin-top: .45rem;
+      display: inline-block;
+      font-weight: 700;
+    }
 
-        .org-card {
-            background: white;
-            border-radius: 15px;
-            padding: 20px;
-            display: inline-block;
-            width: 220px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border-top: 4px solid var(--primary-color);
-            transition: all 0.3s;
-            position: relative;
-            z-index: 1;
-        }
+    .group-box {
+      background: var(--white);
+      border-left: 4px solid var(--teal-dark);
+      padding: 1.15rem 1.4rem;
+      box-shadow: 0 2px 10px rgba(23, 57, 107, .06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+    }
+    .group-box.students { border-left-color: var(--gold); }
 
-        .org-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 25px rgba(0,74,173,0.15);
-            border-top-color: var(--accent-color);
-        }
+    /* Modal Detail */
+    .modal-content { border: 0; border-radius: 2px; overflow: hidden; }
+    .modal-header { background: var(--teal-dark); color: var(--white); }
+    .modal-title { color: var(--white); font-weight: 700; }
+    .modal-body .detail-row {
+      margin-bottom: .7rem;
+      padding-bottom: .55rem;
+      border-bottom: 1px dashed rgba(23, 57, 107, .15);
+    }
+    .modal-body .detail-row:last-child { border-bottom: 0; margin-bottom: 0; }
+    .modal-body .detail-label {
+      font-weight: 700;
+      color: var(--teal);
+      display: block;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .modal-body .detail-value { font-size: 1rem; color: var(--ink); }
 
-        .org-img {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #f0f0f0;
-            margin-bottom: 10px;
-            cursor: pointer; 
-        }
+    /* Footer */
+    footer { background: #dcdcda; color: var(--ink); padding: 4rem 0 0; font-size: .98rem; }
+    footer h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.1rem; }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--teal); text-decoration: underline; }
+    footer .contact li { display: flex; gap: .7rem; }
+    footer .contact i { color: var(--teal-dark); width: 16px; margin-top: .3rem; }
+    footer .footer-logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+    footer .map-frame { width: 100%; height: 170px; border: 0; }
+    .footer-bottom { border-top: 1px solid rgba(0,0,0,.1); margin-top: 3rem; padding: 1.4rem 0; font-size: .9rem; color: var(--muted); position: relative; }
+    .to-top { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: var(--teal-dark); color: var(--white); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px #dcdcda; }
+    .to-top:hover { background: var(--teal); color: var(--white); text-decoration: none; }
 
-        .org-role {
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--primary-color);
-            margin-bottom: 5px;
-            display: block;
-            letter-spacing: 0.5px;
-        }
+    .floating-wa { position: fixed; bottom: 20px; right: 20px; z-index: 1050; display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .floating-wa .wa-label { background: var(--white); color: var(--ink); font-size: .85rem; font-weight: 700; padding: .4rem .75rem; border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    .floating-wa .wa-btn { width: 54px; height: 54px; border-radius: 50%; background: #25a55a; color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+    .floating-wa:hover .wa-btn { background: #1d8a4a; }
 
-        .org-name {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 2px;
-        }
+    @media (max-width: 991.98px) {
+      .site-nav { top: 0; position: absolute; }
+      .site-nav .navbar-collapse { background: var(--white); margin: .5rem -.75rem 0; padding: .5rem 1.25rem 1rem; max-height: 75vh; overflow-y: auto; }
+      .site-nav .nav-link { color: var(--ink) !important; padding: .6rem 0 !important; }
+      .site-nav .dropdown-menu { box-shadow: none; border-top: 0; background: var(--mist); }
+      .page-hero { padding-top: 7.5rem; min-height: 340px; }
+      .org-tree ul { display: block; padding-top: 0; }
+      .org-tree li { display: block; width: 100%; padding: 16px 0 0; }
+      .org-tree li::before, .org-tree li::after, .org-tree ul ul::before { display: none; }
+      .org-card { width: 100%; max-width: 340px; }
+    }
+    @media (max-width: 575.98px) {
+      .floating-wa .wa-label { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .org-card, .site-nav { transition: none; }
+    }
+  </style>
+ </head>
+ <body>
+  <a href="#konten" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white" style="z-index:2000">Langsung ke konten</a>
 
-        .org-nip {
-            font-size: 0.75rem;
-            color: #888;
-        }
+  <div class="topbar d-none d-lg-block">
+   <div class="container wrap d-flex justify-content-between align-items-center" style="height:44px">
+    <span class="d-flex gap-4 align-items-center">
+     <span class="label">Info</span>
+     <a href="tel:+6285774293159"><i class="fas fa-phone me-2" aria-hidden="true"></i>(0857) 7429 3159</a>
+     <a href="mailto:smpn8citra@gmail.com"><i class="far fa-envelope me-2" aria-hidden="true"></i>smpn8citra@gmail.com</a>
+    </span>
+    <span class="social">
+     <a href="#" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+     <a href="#" class="ig" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+     <a href="https://www.youtube.com/@nedacitra" class="yt" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+    </span>
+   </div>
+  </div>
 
-        .level-1 .org-card { border-top-color: #d63384; transform: scale(1.1); } /* Kepala Sekolah */
-        .level-2 .org-card { border-top-color: #fd7e14; } /* Komite */
-        .level-3 .org-card { border-top-color: #0dcaf0; } /* Wakil & TAS */
-        .level-4 .org-card { border-top-color: #20c997; } /* PKS */
-
-        @media (max-width: 992px) {
-            .org-tree ul { display: block; padding-top: 0; }
-            .org-tree li { display: block; width: 100%; padding: 20px 0 0 0; }
-            .org-tree li::before, .org-tree li::after, .org-tree ul ul::before { display: none; }
-            .org-card { width: 100%; max-width: 350px; margin-bottom: 10px; }
-            .level-1 .org-card { transform: scale(1); }
-        }
-
-        .fade-in-up {
-            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-
-        .modal-body .detail-row {
-            margin-bottom: 10px;
-            padding-bottom: 5px;
-            border-bottom: 1px dashed #eee;
-        }
-        .modal-body .detail-label {
-            font-weight: 600;
-            color: var(--primary-color);
-            display: block;
-            font-size: 0.9rem;
-        }
-        .modal-body .detail-value {
-            font-size: 1rem;
-            color: #333;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="top-bar py-2 d-none d-md-block">
-        <div class="container text-end font-monospace">
-            <small><i class="fas fa-phone me-2"></i>(0857) 7429 3159 &nbsp;|&nbsp; <i class="fas fa-envelope me-2"></i>smpn8citra@gmail.com</small>
-        </div>
-    </div>
-    
-    <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
+  <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
    <div class="container-fluid px-3 px-xl-4">
     <a class="navbar-brand d-flex align-items-center gap-2 me-auto" href="index.html">
      <img src="https://i.imgur.com/mRmw86t.jpeg" alt="" width="46" height="46">
@@ -195,33 +306,33 @@
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka navigasi"><i class="fas fa-bars" aria-hidden="true"></i></button>
     <div class="collapse navbar-collapse" id="navbarNav">
      <ul class="navbar-nav ms-auto">
-      <li class="nav-item"><a class="nav-link active" aria-current="page" href="https://algian46-sudo.github.io/nedacitra/index.html">Beranda</a></li>
-      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
+      <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle active" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
        <ul class="dropdown-menu" aria-labelledby="profilDrop">
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/SejarahSekolah.html">Sejarah</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tujuan.html">Visi &amp; Misi</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/StrukturOrganigram.html">Struktur Organisasi</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/Profil Guru.html">Guru &amp; Staf</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/halloffame.html">Galeri Kepala Sekolah</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/organisasiosis.html">Galeri OSIS</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/direktorialumni.html">Direktori Alumni</a></li>
+        <li><a class="dropdown-item" href="SejarahSekolah.html">Sejarah</a></li>
+        <li><a class="dropdown-item" href="tujuan.html">Visi &amp; Misi</a></li>
+        <li><a class="dropdown-item active" aria-current="page" href="StrukturOrganigram.html">Struktur Organisasi</a></li>
+        <li><a class="dropdown-item" href="Profil Guru.html">Guru &amp; Staf</a></li>
+        <li><a class="dropdown-item" href="halloffame.html">Galeri Kepala Sekolah</a></li>
+        <li><a class="dropdown-item" href="organisasiosis.html">Galeri OSIS</a></li>
+        <li><a class="dropdown-item" href="direktorialumni.html">Direktori Alumni</a></li>
        </ul></li>
-      <li class="nav-item"><a class="nav-link" href="#berita-terbaru">Berita</a></li>
-      <li class="nav-item"><a class="nav-link" href="#Pojok_Karya">Literasi</a></li>
-      <li class="nav-item"><a class="nav-link" href="https://algian46-sudo.github.io/nedacitra/galerifasilitas.html">Fasilitas</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#berita-terbaru">Berita</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#Pojok_Karya">Literasi</a></li>
+      <li class="nav-item"><a class="nav-link" href="galerifasilitas.html">Fasilitas</a></li>
       <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="aktivitasDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Aktivitas</a>
        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="aktivitasDrop">
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/soalexcel.html">Soal Excel</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/memorycardexcel.html">Memory Card</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tebakfungsiexcel.html">Tebak Fungsi</a></li>
+        <li><a class="dropdown-item" href="soalexcel.html">Soal Excel</a></li>
+        <li><a class="dropdown-item" href="memorycardexcel.html">Memory Card</a></li>
+        <li><a class="dropdown-item" href="tebakfungsiexcel.html">Tebak Fungsi</a></li>
         <li><a class="dropdown-item" href="draganddrop.html">Drag &amp; Drop</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tts.html">Teka-Teki Silang</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/acaknama.html">Acak Nama</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/pilketos.html">E-Voting OSIS</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/apkguruwali.html">Jurnal Guru Wali</a></li>
+        <li><a class="dropdown-item" href="tts.html">Teka-Teki Silang</a></li>
+        <li><a class="dropdown-item" href="acaknama.html">Acak Nama</a></li>
+        <li><a class="dropdown-item" href="pilketos.html">E-Voting OSIS</a></li>
+        <li><a class="dropdown-item" href="apkguruwali.html">Jurnal Guru Wali</a></li>
         <li><hr class="dropdown-divider"></li>
         <li><a class="dropdown-item" href="https://algian46-sudo.github.io/TKA/portaltkasmp.html" target="_blank" rel="noopener noreferrer">Pembelajaran TKA</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
+        <li><a class="dropdown-item" href="tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
        </ul></li>
       <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="presensiDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Presensi</a>
        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="presensiDrop">
@@ -232,390 +343,431 @@
    </div>
   </nav>
 
-    <div class="container my-5 pt-3">
-        <div class="text-center mb-5 fade-in-up">
-            <h1 class="display-5 fw-bold mb-2" style="color: #004aad;">STRUKTUR ORGANISASI</h1>
-            <h2 class="fs-4 text-muted fw-normal">TAHUN AJARAN 2025/2026</h2>
-            <div style="height: 4px; width: 80px; background: var(--accent-color); margin: 20px auto; border-radius: 2px;"></div>
-        </div>
-
-        <div class="org-tree fade-in-up" style="animation-delay: 0.2s;">
-            <ul>
-                <li>
-                    <div class="d-flex justify-content-center gap-4 flex-wrap">
-                        <div class="level-1">
-                            <div class="org-card">
-                                <img src="https://i.imgur.com/bNuqo1A.png" alt="Kepala Sekolah" class="org-img" data-bs-toggle="modal" data-bs-target="#modalKepalaSekolah">
-                                <span class="org-role">KEPALA SEKOLAH</span>
-                                <div class="org-name">Hasanah Aisah, M.Pd</div>
-                                <div class="org-nip">NIP. 19690203 199802 2 005</div>
-                            </div>
-                        </div>
-                        <div class="level-2">
-                            <div class="org-card">
-                                <img src="https://ui-avatars.com/api/?name=Komite+Sekolah&background=random" alt="Komite" class="org-img" data-bs-toggle="modal" data-bs-target="#modalKomiteSekolah">
-                                <span class="org-role">KOMITE SEKOLAH</span>
-                                <div class="org-name">Bpk. H. Iwan</div>
-                                <div class="org-nip">-</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <ul>
-                        <li>
-                            <div class="level-3">
-                                <div class="org-card">
-                                    <img src="https://i.imgur.com/kpV87dI.png" alt="Wakil Kepala" class="org-img" data-bs-toggle="modal" data-bs-target="#modalWakilKepala">
-                                    <span class="org-role">WAKIL KEPALA</span>
-                                    <div class="org-name">Purwaningsih, S.Pd</div>
-                                    <div class="org-nip">NIP. 19690511 199802 2 002</div>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-
-                    <ul>
-                        <li>
-                            <div class="level-4">
-                                <div class="org-card">
-                                    <img src="https://i.imgur.com/nom0nRn.png" alt="Kurikulum" class="org-img" data-bs-toggle="modal" data-bs-target="#modalPKSKurikulum">
-                                    <span class="org-role">PKS KURIKULUM</span>
-                                    <div class="org-name">Uswatul Hasanah, S.Pd</div>
-                                    <div class="org-nip">NIP.19910322 202421 2 007</div>
-                                </div>
-                            </div>
-                        </li>
-                        
-                        <li>
-                            <div class="level-4">
-                                <div class="org-card">
-                                    <img src="https://i.imgur.com/CMkRJjD.png" alt="Kesiswaan" class="org-img" data-bs-toggle="modal" data-bs-target="#modalPKSKesiswaan">
-                                    <span class="org-role">PKS KESISWAAN</span>
-                                    <div class="org-name">Reshamayori Alvianita, S.Sos</div>
-                                    <div class="org-nip">NIP. 19951010 202421 2 011</div>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li>
-                            <div class="level-4">
-                                <div class="org-card">
-                                    <img src="https://i.imgur.com/DfsMY0y.png" alt="Sarpras" class="org-img" data-bs-toggle="modal" data-bs-target="#modalPKSSarpras">
-                                    <span class="org-role">PKS SARPRAS</span>
-                                    <div class="org-name">Algian Manggara, S.Agr</div>
-                                    <div class="org-nip">NIP. 19940412 202521 1 046</div>
-                                </div>
-                            </div>
-                        </li>
-
-                        <li>
-                            <div class="level-4">
-                                <div class="org-card">
-                                    <img src="https://i.imgur.com/WdEJpU9.png" alt="Humas" class="org-img" data-bs-toggle="modal" data-bs-target="#modalPKSHumas">
-                                    <span class="org-role">PKS HUMAS</span>
-                                    <div class="org-name">Toyib, S.Pd</div>
-                                    <div class="org-nip">NIP. 20000513 202521 1 030</div>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-
-                    <ul>
-                        <li>
-                            <div class="level-3">
-                                <div class="org-card">
-                                    <img src="https://i.imgur.com/fu11Nvo.png" alt="Ka TU" class="org-img" data-bs-toggle="modal" data-bs-target="#modalKepalaTU">
-                                    <span class="org-role">KEPALA TATA USAHA</span>
-                                    <div class="org-name">IRA YULYANTI, S.Kom</div>
-                                    <div class="org-nip">NIP. 19980717 202521 2 051</div>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-
-                    <ul>
-                        <li>
-                            <div class="row mt-4 justify-content-center">
-                                <div class="col-md-5 mb-3">
-                                    <div class="card bg-light border-0 shadow-sm p-3">
-                                        <h5 class="fw-bold text-primary mb-0"><i class="fas fa-chalkboard-teacher me-2"></i>DEWAN GURU</h5>
-                                    </div>
-                                </div>
-                                <div class="col-md-5 mb-3">
-                                    <div class="card bg-light border-0 shadow-sm p-3">
-                                        <h5 class="fw-bold text-success mb-0"><i class="fas fa-user-graduate me-2"></i>PESERTA DIDIK</h5>
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
-
-                </li>
-            </ul>
-        </div>
+  <main id="konten">
+   <header class="page-hero">
+    <div class="container wrap">
+     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="index.html">Beranda</a> <span class="mx-2">/</span> <span>Tentang Kami</span> <span class="mx-2">/</span> <span>Struktur Organisasi</span>
+     </nav>
+     <h1>Struktur Organisasi</h1>
+     <p>Susunan pimpinan, komite sekolah, koordinator bidang, dan tenaga kependidikan SMP Negeri 8 Cikarang Utara Tahun Ajaran 2025/2026.</p>
     </div>
+   </header>
 
-    <footer class="bg-white py-4 mt-5 border-top">
-        <div class="container text-center">
-            <p class="mb-0 text-muted">&copy; 2025-2026 SMP Negeri 8 Cikarang Utara. All rights reserved.</p>
+   <section class="section section-tint" aria-labelledby="bagan-title">
+    <div class="container wrap">
+     <div class="text-center mb-4">
+      <h2 id="bagan-title" class="section-title">Bagan Organisasi Sekolah</h2>
+      <p class="mb-0">Klik foto atau kartu personel untuk melihat rincian profil dan tugas.</p>
+     </div>
+
+     <div class="org-tree">
+      <ul>
+       <li>
+        <div class="d-flex justify-content-center gap-4 flex-wrap">
+         <div class="level-1">
+          <div class="org-card">
+           <img src="https://i.imgur.com/bNuqo1A.png" alt="Hasanah Aisah, M.Pd" class="org-img" data-bs-toggle="modal" data-bs-target="#modalKepalaSekolah">
+           <span class="org-role">Kepala Sekolah</span>
+           <div class="org-name">Hasanah Aisah, M.Pd</div>
+           <div class="org-nip">NIP. 19690203 199802 2 005</div>
+           <span class="org-hint" data-bs-toggle="modal" data-bs-target="#modalKepalaSekolah" style="cursor:pointer">Lihat detail</span>
+          </div>
+         </div>
+         <div class="level-2">
+          <div class="org-card">
+           <img src="https://ui-avatars.com/api/?name=Komite+Sekolah&amp;background=17396b&amp;color=ffffff" alt="Bpk. H. Iwan" class="org-img" data-bs-toggle="modal" data-bs-target="#modalKomiteSekolah">
+           <span class="org-role">Komite Sekolah</span>
+           <div class="org-name">Bpk. H. Iwan</div>
+           <div class="org-nip">Perwakilan Orang Tua &amp; Masyarakat</div>
+           <span class="org-hint" data-bs-toggle="modal" data-bs-target="#modalKomiteSekolah" style="cursor:pointer">Lihat detail</span>
+          </div>
+         </div>
         </div>
-    </footer>
 
-    <div class="modal fade" id="modalKepalaSekolah" tabindex="-1" aria-labelledby="modalKepalaSekolahLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-danger text-white">
-                    <h5 class="modal-title" id="modalKepalaSekolahLabel">Detail Kepala Sekolah</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="https://i.imgur.com/bNuqo1A.png" alt="Kepala Sekolah" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
-                            <h4 class="text-danger fw-bold">KEPALA SEKOLAH</h4>
-                        </div>
-                        <div class="col-md-8">
-                            <h3 class="fw-bold text-primary">Hasanah Aisah, M.Pd</h3>
-                            <p class="text-muted">NIP. 19690203 199802 2 005</p>
-                            <hr>
-                            <div class="detail-row"><span class="detail-label">Tanggal Lahir:</span> <span class="detail-value">03 Februari 1969</span></div>
-                            <div class="detail-row"><span class="detail-label">Nomor Kontak:</span> <span class="detail-value">0812-XXXX-XXXX</span></div>
-                            <div class="detail-row"><span class="detail-label">Email:</span> <span class="detail-value">hasanah.aisah12@admin.smp.belajar.id</span></div>
-                            <div class="detail-row"><span class="detail-label">Tugas Mengajar:</span> <span class="detail-value">Pengelolaan Sekolah, Kepemimpinan</span></div>
-                            <div class="detail-row"><span class="detail-label">Riwayat Pendidikan:</span> <span class="detail-value">S2 Manajemen Pendidikan (Universitas Negeri Jakarta)</span></div>
-                            <div class="detail-row"><span class="detail-label">Alamat Rumah:</span> <span class="detail-value">-</span></div>
-                        </div>
-                    </div>
-                </div>
+        <ul>
+         <li>
+          <div class="level-3">
+           <div class="org-card">
+            <img src="https://i.imgur.com/kpV87dI.png" alt="Purwaningsih, S.Pd" class="org-img" data-bs-toggle="modal" data-bs-target="#modalWakilKepala">
+            <span class="org-role">Wakil Kepala</span>
+            <div class="org-name">Purwaningsih, S.Pd</div>
+            <div class="org-nip">NIP. 19690511 199802 2 002</div>
+            <span class="org-hint" data-bs-toggle="modal" data-bs-target="#modalWakilKepala" style="cursor:pointer">Lihat detail</span>
+           </div>
+          </div>
+         </li>
+        </ul>
+
+        <ul>
+         <li>
+          <div class="level-4">
+           <div class="org-card">
+            <img src="https://i.imgur.com/nom0nRn.png" alt="Uswatul Hasanah, S.Pd" class="org-img" data-bs-toggle="modal" data-bs-target="#modalPKSKurikulum">
+            <span class="org-role">PKS Kurikulum</span>
+            <div class="org-name">Uswatul Hasanah, S.Pd</div>
+            <div class="org-nip">NIP. 19910322 202421 2 007</div>
+            <span class="org-hint" data-bs-toggle="modal" data-bs-target="#modalPKSKurikulum" style="cursor:pointer">Lihat detail</span>
+           </div>
+          </div>
+         </li>
+         <li>
+          <div class="level-4">
+           <div class="org-card">
+            <img src="https://i.imgur.com/CMkRJjD.png" alt="Reshamayori Alvianita, S.Sos" class="org-img" data-bs-toggle="modal" data-bs-target="#modalPKSKesiswaan">
+            <span class="org-role">PKS Kesiswaan</span>
+            <div class="org-name">Reshamayori Alvianita, S.Sos</div>
+            <div class="org-nip">NIP. 19951010 202421 2 011</div>
+            <span class="org-hint" data-bs-toggle="modal" data-bs-target="#modalPKSKesiswaan" style="cursor:pointer">Lihat detail</span>
+           </div>
+          </div>
+         </li>
+         <li>
+          <div class="level-4">
+           <div class="org-card">
+            <img src="https://i.imgur.com/DfsMY0y.png" alt="Algian Manggara, S.Agr" class="org-img" data-bs-toggle="modal" data-bs-target="#modalPKSSarpras">
+            <span class="org-role">PKS Sarpras</span>
+            <div class="org-name">Algian Manggara, S.Agr</div>
+            <div class="org-nip">NIP. 19940412 202521 1 046</div>
+            <span class="org-hint" data-bs-toggle="modal" data-bs-target="#modalPKSSarpras" style="cursor:pointer">Lihat detail</span>
+           </div>
+          </div>
+         </li>
+         <li>
+          <div class="level-4">
+           <div class="org-card">
+            <img src="https://i.imgur.com/WdEJpU9.png" alt="Toyib, S.Pd" class="org-img" data-bs-toggle="modal" data-bs-target="#modalPKSHumas">
+            <span class="org-role">PKS Humas</span>
+            <div class="org-name">Toyib, S.Pd</div>
+            <div class="org-nip">NIP. 20000513 202521 1 030</div>
+            <span class="org-hint" data-bs-toggle="modal" data-bs-target="#modalPKSHumas" style="cursor:pointer">Lihat detail</span>
+           </div>
+          </div>
+         </li>
+        </ul>
+
+        <ul>
+         <li>
+          <div class="level-3">
+           <div class="org-card">
+            <img src="https://i.imgur.com/fu11Nvo.png" alt="Ira Yulyanti, S.Kom" class="org-img" data-bs-toggle="modal" data-bs-target="#modalKepalaTU">
+            <span class="org-role">Kepala Tata Usaha</span>
+            <div class="org-name">Ira Yulyanti, S.Kom</div>
+            <div class="org-nip">NIP. 19980717 202521 2 051</div>
+            <span class="org-hint" data-bs-toggle="modal" data-bs-target="#modalKepalaTU" style="cursor:pointer">Lihat detail</span>
+           </div>
+          </div>
+         </li>
+        </ul>
+
+        <ul>
+         <li class="w-100">
+          <div class="row mt-2 justify-content-center g-3">
+           <div class="col-md-5">
+            <div class="group-box">
+             <i class="fas fa-chalkboard-teacher fa-lg" style="color:var(--teal-dark)" aria-hidden="true"></i>
+             <h3 class="h6 fw-bold m-0">Dewan Guru</h3>
             </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="modalKomiteSekolah" tabindex="-1" aria-labelledby="modalKomiteSekolahLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-warning text-dark">
-                    <h5 class="modal-title" id="modalKomiteSekolahLabel">Detail Komite Sekolah</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="https://ui-avatars.com/api/?name=Komite+Sekolah&background=random" alt="Komite Sekolah" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
-                            <h4 class="text-warning fw-bold">KOMITE SEKOLAH</h4>
-                        </div>
-                        <div class="col-md-8">
-                            <h3 class="fw-bold text-primary">Bpk. H. Iwan</h3>
-                            <p class="text-muted">Perwakilan Orang Tua/Masyarakat</p>
-                            <hr>
-                            <div class="detail-row"><span class="detail-label">Tanggal Lahir:</span> <span class="detail-value">01 Januari 1970</span></div>
-                            <div class="detail-row"><span class="detail-label">Nomor Kontak:</span> <span class="detail-value">0813-XXXX-XXXX</span></div>
-                            <div class="detail-row"><span class="detail-label">Email:</span> <span class="detail-value">h.iwan@komitesekolah.org</span></div>
-                            <div class="detail-row"><span class="detail-label">Tugas:</span> <span class="detail-value">Mitra Pengawas dan Pemberi Pertimbangan</span></div>
-                            <div class="detail-row"><span class="detail-label">Riwayat Pendidikan:</span> <span class="detail-value">S1 Ekonomi</span></div>
-                            <div class="detail-row"><span class="detail-label">Alamat Rumah:</span> <span class="detail-value">Perumahan Indah Blok C No. 5, Cikarang Utara</span></div>
-                        </div>
-                    </div>
-                </div>
+           </div>
+           <div class="col-md-5">
+            <div class="group-box students">
+             <i class="fas fa-user-graduate fa-lg" style="color:var(--gold)" aria-hidden="true"></i>
+             <h3 class="h6 fw-bold m-0">Peserta Didik</h3>
             </div>
-        </div>
+           </div>
+          </div>
+         </li>
+        </ul>
+       </li>
+      </ul>
+     </div>
     </div>
-    
-    <div class="modal fade" id="modalWakilKepala" tabindex="-1" aria-labelledby="modalWakilKepalaLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-info text-white">
-                    <h5 class="modal-title" id="modalWakilKepalaLabel">Detail Wakil Kepala Sekolah</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="https://i.imgur.com/kpV87dI.png" alt="Wakil Kepala" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
-                            <h4 class="text-info fw-bold">WAKIL KEPALA</h4>
-                        </div>
-                        <div class="col-md-8">
-                            <h3 class="fw-bold text-primary">Purwaningsih, S.Pd</h3>
-                            <p class="text-muted">NIP. 19690511 199802 2 002</p>
-                            <hr>
-                            <div class="detail-row"><span class="detail-label">Tanggal Lahir:</span> <span class="detail-value">11 Mei 1969</span></div>
-                            <div class="detail-row"><span class="detail-label">Nomor Kontak:</span> <span class="detail-value">0858-XXXX-XXXX</span></div>
-                            <div class="detail-row"><span class="detail-label">Email:</span> <span class="detail-value">purwaningsih15@guru.smp.belajar.id</span></div>
-                            <div class="detail-row"><span class="detail-label">Tugas Mengajar:</span> <span class="detail-value">Mengajar Matematika</span></div>
-                            <div class="detail-row"><span class="detail-label">Riwayat Pendidikan:</span> <span class="detail-value">S1 Pendidikan Matematika (IKIP PGRI)</span></div>
-                            <div class="detail-row"><span class="detail-label">Alamat Rumah:</span> <span class="detail-value">-</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+   </section>
+  </main>
+
+  <!-- Modal Detail -->
+  <div class="modal fade" id="modalKepalaSekolah" tabindex="-1" aria-labelledby="modalKepalaSekolahLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="modalKepalaSekolahLabel">Detail Kepala Sekolah</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-4 align-items-center">
+       <div class="col-md-4 text-center">
+        <img src="https://i.imgur.com/bNuqo1A.png" alt="Hasanah Aisah, M.Pd" class="img-fluid rounded-circle mb-2" style="width:140px;height:140px;object-fit:cover;border:3px solid var(--gold)">
+        <div class="org-role mt-1">Kepala Sekolah</div>
+       </div>
+       <div class="col-md-8">
+        <h3 class="h4 fw-bold mb-1" style="color:var(--teal-dark)">Hasanah Aisah, M.Pd</h3>
+        <p class="text-muted small mb-3">NIP. 19690203 199802 2 005</p>
+        <div class="detail-row"><span class="detail-label">Tanggal Lahir</span><span class="detail-value">03 Februari 1969</span></div>
+        <div class="detail-row"><span class="detail-label">Nomor Kontak</span><span class="detail-value">0812-XXXX-XXXX</span></div>
+        <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">hasanah.aisah12@admin.smp.belajar.id</span></div>
+        <div class="detail-row"><span class="detail-label">Tugas</span><span class="detail-value">Pengelolaan Sekolah, Kepemimpinan</span></div>
+        <div class="detail-row"><span class="detail-label">Riwayat Pendidikan</span><span class="detail-value">S2 Manajemen Pendidikan (Universitas Negeri Jakarta)</span></div>
+       </div>
+      </div>
+     </div>
     </div>
+   </div>
+  </div>
 
-    <div class="modal fade" id="modalPKSKurikulum" tabindex="-1" aria-labelledby="modalPKSKurikulumLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-success text-white">
-                    <h5 class="modal-title" id="modalPKSKurikulumLabel">Detail PKS Kurikulum</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="https://i.imgur.com/nom0nRn.png" alt="PKS Kurikulum" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
-                            <h4 class="text-success fw-bold">PKS KURIKULUM</h4>
-                        </div>
-                        <div class="col-md-8">
-                            <h3 class="fw-bold text-primary">Uswatul Hasanah, S.Pd</h3>
-                            <p class="text-muted">NIP. 19910322 202421 2 007</p>
-                            <hr>
-                            <div class="detail-row"><span class="detail-label">Tanggal Lahir:</span> <span class="detail-value">22 Maret 1991</span></div>
-                            <div class="detail-row"><span class="detail-label">Nomor Kontak:</span> <span class="detail-value">0878-XXXX-XXXX</span></div>
-                            <div class="detail-row"><span class="detail-label">Email:</span> <span class="detail-value">uswatul.hasanah3244@guru.smp.belajar.id</span></div>
-                            <div class="detail-row"><span class="detail-label">Tugas Mengajar:</span> <span class="detail-value">Mengajar Bahasa Inggris</span></div>
-                            <div class="detail-row"><span class="detail-label">Riwayat Pendidikan:</span> <span class="detail-value">S1 Pendidikan Bahasa Inggris (UNIVERSITAS SERAMBI MEKKAH ACEH)</span></div>
-                            <div class="detail-row"><span class="detail-label">Alamat Rumah:</span> <span class="detail-value">-</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <div class="modal fade" id="modalKomiteSekolah" tabindex="-1" aria-labelledby="modalKomiteSekolahLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="modalKomiteSekolahLabel">Detail Komite Sekolah</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-4 align-items-center">
+       <div class="col-md-4 text-center">
+        <img src="https://ui-avatars.com/api/?name=Komite+Sekolah&amp;background=17396b&amp;color=ffffff" alt="Bpk. H. Iwan" class="img-fluid rounded-circle mb-2" style="width:140px;height:140px;object-fit:cover;border:3px solid var(--gold)">
+        <div class="org-role mt-1">Komite Sekolah</div>
+       </div>
+       <div class="col-md-8">
+        <h3 class="h4 fw-bold mb-1" style="color:var(--teal-dark)">Bpk. H. Iwan</h3>
+        <p class="text-muted small mb-3">Perwakilan Orang Tua / Masyarakat</p>
+        <div class="detail-row"><span class="detail-label">Tanggal Lahir</span><span class="detail-value">01 Januari 1970</span></div>
+        <div class="detail-row"><span class="detail-label">Nomor Kontak</span><span class="detail-value">0813-XXXX-XXXX</span></div>
+        <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">h.iwan@komitesekolah.org</span></div>
+        <div class="detail-row"><span class="detail-label">Tugas</span><span class="detail-value">Mitra Pengawas dan Pemberi Pertimbangan</span></div>
+        <div class="detail-row"><span class="detail-label">Riwayat Pendidikan</span><span class="detail-value">S1 Ekonomi</span></div>
+       </div>
+      </div>
+     </div>
     </div>
+   </div>
+  </div>
 
-    <div class="modal fade" id="modalPKSKesiswaan" tabindex="-1" aria-labelledby="modalPKSKesiswaanLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-success text-white">
-                    <h5 class="modal-title" id="modalPKSKesiswaanLabel">Detail PKS Kesiswaan</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="https://i.imgur.com/CMkRJjD.png" alt="PKS Kesiswaan" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
-                            <h4 class="text-success fw-bold">PKS KESISWAAN</h4>
-                        </div>
-                        <div class="col-md-8">
-                            <h3 class="fw-bold text-primary">Reshamayori Alvianita, S.Sos</h3>
-                            <p class="text-muted">NIP. 19951010 202421 2 011</p>
-                            <hr>
-                            <div class="detail-row"><span class="detail-label">Tanggal Lahir:</span> <span class="detail-value">10 Oktober 1995</span></div>
-                            <div class="detail-row"><span class="detail-label">Nomor Kontak:</span> <span class="detail-value">0896-XXXX-XXXX</span></div>
-                            <div class="detail-row"><span class="detail-label">Email:</span> <span class="detail-value">reshamayori.alvianita46@guru.smp.belajar.id</span></div>
-                            <div class="detail-row"><span class="detail-label">Tugas Mengajar:</span> <span class="detail-value">Mengajar Ilmu Pengetahuan Sosial</span></div>
-                            <div class="detail-row"><span class="detail-label">Riwayat Pendidikan:</span> <span class="detail-value">S1 Sosiologi (UIN Sunan Gunung Djati (Bandung))</span></div>
-                            <div class="detail-row"><span class="detail-label">Alamat Rumah:</span> <span class="detail-value">-</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <div class="modal fade" id="modalWakilKepala" tabindex="-1" aria-labelledby="modalWakilKepalaLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="modalWakilKepalaLabel">Detail Wakil Kepala Sekolah</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-4 align-items-center">
+       <div class="col-md-4 text-center">
+        <img src="https://i.imgur.com/kpV87dI.png" alt="Purwaningsih, S.Pd" class="img-fluid rounded-circle mb-2" style="width:140px;height:140px;object-fit:cover;border:3px solid var(--gold)">
+        <div class="org-role mt-1">Wakil Kepala</div>
+       </div>
+       <div class="col-md-8">
+        <h3 class="h4 fw-bold mb-1" style="color:var(--teal-dark)">Purwaningsih, S.Pd</h3>
+        <p class="text-muted small mb-3">NIP. 19690511 199802 2 002</p>
+        <div class="detail-row"><span class="detail-label">Tanggal Lahir</span><span class="detail-value">11 Mei 1969</span></div>
+        <div class="detail-row"><span class="detail-label">Nomor Kontak</span><span class="detail-value">0858-XXXX-XXXX</span></div>
+        <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">purwaningsih15@guru.smp.belajar.id</span></div>
+        <div class="detail-row"><span class="detail-label">Tugas Mengajar</span><span class="detail-value">Mengajar Matematika</span></div>
+        <div class="detail-row"><span class="detail-label">Riwayat Pendidikan</span><span class="detail-value">S1 Pendidikan Matematika (IKIP PGRI)</span></div>
+       </div>
+      </div>
+     </div>
     </div>
+   </div>
+  </div>
 
-    <div class="modal fade" id="modalPKSSarpras" tabindex="-1" aria-labelledby="modalPKSSarprasLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-success text-white">
-                    <h5 class="modal-title" id="modalPKSSarprasLabel">Detail PKS Sarpras</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="https://i.imgur.com/DfsMY0y.png" alt="PKS Sarpras" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
-                            <h4 class="text-success fw-bold">PKS SARPRAS</h4>
-                        </div>
-                        <div class="col-md-8">
-                            <h3 class="fw-bold text-primary">Algian Manggara, S.Agr</h3>
-                            <p class="text-muted">NIP. 19940412 202521 1 046</p>
-                            <hr>
-                            <div class="detail-row"><span class="detail-label">Tanggal Lahir:</span> <span class="detail-value">12 April 1994</span></div>
-                            <div class="detail-row"><span class="detail-label">Nomor Kontak:</span> <span class="detail-value">0819-XXXX-XXXX</span></div>
-                            <div class="detail-row"><span class="detail-label">Email:</span> <span class="detail-value">algian.manggara14@guru.smp.belajar.id</span></div>
-                            <div class="detail-row"><span class="detail-label">Tugas Mengajar:</span> <span class="detail-value">Mengajar Prakarya dan IPA</span></div>
-                            <div class="detail-row"><span class="detail-label">Riwayat Pendidikan:</span> <span class="detail-value">S1 Agroteknologi (UNIVERSITAS SURYAKANCANA)</span></div>
-                            <div class="detail-row"><span class="detail-label">Alamat Rumah:</span> <span class="detail-value">-</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <div class="modal fade" id="modalPKSKurikulum" tabindex="-1" aria-labelledby="modalPKSKurikulumLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="modalPKSKurikulumLabel">Detail PKS Kurikulum</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-4 align-items-center">
+       <div class="col-md-4 text-center">
+        <img src="https://i.imgur.com/nom0nRn.png" alt="Uswatul Hasanah, S.Pd" class="img-fluid rounded-circle mb-2" style="width:140px;height:140px;object-fit:cover;border:3px solid var(--gold)">
+        <div class="org-role mt-1">PKS Kurikulum</div>
+       </div>
+       <div class="col-md-8">
+        <h3 class="h4 fw-bold mb-1" style="color:var(--teal-dark)">Uswatul Hasanah, S.Pd</h3>
+        <p class="text-muted small mb-3">NIP. 19910322 202421 2 007</p>
+        <div class="detail-row"><span class="detail-label">Tanggal Lahir</span><span class="detail-value">22 Maret 1991</span></div>
+        <div class="detail-row"><span class="detail-label">Nomor Kontak</span><span class="detail-value">0878-XXXX-XXXX</span></div>
+        <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">uswatul.hasanah3244@guru.smp.belajar.id</span></div>
+        <div class="detail-row"><span class="detail-label">Tugas Mengajar</span><span class="detail-value">Mengajar Bahasa Inggris</span></div>
+        <div class="detail-row"><span class="detail-label">Riwayat Pendidikan</span><span class="detail-value">S1 Pendidikan Bahasa Inggris (Universitas Serambi Mekkah Aceh)</span></div>
+       </div>
+      </div>
+     </div>
     </div>
+   </div>
+  </div>
 
-    <div class="modal fade" id="modalPKSHumas" tabindex="-1" aria-labelledby="modalPKSHumasLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-success text-white">
-                    <h5 class="modal-title" id="modalPKSHumasLabel">Detail PKS Humas</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="https://i.imgur.com/WdEJpU9.png" alt="PKS Humas" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
-                            <h4 class="text-success fw-bold">PKS HUMAS</h4>
-                        </div>
-                        <div class="col-md-8">
-                            <h3 class="fw-bold text-primary">Toyib, S.Pd</h3>
-                            <p class="text-muted">NIP. 20000513 202521 1 030</p>
-                            <hr>
-                            <div class="detail-row"><span class="detail-label">Tanggal Lahir:</span> <span class="detail-value">13 Mei 2000</span></div>
-                            <div class="detail-row"><span class="detail-label">Nomor Kontak:</span> <span class="detail-value">0852-XXXX-XXXX</span></div>
-                            <div class="detail-row"><span class="detail-label">Email:</span> <span class="detail-value">toyib.746@guru.smp.belajar.id</span></div>
-                            <div class="detail-row"><span class="detail-label">Tugas Mengajar:</span> <span class="detail-value">Mengajar Pendidikan Agama Islam</span></div>
-                            <div class="detail-row"><span class="detail-label">Riwayat Pendidikan:</span> <span class="detail-value">S1 PAI (STIT Al Mahal Al Ulya Bekasi)</span></div>
-                            <div class="detail-row"><span class="detail-label">Alamat Rumah:</span> <span class="detail-value">-</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <div class="modal fade" id="modalPKSKesiswaan" tabindex="-1" aria-labelledby="modalPKSKesiswaanLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="modalPKSKesiswaanLabel">Detail PKS Kesiswaan</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-4 align-items-center">
+       <div class="col-md-4 text-center">
+        <img src="https://i.imgur.com/CMkRJjD.png" alt="Reshamayori Alvianita, S.Sos" class="img-fluid rounded-circle mb-2" style="width:140px;height:140px;object-fit:cover;border:3px solid var(--gold)">
+        <div class="org-role mt-1">PKS Kesiswaan</div>
+       </div>
+       <div class="col-md-8">
+        <h3 class="h4 fw-bold mb-1" style="color:var(--teal-dark)">Reshamayori Alvianita, S.Sos</h3>
+        <p class="text-muted small mb-3">NIP. 19951010 202421 2 011</p>
+        <div class="detail-row"><span class="detail-label">Tanggal Lahir</span><span class="detail-value">10 Oktober 1995</span></div>
+        <div class="detail-row"><span class="detail-label">Nomor Kontak</span><span class="detail-value">0896-XXXX-XXXX</span></div>
+        <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">reshamayori.alvianita46@guru.smp.belajar.id</span></div>
+        <div class="detail-row"><span class="detail-label">Tugas Mengajar</span><span class="detail-value">Mengajar Ilmu Pengetahuan Sosial</span></div>
+        <div class="detail-row"><span class="detail-label">Riwayat Pendidikan</span><span class="detail-value">S1 Sosiologi (UIN Sunan Gunung Djati Bandung)</span></div>
+       </div>
+      </div>
+     </div>
     </div>
+   </div>
+  </div>
 
-    <div class="modal fade" id="modalKepalaTU" tabindex="-1" aria-labelledby="modalKepalaTULabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-info text-white">
-                    <h5 class="modal-title" id="modalKepalaTULabel">Detail Kepala Tata Usaha</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center">
-                            <img src="https://i.imgur.com/fu11Nvo.png" alt="Kepala TU" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
-                            <h4 class="text-info fw-bold">KEPALA TATA USAHA</h4>
-                        </div>
-                        <div class="col-md-8">
-                            <h3 class="fw-bold text-primary">IRA YULYANTI, S.Kom</h3>
-                            <p class="text-muted">NIP. 19980717 202521 2 051</p>
-                            <hr>
-                            <div class="detail-row"><span class="detail-label">Tanggal Lahir:</span> <span class="detail-value">17 Juli 1998</span></div>
-                            <div class="detail-row"><span class="detail-label">Nomor Kontak:</span> <span class="detail-value">0821-XXXX-XXXX</span></div>
-                            <div class="detail-row"><span class="detail-label">Email:</span> <span class="detail-value">ira.y@smpn8cu.sch.id</span></div>
-                            <div class="detail-row"><span class="detail-label">Tugas Mengajar:</span> <span class="detail-value">Operator Dapodik & Administrasi</span></div>
-                            <div class="detail-row"><span class="detail-label">Riwayat Pendidikan:</span> <span class="detail-value">S1 Komputer (UNIVERSITAS PELITA BANGSA)</span></div>
-                            <div class="detail-row"><span class="detail-label">Alamat Rumah:</span> <span class="detail-value">-</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <div class="modal fade" id="modalPKSSarpras" tabindex="-1" aria-labelledby="modalPKSSarprasLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="modalPKSSarprasLabel">Detail PKS Sarpras</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-4 align-items-center">
+       <div class="col-md-4 text-center">
+        <img src="https://i.imgur.com/DfsMY0y.png" alt="Algian Manggara, S.Agr" class="img-fluid rounded-circle mb-2" style="width:140px;height:140px;object-fit:cover;border:3px solid var(--gold)">
+        <div class="org-role mt-1">PKS Sarpras</div>
+       </div>
+       <div class="col-md-8">
+        <h3 class="h4 fw-bold mb-1" style="color:var(--teal-dark)">Algian Manggara, S.Agr</h3>
+        <p class="text-muted small mb-3">NIP. 19940412 202521 1 046</p>
+        <div class="detail-row"><span class="detail-label">Tanggal Lahir</span><span class="detail-value">12 April 1994</span></div>
+        <div class="detail-row"><span class="detail-label">Nomor Kontak</span><span class="detail-value">0819-XXXX-XXXX</span></div>
+        <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">algian.manggara14@guru.smp.belajar.id</span></div>
+        <div class="detail-row"><span class="detail-label">Tugas Mengajar</span><span class="detail-value">Mengajar Prakarya dan IPA</span></div>
+        <div class="detail-row"><span class="detail-label">Riwayat Pendidikan</span><span class="detail-value">S1 Agroteknologi (Universitas Suryakancana)</span></div>
+       </div>
+      </div>
+     </div>
     </div>
+   </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', (event) => {
-            const elements = document.querySelectorAll('.fade-in-up');
-            elements.forEach(el => {
-                el.style.opacity = 1;
-                el.style.transform = 'translateY(0)';
-            });
-        });
-    </script>
-</body>
+  <div class="modal fade" id="modalPKSHumas" tabindex="-1" aria-labelledby="modalPKSHumasLabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="modalPKSHumasLabel">Detail PKS Humas</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-4 align-items-center">
+       <div class="col-md-4 text-center">
+        <img src="https://i.imgur.com/WdEJpU9.png" alt="Toyib, S.Pd" class="img-fluid rounded-circle mb-2" style="width:140px;height:140px;object-fit:cover;border:3px solid var(--gold)">
+        <div class="org-role mt-1">PKS Humas</div>
+       </div>
+       <div class="col-md-8">
+        <h3 class="h4 fw-bold mb-1" style="color:var(--teal-dark)">Toyib, S.Pd</h3>
+        <p class="text-muted small mb-3">NIP. 20000513 202521 1 030</p>
+        <div class="detail-row"><span class="detail-label">Tanggal Lahir</span><span class="detail-value">13 Mei 2000</span></div>
+        <div class="detail-row"><span class="detail-label">Nomor Kontak</span><span class="detail-value">0852-XXXX-XXXX</span></div>
+        <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">toyib.746@guru.smp.belajar.id</span></div>
+        <div class="detail-row"><span class="detail-label">Tugas Mengajar</span><span class="detail-value">Mengajar Pendidikan Agama Islam</span></div>
+        <div class="detail-row"><span class="detail-label">Riwayat Pendidikan</span><span class="detail-value">S1 PAI (STIT Al Mahal Al Ulya Bekasi)</span></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
 
+  <div class="modal fade" id="modalKepalaTU" tabindex="-1" aria-labelledby="modalKepalaTULabel" aria-hidden="true">
+   <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="modalKepalaTULabel">Detail Kepala Tata Usaha</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-4">
+      <div class="row g-4 align-items-center">
+       <div class="col-md-4 text-center">
+        <img src="https://i.imgur.com/fu11Nvo.png" alt="Ira Yulyanti, S.Kom" class="img-fluid rounded-circle mb-2" style="width:140px;height:140px;object-fit:cover;border:3px solid var(--gold)">
+        <div class="org-role mt-1">Kepala Tata Usaha</div>
+       </div>
+       <div class="col-md-8">
+        <h3 class="h4 fw-bold mb-1" style="color:var(--teal-dark)">Ira Yulyanti, S.Kom</h3>
+        <p class="text-muted small mb-3">NIP. 19980717 202521 2 051</p>
+        <div class="detail-row"><span class="detail-label">Tanggal Lahir</span><span class="detail-value">17 Juli 1998</span></div>
+        <div class="detail-row"><span class="detail-label">Nomor Kontak</span><span class="detail-value">0821-XXXX-XXXX</span></div>
+        <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">ira.y@smpn8cu.sch.id</span></div>
+        <div class="detail-row"><span class="detail-label">Tugas</span><span class="detail-value">Operator Dapodik &amp; Administrasi</span></div>
+        <div class="detail-row"><span class="detail-label">Riwayat Pendidikan</span><span class="detail-value">S1 Komputer (Universitas Pelita Bangsa)</span></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <footer>
+   <div class="container wrap">
+    <div class="row g-4 g-lg-5">
+     <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+       <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo SMP Negeri 8 Cikarang Utara" class="footer-logo" loading="lazy">
+       <p class="m-0 lh-sm" style="font-family:Philosopher,serif;font-weight:700;font-size:1.15rem">SMP Negeri 8<br>Cikarang Utara</p>
+      </div>
+      <ul class="list-unstyled contact d-flex flex-column gap-2 m-0">
+       <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Cikarang Utara, Kab. Bekasi, Jawa Barat</span></li>
+       <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+6285774293159">(0857) 7429 3159</a></li>
+       <li><i class="far fa-envelope" aria-hidden="true"></i><a href="mailto:smpn8citra@gmail.com">smpn8citra@gmail.com</a></li>
+       <li><i class="fab fa-youtube" aria-hidden="true"></i><a href="https://www.youtube.com/@nedacitra" target="_blank" rel="noopener noreferrer">@nedacitra</a></li>
+      </ul>
+      <a href="https://algian46-sudo.github.io/soalujian/absen_manual.html" target="_blank" rel="noopener noreferrer" aria-label="Absen manual" class="small opacity-50">-</a>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Sekolah</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="SejarahSekolah.html">Sejarah</a></li>
+       <li><a href="tujuan.html">Visi &amp; Misi</a></li>
+       <li><a href="Profil Guru.html">Guru &amp; Staf</a></li>
+       <li><a href="direktorialumni.html">Alumni</a></li>
+      </ul>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Tautan</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="index.html">Beranda</a></li>
+       <li><a href="semua_berita.html">Berita</a></li>
+       <li><a href="#">PPDB Online</a></li>
+       <li><a href="rekapabsen.html">Rekap Absensi</a></li>
+      </ul>
+     </div>
+     <div class="col-md-6 col-lg-4">
+      <h2>Lokasi</h2>
+      <iframe class="map-frame" title="Peta lokasi sekolah" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.85810573533675!2d107.13409709483001!3d-6.299206642136949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699ac578d8417f%3A0x8fee848803899c4f!2sSD%20Negeri%20Wangun%20Harja%2003!5e0!3m2!1sid!2sid!4v1766307027047!5m2!1sid!2sid" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     </div>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <a href="#konten" class="to-top" aria-label="Kembali ke atas"><i class="fas fa-angle-up" aria-hidden="true"></i></a>
+    <div class="container wrap"><p class="m-0">&copy; 2025&ndash;2026 SMP Negeri 8 Cikarang Utara</p></div>
+   </div>
+  </footer>
+
+  <a href="https://wa.me/6285774293159?text=Halo%20Admin,%20saya%20ingin%20bertanya" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Hubungi kami melalui WhatsApp">
+   <span class="wa-label">Hubungi Kami</span><span class="wa-btn"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const siteNav = document.getElementById("siteNav");
+    function updateNav() { siteNav.classList.toggle("scrolled", window.scrollY > 60); }
+    window.addEventListener("scroll", updateNav, { passive: true });
+    document.getElementById("navbarNav").addEventListener("show.bs.collapse", () => siteNav.classList.add("scrolled"));
+    document.getElementById("navbarNav").addEventListener("hidden.bs.collapse", updateNav);
+    updateNav();
+  </script>
+ </body>
 </html>
-
-
-
-
-
