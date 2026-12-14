@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analisis Hasil Sumatif - SMPN 8 Cikarang Utara</title>
     <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <style>
     body { font-family: Arial, sans-serif; font-size: 11px; background: #f0f2f5; padding: 20px; }
     .sheet { background: white; padding: 25px; border: 1px solid #ccc; max-width: 1200px; margin: auto; box-shadow: 0 0 15px rgba(0,0,0,0.2); overflow: hidden; }
@@ -105,6 +106,7 @@
         <button class="btn btn-update" onclick="initTable()">Update Struktur</button>
         <button class="btn btn-calc" onclick="calculateAll()">Hitung Analisis</button>
         <button class="btn btn-print" onclick="window.print()">Cetak</button>
+        <button type="button" class="btn" onclick="exportToExcel()" style="background:#217346; color:white;">Ekspor Excel</button>
         <button class="btn btn-reset" onclick="confirmReset()">Reset Data</button>
         <button type="button" class="btn" onclick="exportDataJSON()" style="background:#2980b9; color:white;">Ekspor JSON</button>
         <button type="button" class="btn" onclick="document.getElementById('importFileInput').click()" style="background:#8e44ad; color:white;">Impor JSON</button>
@@ -908,7 +910,277 @@
         URL.revokeObjectURL(url);
     }
 
+    function exportToExcel() {
+        if (typeof XLSX === 'undefined') {
+            alert("Library Excel belum termuat. Pastikan koneksi internet aktif lalu muat ulang halaman.");
+            return;
+        }
+
+        // Pastikan seluruh kalkulasi terbaru sudah dijalankan sebelum ekspor
+        calculateAll();
+
+        const wb = XLSX.utils.book_new();
+        const totalColsMain = 3 + nPG + nEsai + 4; // No, Nama, Ket, PG..., Esai..., Jml, NILAI, Ya, Tdk
+
+        // Helper membaca teks bersih dari sel HTML (termasuk input di dalamnya)
+        function getCellCleanText(cell) {
+            if (!cell) return "";
+            const clone = cell.cloneNode(true);
+            // Buang elemen tombol/counter yang memiliki class no-print (seperti tombol hapus × atau indikator 0/10)
+            clone.querySelectorAll('.no-print').forEach(el => el.remove());
+            const inp = clone.querySelector('input');
+            if (inp) return inp.value.trim();
+            return clone.innerText.replace(/\s+/g, ' ').trim();
+        }
+
+        // Helper mengonversi elemen <table> HTML menjadi matriks 2D + daftar merges tanpa terpotong
+        function extractHtmlTable(tableEl) {
+            const grid = [];
+            const merges = [];
+            const rows = Array.from(tableEl.rows);
+
+            rows.forEach((tr, rIdx) => {
+                if (!grid[rIdx]) grid[rIdx] = [];
+                let cIdx = 0;
+
+                Array.from(tr.cells).forEach(cell => {
+                    while (grid[rIdx][cIdx] !== undefined) {
+                        cIdx++;
+                    }
+                    const rs = cell.rowSpan || 1;
+                    const cs = cell.colSpan || 1;
+                    let rawText = getCellCleanText(cell);
+
+                    // Ubah ke tipe Number jika murni angka (kecuali nomor urut/string panjang)
+                    let val = rawText;
+                    if (rawText !== "" && /^-?\d+(\.\d+)?$/.test(rawText) && rawText.length <= 10) {
+                        val = Number(rawText);
+                    }
+
+                    for (let r = 0; r < rs; r++) {
+                        if (!grid[rIdx + r]) grid[rIdx + r] = [];
+                        for (let c = 0; c < cs; c++) {
+                            grid[rIdx + r][cIdx + c] = (r === 0 && c === 0) ? val : "";
+                        }
+                    }
+
+                    if (rs > 1 || cs > 1) {
+                        merges.push({
+                            s: { r: rIdx, c: cIdx },
+                            e: { r: rIdx + rs - 1, c: cIdx + cs - 1 }
+                        });
+                    }
+                    cIdx += cs;
+                });
+            });
+
+            return { grid, merges };
+        }
+
+        // Helper auto-fit lebar kolom dan tinggi baris agar tidak ada teks/angka terpotong (###)
+        function applyAutoFitAndPrint(ws, aoa, merges, landscape = true) {
+            const colWidths = [];
+            const mergedHorizontalCells = new Set();
+            (merges || []).forEach(m => {
+                if (m.e.c > m.s.c) {
+                    for (let r = m.s.r; r <= m.e.r; r++) {
+                        for (let c = m.s.c; c <= m.e.c; c++) {
+                            mergedHorizontalCells.add(`${r}:${c}`);
+                        }
+                    }
+                }
+            });
+
+            aoa.forEach((row, rIdx) => {
+                (row || []).forEach((val, cIdx) => {
+                    if (mergedHorizontalCells.has(`${rIdx}:${cIdx}`)) return;
+                    const str = val === null || val === undefined ? "" : String(val);
+                    const lines = str.split('\n');
+                    const maxLineLen = Math.max(...lines.map(l => l.length), 0);
+                    colWidths[cIdx] = Math.max(colWidths[cIdx] || 5, maxLineLen + 3);
+                });
+            });
+
+            ws['!cols'] = colWidths.map((w, idx) => ({
+                wch: Math.min(Math.max(w, idx === 1 ? 26 : 6), 45)
+            }));
+
+            ws['!rows'] = aoa.map(row => {
+                const maxLines = Math.max(...(row || []).map(v => String(v || "").split('\n').length), 1);
+                return { hpt: Math.max(19, maxLines * 15) };
+            });
+
+            ws['!pageSetup'] = {
+                orientation: landscape ? 'landscape' : 'portrait',
+                paperSize: 9, // A4
+                fitToWidth: 1,
+                fitToHeight: 0
+            };
+        }
+
+        // ==========================================
+        // SHEET 1: REKAP NILAI & KETUNTASAN (UTUH)
+        // ==========================================
+        const judul = document.getElementById('judulujian')?.innerText.trim() || "ANALISIS NILAI";
+        const sekolah = document.getElementById('infoSekolah')?.value || "";
+        const mapel = document.getElementById('infoMapel')?.value || "-";
+        const materi = document.getElementById('infoMateri')?.value || "-";
+        const kelas = document.getElementById('infoKelas')?.value || "-";
+        const kkm = document.getElementById('infoKKM')?.value || "75";
+        const tahun = document.getElementById('infoTahun')?.value || "-";
+        const tanggal = document.getElementById('infoTanggal')?.value || "-";
+        const jmlSiswa = document.getElementById('countSiswa')?.value || "0";
+
+        const sheet1Data = [];
+        const sheet1Merges = [];
+
+        // Baris Judul
+        sheet1Data.push([judul]);
+        sheet1Merges.push({ s: { r: 0, c: 0 }, e: { r: 0, c: Math.max(totalColsMain - 1, 8) } });
+        sheet1Data.push([]);
+
+        // Blok Identitas (Kiri & Kanan seperti halaman cetak)
+        const rightLabelCol = Math.max(4, Math.floor(totalColsMain / 2));
+        const infoRows = [
+            ["Satuan Pendidikan", ": " + sekolah, "KKM", ": " + kkm],
+            ["Mata Pelajaran", ": " + mapel, "Tahun Ajaran", ": " + tahun],
+            ["Materi Pokok", ": " + materi, "Tanggal", ": " + tanggal],
+            ["Kelas/Semester", ": " + kelas, "Banyak Siswa", ": " + jmlSiswa]
+        ];
+        infoRows.forEach(ir => {
+            const row = new Array(Math.max(totalColsMain, rightLabelCol + 3)).fill("");
+            row[0] = ir[0];
+            row[1] = ir[1];
+            row[rightLabelCol] = ir[2];
+            row[rightLabelCol + 1] = ir[3];
+            sheet1Data.push(row);
+        });
+        sheet1Data.push([]);
+
+        // Tabel Utama Nilai Siswa + Footer
+        const mainStartRow = sheet1Data.length;
+        const mainExtracted = extractHtmlTable(document.getElementById('mainTable'));
+        mainExtracted.grid.forEach(r => sheet1Data.push(r));
+        mainExtracted.merges.forEach(m => {
+            sheet1Merges.push({
+                s: { r: m.s.r + mainStartRow, c: m.s.c },
+                e: { r: m.e.r + mainStartRow, c: m.e.c }
+            });
+        });
+
+        sheet1Data.push([]);
+
+        // Sub-judul Hasil Analisis Nilai
+        const subTitleRow = sheet1Data.length;
+        sheet1Data.push(["HASIL " + judul]);
+        sheet1Merges.push({ s: { r: subTitleRow, c: 0 }, e: { r: subTitleRow, c: Math.max(totalColsMain - 1, 8) } });
+        sheet1Data.push([]);
+
+        // Bagian A (Ketuntasan Belajar) & Bagian B (Ketuntasan Butir Soal) berdampingan
+        const summaryData = [
+            ["A. KETUNTASAN BELAJAR", "", "B. KETUNTASAN BUTIR SOAL", ""],
+            ["Siswa Ikut Ulangan", ": " + (document.getElementById('resSiswaIkut')?.innerText || "-"), "Banyak Soal", ": " + (document.getElementById('resJmlSoal')?.innerText || "-")],
+            ["Siswa Tuntas Belajar", ": " + (document.getElementById('resSiswaTuntas')?.innerText || "-"), "Butir Soal Tuntas", ": " + (document.getElementById('resButirTuntas')?.innerText || "-")],
+            ["Siswa Tidak Tuntas", ": " + (document.getElementById('resSiswaGagal')?.innerText || "-"), "Butir Soal Tidak Tuntas", ": " + (document.getElementById('resButirGagal')?.innerText || "-")],
+            ["Persentase Ketuntasan", ": " + (document.getElementById('resPersenTuntas')?.innerText || "-"), "Daya Serap Klasikal", ": " + (document.getElementById('resDayaSerap')?.innerText || "-")]
+        ];
+        summaryData.forEach(sr => {
+            const row = new Array(Math.max(totalColsMain, rightLabelCol + 3)).fill("");
+            row[0] = sr[0];
+            row[1] = sr[1];
+            row[rightLabelCol] = sr[2];
+            row[rightLabelCol + 1] = sr[3];
+            sheet1Data.push(row);
+        });
+
+        sheet1Data.push([]);
+
+        // Bagian C (Tindak Lanjut / Daftar Siswa Remedial)
+        sheet1Data.push(["C. TINDAK LANJUT (DAFTAR SISWA REMEDIAL)"]);
+        const remTextRow = sheet1Data.length;
+        sheet1Data.push([document.getElementById('remedialNames')?.innerText || "-"]);
+        sheet1Merges.push({ s: { r: remTextRow, c: 0 }, e: { r: remTextRow, c: Math.max(totalColsMain - 1, 8) } });
+
+        sheet1Data.push([]);
+        sheet1Data.push([]);
+
+        // Blok Tanda Tangan Kepala Sekolah & Guru Mata Pelajaran
+        const tglBawah = document.getElementById('infoTanggalBawah')?.value || tanggal;
+        const namaGuru = document.getElementById('namaGuru')?.value || "-";
+        const nipGuru = document.getElementById('nipGuru')?.value || "-";
+        const sigRows = [
+            ["Mengetahui,", "", "Cikarang Utara, " + tglBawah, ""],
+            ["Kepala Sekolah", "", "Guru Mata Pelajaran", ""],
+            ["", "", "", ""],
+            ["", "", "", ""],
+            ["", "", "", ""],
+            ["Hasanah Aisah, M.Pd", "", namaGuru, ""],
+            ["NIP. 196902031998022005", "", "NIP. " + nipGuru, ""]
+        ];
+        sigRows.forEach(sgr => {
+            const row = new Array(Math.max(totalColsMain, rightLabelCol + 3)).fill("");
+            row[1] = sgr[0];
+            row[rightLabelCol + 1] = sgr[2];
+            sheet1Data.push(row);
+        });
+
+        const ws1 = XLSX.utils.aoa_to_sheet(sheet1Data);
+        ws1['!merges'] = sheet1Merges;
+        applyAutoFitAndPrint(ws1, sheet1Data, sheet1Merges, true);
+        XLSX.utils.book_append_sheet(wb, ws1, "1_Rekap_Nilai");
+
+        // ==========================================
+        // SHEET 2: ANALISIS BUTIR SOAL (PILIHAN GANDA)
+        // ==========================================
+        const pgExtracted = extractHtmlTable(document.getElementById('itemAnalysisTable'));
+        const sheet2Data = [
+            [document.getElementById('displayJudulButir')?.innerText || "ANALISIS BUTIR SOAL (PILIHAN GANDA)"],
+            []
+        ];
+        const sheet2Merges = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 11 } }];
+        pgExtracted.grid.forEach(r => sheet2Data.push(r));
+        pgExtracted.merges.forEach(m => {
+            sheet2Merges.push({
+                s: { r: m.s.r + 2, c: m.s.c },
+                e: { r: m.e.r + 2, c: m.e.c }
+            });
+        });
+
+        const ws2 = XLSX.utils.aoa_to_sheet(sheet2Data);
+        ws2['!merges'] = sheet2Merges;
+        applyAutoFitAndPrint(ws2, sheet2Data, sheet2Merges, true);
+        XLSX.utils.book_append_sheet(wb, ws2, "2_Analisis_Butir_PG");
+
+        // ==========================================
+        // SHEET 3: ANALISIS BUTIR SOAL (ESAI)
+        // ==========================================
+        const esaiExtracted = extractHtmlTable(document.getElementById('essayAnalysisTable'));
+        const sheet3Data = [
+            [document.getElementById('displayJudulEsai')?.innerText || "ANALISIS BUTIR SOAL (ESAI)"],
+            []
+        ];
+        const sheet3Merges = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 8 } }];
+        esaiExtracted.grid.forEach(r => sheet3Data.push(r));
+        esaiExtracted.merges.forEach(m => {
+            sheet3Merges.push({
+                s: { r: m.s.r + 2, c: m.s.c },
+                e: { r: m.e.r + 2, c: m.e.c }
+            });
+        });
+
+        const ws3 = XLSX.utils.aoa_to_sheet(sheet3Data);
+        ws3['!merges'] = sheet3Merges;
+        applyAutoFitAndPrint(ws3, sheet3Data, sheet3Merges, true);
+        XLSX.utils.book_append_sheet(wb, ws3, "3_Analisis_Butir_Esai");
+
+        // Simpan dan unduh file .xlsx
+        const safeMapel = mapel.replace(/[^a-zA-Z0-9_-]+/g, '_') || 'Mapel';
+        const safeKelas = kelas.replace(/[^a-zA-Z0-9_-]+/g, '_') || 'Kelas';
+        XLSX.writeFile(wb, `Analisis_Hasil_Sumatif_${safeMapel}_${safeKelas}.xlsx`);
+    }
+
     function importDataJSON(event) {
+        
         const file = event.target.files?.[0];
         if (!file) return;
 
