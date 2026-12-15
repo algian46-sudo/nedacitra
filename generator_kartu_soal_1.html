@@ -85,7 +85,7 @@
         .btn-grey:hover { background: #cbd5e1; }
 
         /* ITEM MONITOR LIST HALAMAN */
-        .item-list-title { font-weight: bold; font-size: 16px; margin: 30px 0 10px 0; display: flex; justify-content: space-between; align-items: center; }
+        .item-list-title { font-weight: bold; font-size: 16px; margin: 30px 0 10px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         .page-item-row { background: white; padding: 15px 20px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
         .page-item-info { font-size: 14px; }
         .page-item-info strong { color: var(--primary-color); }
@@ -125,6 +125,7 @@
 
         .rumusan-text-area { font-size: 12px; line-height: 1.5; padding-top: 5px; min-height: 180px; }
         .rumusan-text-area img { max-width: 100%; max-height: 160px; display: block; margin: 8px 0; }
+        .math-eq { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
         
         .kunci-badge { border: 1px solid black; text-align: center; width: 50px; margin-top: 15px; }
         .kunci-title { border-bottom: 1px solid black; font-weight: bold; font-size: 11px; padding: 2px; }
@@ -216,15 +217,15 @@
         <div class="card-panel">
             <h3 style="margin-top:0; color: var(--primary-color);">2. Input Data & Eksekusi Komponen AI</h3>
             <div class="step-box">
-                <strong>Panduan Langkah Baru (Bisa Pakai Gambar):</strong><br>
-                1. Silakan blok soal di Word **sekaligus dengan gambarnya**, lalu Copy (Ctrl+C).<br>
-                2. Tempel (Paste/Ctrl+V) di kotak editor visual di bawah. Gambar otomatis akan langsung ter-render.<br>
+                <strong>Panduan Langkah Baru (Bisa Pakai Gambar & Equation):</strong><br>
+                1. Silakan blok soal di Word **sekaligus dengan gambar dan equation matematikanya**, lalu Copy (Ctrl+C).<br>
+                2. Tempel (Paste/Ctrl+V) di kotak editor visual di bawah. Gambar dan equation otomatis akan langsung ter-render.<br>
                 3. Klik **"Salin Perintah & Analisis AI"** (AI hanya akan membaca instruksi teks), lalu tempel hasilnya seperti biasa.
             </div>
 
             <div class="form-group">
-                <label id="labelSoalMentah">Masukkan Soal Pilihan Ganda Mentah Anda (Mendukung Gambar):</label>
-                <div id="rawSoal" class="rich-editor" contenteditable="true" placeholder="Paste soal teks + gambar Anda di sini..."></div>
+                <label id="labelSoalMentah">Masukkan Soal Pilihan Ganda Mentah Anda (Mendukung Gambar & Equation):</label>
+                <div id="rawSoal" class="rich-editor" contenteditable="true" placeholder="Paste soal teks + gambar + equation Anda di sini..."></div>
             </div>
 
             <div class="form-group" id="formGroupSkor" style="display: none;">
@@ -246,7 +247,10 @@
 
         <div class="item-list-title">
             <span>Daftar Halaman Kartu Soal Terbuat</span>
-            <div style="display:flex; gap:10px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="action-btn btn-green" onclick="simpanBackupJSON()">💾 Simpan Backup (.json)</button>
+                <button class="action-btn btn-grey" onclick="document.getElementById('inputFileJSON').click()">📂 Muat Backup (.json)</button>
+                <input type="file" id="inputFileJSON" accept=".json,application/json" style="display:none;" onchange="muatBackupJSON(event)">
                 <button class="action-btn btn-grey" onclick="eksporKeWord()">📝 Ekspor ke .doc (Word)</button>
                 <button class="action-btn btn-blue" onclick="window.print()">🖨️ Cetak Semua (A4)</button>
             </div>
@@ -264,8 +268,331 @@
 
         window.onload = function() {
             loadConfig();
+            setupWordEquationPaste();
             renderSemuaHalaman();
         };
+
+        /* ===================================================================== */
+        /* PENANGANAN PASTE EQUATION MATEMATIKA DARI MICROSOFT WORD (OMML/HTML) */
+        /* ===================================================================== */
+        function setupWordEquationPaste() {
+            const editor = document.getElementById('rawSoal');
+            if (!editor) return;
+
+            editor.addEventListener('paste', function(e) {
+                const clipboardData = e.clipboardData || window.clipboardData;
+                if (!clipboardData) return;
+
+                const htmlData = clipboardData.getData('text/html');
+                const plainData = clipboardData.getData('text/plain');
+
+                // 1. Cek jika HTML mengandung OMML atau komentar kondisional Word msEquation
+                if (htmlData && (
+                    /msEquation/i.test(htmlData) ||
+                    /<m:oMath/i.test(htmlData) ||
+                    /<oMath/i.test(htmlData) ||
+                    /urn:schemas-microsoft-com:office:office/i.test(htmlData)
+                )) {
+                    const convertedHtml = convertWordHtmlEquations(htmlData, plainData);
+                    if (convertedHtml) {
+                        e.preventDefault();
+                        insertHtmlAtCursor(editor, convertedHtml);
+                        return;
+                    }
+                }
+
+                // 2. Jika user menyalin SATU equation saja dari Word, sering kali clipboard hanya berisi image/png + text/plain
+                if (!htmlData && clipboardData.items) {
+                    let imageFile = null;
+                    for (let i = 0; i < clipboardData.items.length; i++) {
+                        if (clipboardData.items[i].type.indexOf('image/') === 0) {
+                            imageFile = clipboardData.items[i].getAsFile();
+                            break;
+                        }
+                    }
+                    if (imageFile) {
+                        e.preventDefault();
+                        const reader = new FileReader();
+                        reader.onload = function(evt) {
+                            const altAttr = plainData ? ` alt="${escapeHtmlAttr(plainData.trim())}" data-math="${escapeHtmlAttr(plainData.trim())}"` : '';
+                            insertHtmlAtCursor(editor, `<img src="${evt.target.result}" style="max-height:48px; display:inline-block; vertical-align:middle; margin:2px 4px; border:none;"${altAttr}>`);
+                        };
+                        reader.readAsDataURL(imageFile);
+                    }
+                }
+            });
+        }
+
+        function escapeHtmlAttr(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function insertHtmlAtCursor(container, html) {
+            container.focus();
+            if (document.queryCommandSupported && document.queryCommandSupported('insertHTML')) {
+                document.execCommand('insertHTML', false, html);
+                return;
+            }
+            const selection = window.getSelection();
+            if (!selection || !selection.rangeCount) {
+                container.insertAdjacentHTML('beforeend', html);
+                return;
+            }
+            const range = selection.getRangeAt(0);
+            range.deleteContents();
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = html;
+            const frag = document.createDocumentFragment();
+            let node, lastNode;
+            while ((node = tempDiv.firstChild)) {
+                lastNode = frag.appendChild(node);
+            }
+            range.insertNode(frag);
+            if (lastNode) {
+                range.setStartAfter(lastNode);
+                range.collapse(true);
+                selection.removeAllRanges();
+                selection.addRange(range);
+            }
+        }
+
+        function unwrapWordConditionalComments(rawHtml) {
+            let cleaned = rawHtml;
+            // Buka blok komentar kondisional Word <!--[if gte msEquation 12]> ... <![endif]-->
+            cleaned = cleaned.replace(/<!--\[if[^\]]*msEquation[^\]]*\]>([\s\S]*?)<!\[endif\]-->/gi, '$1');
+            // Hapus blok fallback <!--[if !msEquation]> ... <![endif]--> agar tidak dobel jika oMath berhasil diparsing
+            cleaned = cleaned.replace(/<!--\[if\s*!msEquation[^\]]*\]>[\s\S]*?<!\[endif\]-->/gi, '');
+            // Pastikan namespace m: tidak hilang saat diparsing browser
+            cleaned = cleaned.replace(/<(\/?)m:/gi, '<$1m-');
+            return cleaned;
+        }
+
+        function convertWordHtmlEquations(htmlString, plainTextFallback) {
+            const unwrappedHtml = unwrapWordConditionalComments(htmlString);
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(unwrappedHtml, 'text/html');
+
+            // Cari semua blok m-oMathPara / m-oMath / oMathPara / oMath
+            const allElements = Array.from(doc.body.querySelectorAll('*'));
+            const mathNodes = allElements.filter(el => {
+                const tag = el.tagName.toLowerCase();
+                return tag === 'm-omathpara' || tag === 'm:omathpara' || tag === 'omathpara' ||
+                       tag === 'm-omath' || tag === 'm:omath' || tag === 'omath';
+            });
+
+            // Filter agar node induk saja yang diproses lebih dulu
+            const topMathNodes = mathNodes.filter(node => {
+                let parent = node.parentElement;
+                while (parent && parent !== doc.body) {
+                    const pTag = parent.tagName.toLowerCase();
+                    if (pTag === 'm-omathpara' || pTag === 'm:omathpara' || pTag === 'omathpara' ||
+                        pTag === 'm-omath' || pTag === 'm:omath' || pTag === 'omath') {
+                        return false;
+                    }
+                    parent = parent.parentElement;
+                }
+                return true;
+            });
+
+            if (topMathNodes.length > 0) {
+                topMathNodes.forEach(mathNode => {
+                    const isBlock = mathNode.tagName.toLowerCase().includes('para');
+                    const formulaText = parseOmmlNode(mathNode).trim();
+                    const span = doc.createElement(isBlock ? 'div' : 'span');
+                    span.className = 'math-eq';
+                    span.setAttribute('data-math', formulaText);
+                    span.textContent = formulaText;
+                    if (isBlock) {
+                        span.style.margin = '6px 0';
+                    }
+                    mathNode.replaceWith(span);
+                });
+                return doc.body.innerHTML;
+            }
+
+            // Jika Word hanya menyertakan gambar equation (v:imagedata) di blok !msEquation, pertahankan HTML aslinya
+            if (/v:imagedata|image\/png|image\/jpeg|data:image/i.test(htmlString)) {
+                return null;
+            }
+
+            // Jika HTML dari Word kosong/hilang equation-nya tapi text/plain punya teks equation lengkap
+            const extractedDomText = (doc.body.textContent || '').replace(/\s+/g, '');
+            const cleanPlain = (plainTextFallback || '').trim();
+            if (cleanPlain && cleanPlain.replace(/\s+/g, '').length > extractedDomText.length) {
+                return escapeHtmlTextWithLineBreaks(cleanPlain);
+            }
+
+            return null;
+        }
+
+        function escapeHtmlTextWithLineBreaks(text) {
+            return text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\r?\n/g, '<br>');
+        }
+
+        function getChildByLocalOrPrefixedName(parent, localName) {
+            const target1 = localName.toLowerCase();
+            const target2 = ('m:' + localName).toLowerCase();
+            const target3 = ('m-' + localName).toLowerCase();
+            for (const child of parent.children) {
+                const tag = child.tagName.toLowerCase();
+                if (tag === target1 || tag === target2 || tag === target3) return child;
+            }
+            return null;
+        }
+
+        function parseOmmlNode(node) {
+            if (!node) return '';
+            if (node.nodeType === Node.TEXT_NODE) {
+                return node.nodeValue || '';
+            }
+            if (node.nodeType !== Node.ELEMENT_NODE) return '';
+
+            const tag = node.tagName.toLowerCase().replace(/^m[:\-]/, '');
+
+            // Skip properti node OMML (rPr, fPr, sSupPr, dll.)
+            if (tag.endsWith('pr')) return '';
+
+            switch (tag) {
+                case 'omathpara':
+                case 'omath':
+                case 'e':
+                case 'r': {
+                    let out = '';
+                    for (const child of node.childNodes) {
+                        out += parseOmmlNode(child);
+                    }
+                    return out;
+                }
+                case 't': {
+                    return node.textContent || '';
+                }
+                case 'f': { // Pecahan (Fraction)
+                    const num = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'num'));
+                    const den = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'den'));
+                    return `(${num})/(${den})`;
+                }
+                case 'msup':
+                case 'ssup': { // Pangkat (Superscript)
+                    const base = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'e'));
+                    const sup = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'sup'));
+                    return `${formatBase(base)}^(${sup})`;
+                }
+                case 'msub':
+                case 'ssub': { // Subskrip
+                    const base = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'e'));
+                    const sub = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'sub'));
+                    return `${formatBase(base)}_(${sub})`;
+                }
+                case 'msubsup':
+                case 'ssubsup': { // Subskrip & Superskrip
+                    const base = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'e'));
+                    const sub = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'sub'));
+                    const sup = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'sup'));
+                    return `${formatBase(base)}_(${sub})^(${sup})`;
+                }
+                case 'rad': { // Akar (Radical)
+                    const deg = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'deg')).trim();
+                    const base = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'e'));
+                    if (deg && deg !== '2') {
+                        return `^${deg}√(${base})`;
+                    }
+                    return `√(${base})`;
+                }
+                case 'd': { // Tanda kurung / delimiter
+                    const begChrNode = getChildByLocalOrPrefixedName(node, 'dPr');
+                    let openChr = '(';
+                    let closeChr = ')';
+                    if (begChrNode) {
+                        const beg = getChildByLocalOrPrefixedName(begChrNode, 'begChr');
+                        const end = getChildByLocalOrPrefixedName(begChrNode, 'endChr');
+                        const begVal = beg ? (beg.getAttribute('m:val') || beg.getAttribute('val')) : '';
+                        const endVal = end ? (end.getAttribute('m:val') || end.getAttribute('val')) : '';
+                        if (begVal) openChr = begVal;
+                        if (endVal) closeChr = endVal;
+                    }
+                    const elems = Array.from(node.children)
+                        .filter(c => {
+                            const cTag = c.tagName.toLowerCase().replace(/^m[:\-]/, '');
+                            return cTag === 'e';
+                        })
+                        .map(c => parseOmmlNode(c));
+                    return `${openChr}${elems.join(', ')}${closeChr}`;
+                }
+                case 'nary': { // Operator n-ary seperti integral, sigma, produk
+                    const naryPr = getChildByLocalOrPrefixedName(node, 'naryPr');
+                    let chr = '∫';
+                    if (naryPr) {
+                        const chrEl = getChildByLocalOrPrefixedName(naryPr, 'chr');
+                        const chrVal = chrEl ? (chrEl.getAttribute('m:val') || chrEl.getAttribute('val')) : '';
+                        if (chrVal) {
+                            chr = chrVal;
+                        }
+                    }
+                    const sub = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'sub')).trim();
+                    const sup = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'sup')).trim();
+                    const body = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'e'));
+                    const bounds = (sub || sup) ? `[${sub}..${sup}]` : '';
+                    return `${chr}${bounds} (${body})`;
+                }
+                case 'func': { // Fungsi matematika (sin, cos, log, lim, dll.)
+                    const fName = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'fName')).trim();
+                    const body = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'e'));
+                    return `${fName}(${body})`;
+                }
+                case 'bar': { // Garis atas / bawah
+                    const body = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'e'));
+                    return `${body}\u0304`;
+                }
+                case 'acc': { // Aksen / vektor / topi
+                    const accPr = getChildByLocalOrPrefixedName(node, 'accPr');
+                    let accChr = '\u0302';
+                    if (accPr) {
+                        const chrEl = getChildByLocalOrPrefixedName(accPr, 'chr');
+                        const val = chrEl ? (chrEl.getAttribute('m:val') || chrEl.getAttribute('val')) : '';
+                        if (val) {
+                            accChr = val.length === 1 ? '\u0302' : val;
+                        }
+                    }
+                    const body = parseOmmlNode(getChildByLocalOrPrefixedName(node, 'e'));
+                    return `${body}${accChr}`;
+                }
+                default: {
+                    let combined = '';
+                    for (const child of node.childNodes) {
+                        combined += parseOmmlNode(child);
+                    }
+                    return combined;
+                }
+            }
+        }
+
+        function formatBase(baseStr) {
+            const trimmed = (baseStr || '').trim();
+            if (!trimmed) return '';
+            if (trimmed.length === 1 || /^[a-zA-Z0-9]+$/.test(trimmed)) {
+                return trimmed;
+            }
+            return `(${trimmed})`;
+        }
+
+        function ambilTeksSoalLengkap() {
+            const editor = document.getElementById('rawSoal');
+            if (!editor) return '';
+            const clone = editor.cloneNode(true);
+            clone.querySelectorAll('.math-eq, [data-math]').forEach(el => {
+                const mathVal = el.getAttribute('data-math') || el.textContent;
+                el.replaceWith(document.createTextNode(mathVal));
+            });
+            return clone.innerText;
+        }
 
         function switchTab(type) {
             currentTab = type;
@@ -273,10 +600,10 @@
             document.getElementById('tabUraian').className = (type === 'Uraian') ? 'tab-btn active' : 'tab-btn';
             
             if(type === 'Uraian') {
-                document.getElementById('labelSoalMentah').innerText = "Masukkan Soal Uraian Mentah Anda (Mendukung Gambar):";
+                document.getElementById('labelSoalMentah').innerText = "Masukkan Soal Uraian Mentah Anda (Mendukung Gambar & Equation):";
                 document.getElementById('formGroupSkor').style.display = 'block';
             } else {
-                document.getElementById('labelSoalMentah').innerText = "Masukkan Soal Pilihan Ganda Mentah Anda (Mendukung Gambar):";
+                document.getElementById('labelSoalMentah').innerText = "Masukkan Soal Pilihan Ganda Mentah Anda (Mendukung Gambar & Equation):";
                 document.getElementById('formGroupSkor').style.display = 'none';
             }
         }
@@ -315,8 +642,8 @@
         }
 
         function salinPromptKeAI() {
-            // Mengambil teks murni saja untuk diproses oleh AI agar tidak merusak perintah prompt
-            const rawSoalText = document.getElementById('rawSoal').innerText;
+            // Mengambil teks murni beserta hasil konversi equation agar diproses AI dengan jelas
+            const rawSoalText = ambilTeksSoalLengkap();
             const mapel = document.getElementById('inputMapel').value;
             if(!rawSoalText.trim()) return alert('Isi teks soal mentah terlebih dahulu.');
 
@@ -339,8 +666,8 @@ ${rawSoalText}`;
 
         function prosesTambahHalaman() {
             const aiData = document.getElementById('aiResponseInput').value;
-            const rawSoalHTML = document.getElementById('rawSoal').innerHTML; // Mengambil konten HTML (termasuk gambar)
-            const rawSoalText = document.getElementById('rawSoal').innerText;
+            const rawSoalHTML = document.getElementById('rawSoal').innerHTML; // Mengambil konten HTML (termasuk gambar & equation)
+            const rawSoalText = ambilTeksSoalLengkap();
             const skorUraian = document.getElementById('inputSkorUraian').value;
 
             if(!aiData.trim() || !rawSoalText.trim()) {
@@ -360,7 +687,7 @@ ${rawSoalText}`;
                 indikator: kepingan[2].trim(),
                 levelKognitif: kepingan[3].trim(),
                 kunciOrKriteria: kepingan[4].trim(),
-                soalHTML: rawSoalHTML, // Kita simpan bentuk HTML-nya agar gambarnya awet
+                soalHTML: rawSoalHTML, // Kita simpan bentuk HTML-nya agar gambar & equation awet
                 skor: currentTab === 'Uraian' ? skorUraian : ''
             };
 
@@ -372,6 +699,66 @@ ${rawSoalText}`;
             document.getElementById('aiResponseInput').value = '';
             
             renderSemuaHalaman();
+        }
+
+        function simpanBackupJSON() {
+            saveConfig();
+            const payload = {
+                app: 'Sistem Manajemen Kartu Soal Digital',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                config: JSON.parse(localStorage.getItem('configData')) || {},
+                lembarKerjaData: lembarKerjaList
+            };
+
+            const jsonStr = JSON.stringify(payload, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const stamp = new Date().toISOString().slice(0, 10);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup_kartu_soal_${stamp}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function muatBackupJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const importedList = Array.isArray(parsed)
+                        ? parsed
+                        : (Array.isArray(parsed.lembarKerjaData) ? parsed.lembarKerjaData : null);
+
+                    if (!importedList) {
+                        alert('Format file JSON tidak dikenali sebagai data kartu soal.');
+                        event.target.value = '';
+                        return;
+                    }
+
+                    if (!Array.isArray(parsed) && parsed.config && typeof parsed.config === 'object') {
+                        configData = parsed.config;
+                        localStorage.setItem('configData', JSON.stringify(configData));
+                        loadConfig();
+                    }
+
+                    lembarKerjaList = importedList;
+                    localStorage.setItem('lembarKerjaData', JSON.stringify(lembarKerjaList));
+                    renderSemuaHalaman();
+                    alert(`Backup berhasil dimuat (${lembarKerjaList.length} halaman kartu soal).`);
+                } catch (err) {
+                    alert('Gagal membaca file JSON. Pastikan file tidak rusak.');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
         }
 
         function hapusHalaman(idIndex) {
@@ -594,6 +981,7 @@ ${rawSoalText}`;
                     .table-uraian-footer { width: 100%; margin-top: -1px; }
                     .table-uraian-footer td { border: 1px solid black; }
                     .rumusan-text-area img { max-width: 400px; height: auto; }
+                    .math-eq { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
                 </style>
             </head>
             <body>
