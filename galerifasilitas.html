@@ -1,202 +1,248 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeri Fasilitas | SMP NEGERI 8 CIKARANG UTARA</title>
-    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #004aad;
-            --accent: #00bcd4;
-            --secondary: #ff9800;
-            --bg-light: #f0f7f8;
-            --font-heading: 'Playfair Display', serif; 
-            --font-body: 'Lora', serif; 
-            --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
-        body {
-            font-family: var(--font-body);
-            color: #333;
-            background-color: var(--bg-light);
-            line-height: 1.7;
-        }
-        h1, h2, h3, h4 {
-            font-family: var(--font-heading);
-            color: var(--primary);
-        }
-        .top-bar { background-color: var(--primary); color: white; font-size: 0.85rem; }
-        .navbar { 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
-            transition: background-color 0.3s ease-in-out;
-        }
-        .nav-link { 
-            font-weight: 600; 
-            color: #333 !important; 
-            transition: color 0.3s, border-bottom 0.3s;
-            border-bottom: 2px solid transparent;
-        }
-        .nav-link:hover, .nav-link.active { 
-            color: var(--primary) !important; 
-            border-bottom: 2px solid var(--accent); 
-        }
-        .dropdown-menu {
-            border: 1px solid rgba(0, 0, 0, 0.05);
-        }
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Fasilitas — SMP Negeri 8 Cikarang Utara</title>
+  <meta name="description" content="Galeri sarana dan fasilitas penunjang pembelajaran SMP Negeri 8 Cikarang Utara, Kabupaten Bekasi.">
+  <meta name="theme-color" content="#17396b">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-dark: #17396b;
+      --teal: #1c5aa6;
+      --gold: #e2a523;
+      --mist: #f2f1ef;
+      --white: #ffffff;
+      --ink: #2b3434;
+      --muted: #5b6667;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Alegreya Sans", system-ui, sans-serif;
+      color: var(--muted);
+      background: var(--white);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, .brand-name, .site-nav .nav-link, .section-title {
+      font-family: "Philosopher", Georgia, serif;
+    }
+    h1, h2, h3, h4, h5 { color: var(--ink); }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
+    .wrap { max-width: 1160px; }
 
-        .hero-galeri {
-            padding: 150px 5%;
-            background: linear-gradient(rgba(0, 74, 173, 0.8), rgba(0, 150, 200, 0.8)), url('https://i.imgur.com/c1n4bWr.png') no-repeat center center;
-            background-attachment: fixed; 
-            background-size: cover;
-            text-align: center;
-            color: white;
-            margin-bottom: 60px;
-        }
-        .hero-galeri h1 {
-            color: white;
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
-            animation: fadeInDown 1s ease-out; 
-        }
-        .hero-galeri p {
-            font-weight: 300;
-            font-size: clamp(1rem, 2vw, 1.25rem);
-            animation: fadeInUp 1s ease-out 0.3s forwards;
-            opacity: 0;
-        }
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    /* Bar atas */
+    .topbar { background: var(--teal-dark); color: #c8d6ea; font-size: .88rem; }
+    .topbar a { color: #c8d6ea; text-decoration: none; }
+    .topbar a:hover { color: var(--white); }
+    .topbar .label { color: var(--white); font-weight: 700; }
+    .social { display: flex; gap: .45rem; }
+    .social a { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--white); }
+    .social .fb { background: #3b5998; }
+    .social .ig { background: #c13584; }
+    .social .yt { background: #cd201f; }
+    .social a:hover { opacity: .85; color: var(--white); }
 
-        .facility-card-wrapper {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-        }
-        .facility-card-wrapper.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    /* Navigasi */
+    .site-nav { position: absolute; top: 44px; left: 0; right: 0; z-index: 1030; background: linear-gradient(to bottom, rgba(12, 30, 58, .65), rgba(12, 30, 58, 0)); transition: background .25s, box-shadow .25s; }
+    .site-nav.scrolled { position: fixed; top: 0; background: var(--white); box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+    .site-nav .navbar-brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+    .brand-name { font-weight: 700; font-size: 1.05rem; line-height: 1.1; color: var(--white); }
+    .brand-sub { font-size: .8rem; color: rgba(255,255,255,.85); }
+    .site-nav.scrolled .brand-name { color: var(--teal); }
+    .site-nav.scrolled .brand-sub { color: var(--muted); }
+    .site-nav .nav-link { color: var(--white) !important; font-size: 1rem; padding: 1.5rem .8rem !important; }
+    .site-nav .nav-link:hover, .site-nav .nav-link.show, .site-nav .nav-link.active { color: var(--gold) !important; }
+    .site-nav.scrolled .nav-link { color: var(--ink) !important; }
+    .site-nav.scrolled .nav-link:hover, .site-nav.scrolled .nav-link.active { color: var(--gold) !important; }
+    .site-nav .dropdown-menu { border: 0; border-top: 3px solid var(--gold); border-radius: 0; padding: .4rem 0; margin-top: 0; box-shadow: 0 10px 24px rgba(0,0,0,.12); min-width: 220px; }
+    .site-nav .dropdown-item { font-size: .95rem; padding: .5rem 1.1rem; color: var(--ink); }
+    .site-nav .dropdown-item:hover, .site-nav .dropdown-item.active { background: var(--mist); color: var(--teal); font-weight: 700; }
+    .site-nav .navbar-toggler { color: var(--white); font-size: 1.4rem; }
+    .site-nav.scrolled .navbar-toggler { color: var(--teal); }
 
-        .facility-card {
-            border: none;
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s, border 0.4s;
-            background-color: white;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
-            margin-bottom: 25px;
-            text-align: center;
-            cursor: pointer;
-            border-bottom: 6px solid var(--primary); 
-        }
-        .facility-card:hover {
-            transform: translateY(-8px); 
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-            border-bottom: 6px solid var(--accent); 
-        }
-        
-        .card-icon {
-            background-color: var(--primary); 
-            color: white;
-            padding: 30px 25px;
-            font-size: 3.5em;
-            transition: transform 0.4s, background-color 0.4s;
-        }
-        .facility-card:hover .card-icon {
-            background-color: var(--accent);
-            transform: scale(1.05);
-        }
-        .card-body {
-            padding: 25px;
-        }
-        .card-body h5 {
-            font-family: var(--font-heading); 
-            font-weight: 700;
-            color: var(--primary); 
-            transition: color 0.4s;
-        }
-        .facility-card:hover .card-body h5 {
-             color: var(--accent);
-        }
-        .card-category {
-            font-family: var(--font-body);
-            font-size: 0.9rem;
-            color: var(--secondary);
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            display: block;
-            margin-top: 10px;
-        }
+    /* Sub-page Hero */
+    .page-hero {
+      position: relative;
+      min-height: 390px;
+      padding: 8.5rem 0 4rem;
+      display: flex;
+      align-items: flex-end;
+      background: var(--teal-dark) url("GALERI%20PHOTO/GEDUNG%20FULL.png") center 40% / cover no-repeat;
+      color: var(--white);
+    }
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 30, 58, .88) 0%, rgba(12, 30, 58, .58) 60%, rgba(12, 30, 58, .65) 100%);
+    }
+    .page-hero .container { position: relative; }
+    .breadcrumb-nav { font-size: .9rem; margin-bottom: .75rem; color: #c8d6ea; }
+    .breadcrumb-nav a { color: var(--gold); text-decoration: none; }
+    .breadcrumb-nav a:hover { text-decoration: underline; }
+    .page-hero h1 { color: var(--white); font-weight: 700; font-size: clamp(2rem, 4.5vw, 2.9rem); margin-bottom: .6rem; }
+    .page-hero p { color: #e3ebf6; font-size: 1.12rem; max-width: 44rem; margin-bottom: 0; }
 
-        .section-divider {
-            margin: 70px 0 40px;
-            text-align: center;
-        }
-        .section-divider h2 {
-            font-size: clamp(1.8rem, 4vw, 3rem);
-            color: var(--primary);
-            position: relative;
-            display: inline-block;
-            padding: 5px 20px 10px;
-        }
-        .section-divider h2::after {
-            content: '';
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(to right, transparent, var(--accent), transparent);
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            border-radius: 2px;
-        }
+    /* Bagian & Judul Seksi */
+    .section { padding: 4.25rem 0; }
+    .section-tint { background: #f3f7fc; }
+    .section-title { color: var(--teal); font-weight: 700; font-size: clamp(1.55rem, 3vw, 2.05rem); margin-bottom: .35rem; }
+    .section-subtitle { max-width: 40rem; margin: 0 auto; }
 
-        .modal-content {
-            border-radius: 15px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
-        }
-        .modal-header {
-            background-color: var(--primary);
-            color: white;
-            border-top-left-radius: 15px;
-            border-top-right-radius: 15px;
-            border-bottom: none;
-        }
-        .modal-title {
-            font-family: var(--font-heading);
-            font-weight: 700;
-        }
-        .btn-close-white {
-            filter: invert(1);
-        }
-        .carousel-item img {
-            width: 100%;
-            height: auto;
-            max-height: 80vh; 
-            object-fit: contain; 
-            border-radius: 10px;
-        }
-    </style>
-</head>
-<body>
+    /* Kartu Fasilitas */
+    .facility-card-wrapper {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .55s ease-out var(--delay, 0s), transform .55s ease-out var(--delay, 0s);
+    }
+    .facility-card-wrapper.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .facility-card {
+      background: var(--white);
+      border-radius: 2px;
+      border-top: 3px solid var(--teal);
+      box-shadow: 0 3px 14px rgba(23, 57, 107, .06);
+      padding: 1.85rem 1.35rem;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-top-color .2s ease;
+    }
+    .facility-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(23, 57, 107, .12);
+      border-top-color: var(--gold);
+    }
+    .card-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--mist);
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      margin-bottom: 1.1rem;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .facility-card:hover .card-icon {
+      background: var(--teal-dark);
+      color: var(--gold);
+    }
+    .facility-card h5 {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: .55rem;
+    }
+    .facility-card p {
+      font-size: .95rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+    .card-category {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: #f3f7fc;
+      padding: .2rem .75rem;
+      border-radius: 2px;
+      margin-bottom: .5rem;
+    }
+    .facility-cta {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+    .facility-card:hover .facility-cta {
+      color: var(--teal);
+      text-decoration: underline;
+    }
 
-    <div class="top-bar py-2 d-none d-md-block">
-        <div class="container text-end font-monospace">
-            <small><i class="fas fa-phone me-2"></i>(0857) 7429 3159 &nbsp;|&nbsp; <i class="fas fa-envelope me-2"></i>smpn8citra@gmail.com</small>
-        </div>
-    </div>
+    /* Modal Galeri Foto */
+    .modal-content { border: 0; border-radius: 2px; overflow: hidden; }
+    .modal-header { background: var(--teal-dark); color: var(--white); }
+    .modal-title { color: var(--white); font-weight: 700; }
+    .carousel-item img {
+      width: 100%;
+      height: auto;
+      max-height: 78vh;
+      object-fit: contain;
+      background: var(--mist);
+    }
 
-    <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
+    /* Footer */
+    footer { background: #dcdcda; color: var(--ink); padding: 4rem 0 0; font-size: .98rem; }
+    footer h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.1rem; }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--teal); text-decoration: underline; }
+    footer .contact li { display: flex; gap: .7rem; }
+    footer .contact i { color: var(--teal-dark); width: 16px; margin-top: .3rem; }
+    footer .footer-logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+    footer .map-frame { width: 100%; height: 170px; border: 0; }
+    .footer-bottom { border-top: 1px solid rgba(0,0,0,.1); margin-top: 3rem; padding: 1.4rem 0; font-size: .9rem; color: var(--muted); position: relative; }
+    .to-top { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: var(--teal-dark); color: var(--white); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px #dcdcda; }
+    .to-top:hover { background: var(--teal); color: var(--white); text-decoration: none; }
+
+    .floating-wa { position: fixed; bottom: 20px; right: 20px; z-index: 1050; display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .floating-wa .wa-label { background: var(--white); color: var(--ink); font-size: .85rem; font-weight: 700; padding: .4rem .75rem; border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    .floating-wa .wa-btn { width: 54px; height: 54px; border-radius: 50%; background: #25a55a; color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+    .floating-wa:hover .wa-btn { background: #1d8a4a; }
+
+    @media (max-width: 991.98px) {
+      .site-nav { top: 0; position: absolute; }
+      .site-nav .navbar-collapse { background: var(--white); margin: .5rem -.75rem 0; padding: .5rem 1.25rem 1rem; max-height: 75vh; overflow-y: auto; }
+      .site-nav .nav-link { color: var(--ink) !important; padding: .6rem 0 !important; }
+      .site-nav .dropdown-menu { box-shadow: none; border-top: 0; background: var(--mist); }
+      .page-hero { padding-top: 7.5rem; min-height: 340px; }
+    }
+    @media (max-width: 575.98px) {
+      .floating-wa .wa-label { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .facility-card, .facility-card-wrapper, .site-nav, .card-icon { transition: none; }
+      .facility-card-wrapper { opacity: 1; transform: none; }
+    }
+  </style>
+ </head>
+ <body>
+  <a href="#konten" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white" style="z-index:2000">Langsung ke konten</a>
+
+  <div class="topbar d-none d-lg-block">
+   <div class="container wrap d-flex justify-content-between align-items-center" style="height:44px">
+    <span class="d-flex gap-4 align-items-center">
+     <span class="label">Info</span>
+     <a href="tel:+6285774293159"><i class="fas fa-phone me-2" aria-hidden="true"></i>(0857) 7429 3159</a>
+     <a href="mailto:smpn8citra@gmail.com"><i class="far fa-envelope me-2" aria-hidden="true"></i>smpn8citra@gmail.com</a>
+    </span>
+    <span class="social">
+     <a href="#" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+     <a href="#" class="ig" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+     <a href="https://www.youtube.com/@nedacitra" class="yt" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+    </span>
+   </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
    <div class="container-fluid px-3 px-xl-4">
     <a class="navbar-brand d-flex align-items-center gap-2 me-auto" href="index.html">
      <img src="https://i.imgur.com/mRmw86t.jpeg" alt="" width="46" height="46">
@@ -205,33 +251,33 @@
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka navigasi"><i class="fas fa-bars" aria-hidden="true"></i></button>
     <div class="collapse navbar-collapse" id="navbarNav">
      <ul class="navbar-nav ms-auto">
-      <li class="nav-item"><a class="nav-link active" aria-current="page" href="https://algian46-sudo.github.io/nedacitra/index.html">Beranda</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
       <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
        <ul class="dropdown-menu" aria-labelledby="profilDrop">
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/SejarahSekolah.html">Sejarah</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tujuan.html">Visi &amp; Misi</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/StrukturOrganigram.html">Struktur Organisasi</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/Profil Guru.html">Guru &amp; Staf</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/halloffame.html">Galeri Kepala Sekolah</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/organisasiosis.html">Galeri OSIS</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/direktorialumni.html">Direktori Alumni</a></li>
+        <li><a class="dropdown-item" href="SejarahSekolah.html">Sejarah</a></li>
+        <li><a class="dropdown-item" href="tujuan.html">Visi &amp; Misi</a></li>
+        <li><a class="dropdown-item" href="StrukturOrganigram.html">Struktur Organisasi</a></li>
+        <li><a class="dropdown-item" href="Profil Guru.html">Guru &amp; Staf</a></li>
+        <li><a class="dropdown-item" href="halloffame.html">Galeri Kepala Sekolah</a></li>
+        <li><a class="dropdown-item" href="organisasiosis.html">Galeri OSIS</a></li>
+        <li><a class="dropdown-item" href="direktorialumni.html">Direktori Alumni</a></li>
        </ul></li>
-      <li class="nav-item"><a class="nav-link" href="#berita-terbaru">Berita</a></li>
-      <li class="nav-item"><a class="nav-link" href="#Pojok_Karya">Literasi</a></li>
-      <li class="nav-item"><a class="nav-link" href="https://algian46-sudo.github.io/nedacitra/galerifasilitas.html">Fasilitas</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#berita-terbaru">Berita</a></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#Pojok_Karya">Literasi</a></li>
+      <li class="nav-item"><a class="nav-link active" aria-current="page" href="galerifasilitas.html">Fasilitas</a></li>
       <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="aktivitasDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Aktivitas</a>
        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="aktivitasDrop">
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/soalexcel.html">Soal Excel</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/memorycardexcel.html">Memory Card</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tebakfungsiexcel.html">Tebak Fungsi</a></li>
+        <li><a class="dropdown-item" href="soalexcel.html">Soal Excel</a></li>
+        <li><a class="dropdown-item" href="memorycardexcel.html">Memory Card</a></li>
+        <li><a class="dropdown-item" href="tebakfungsiexcel.html">Tebak Fungsi</a></li>
         <li><a class="dropdown-item" href="draganddrop.html">Drag &amp; Drop</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tts.html">Teka-Teki Silang</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/acaknama.html">Acak Nama</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/pilketos.html">E-Voting OSIS</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/apkguruwali.html">Jurnal Guru Wali</a></li>
+        <li><a class="dropdown-item" href="tts.html">Teka-Teki Silang</a></li>
+        <li><a class="dropdown-item" href="acaknama.html">Acak Nama</a></li>
+        <li><a class="dropdown-item" href="pilketos.html">E-Voting OSIS</a></li>
+        <li><a class="dropdown-item" href="apkguruwali.html">Jurnal Guru Wali</a></li>
         <li><hr class="dropdown-divider"></li>
         <li><a class="dropdown-item" href="https://algian46-sudo.github.io/TKA/portaltkasmp.html" target="_blank" rel="noopener noreferrer">Pembelajaran TKA</a></li>
-        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/nedacitra/tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
+        <li><a class="dropdown-item" href="tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
        </ul></li>
       <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="presensiDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Presensi</a>
        <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="presensiDrop">
@@ -242,383 +288,427 @@
    </div>
   </nav>
 
-    <header class="hero-galeri">
-        <div class="container">
-            <h1>Fasilitas Penunjang Pembelajaran</h1>
-            <p class="lead">Kami menyediakan lingkungan dan sarana terbaik untuk mendukung setiap aspek pertumbuhan dan kreativitas siswa.</p>
-        </div>
-    </header>
-
-    <main class="container">
-
-        <div class="section-divider">
-            <h2><i class="fas fa-building me-2" style="color: var(--primary);"></i> Fasilitas Umum di Sekolah</h2>
-        </div>
-
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
-            <!-- Ruang Kelas -->
-            <div class="col facility-card-wrapper" style="--delay: 0s;">
-                <div class="facility-card" data-facility-id="ruang_kelas">
-                    <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                    <div class="card-body">
-                        <h5>Ruang Kelas</h5>
-                        <p class="text-muted">Tempat utama kegiatan belajar mengajar berlangsung, dilengkapi meja, kursi, papan tulis, dan proyektor modern.</p>
-                        <span class="card-category">Fasilitas Utama</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Perpustakaan -->
-            <div class="col facility-card-wrapper" style="--delay: 0.1s;">
-                <div class="facility-card" data-facility-id="perpustakaan">
-                    <div class="card-icon"><i class="fas fa-book-open"></i></div>
-                    <div class="card-body">
-                        <h5>Perpustakaan</h5>
-                        <p class="text-muted">Menyediakan koleksi buku pelajaran, referensi, dan literatur umum untuk memperluas wawasan siswa.</p>
-                        <span class="card-category">Fasilitas Utama</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Laboratorium -->
-            <div class="col facility-card-wrapper" style="--delay: 0.2s;">
-                <div class="facility-card" data-facility-id="laboratorium">
-                    <div class="card-icon"><i class="fas fa-flask"></i></div>
-                    <div class="card-body">
-                        <h5>Laboratorium (IPA & Komputer)</h5>
-                        <p class="text-muted">Dilengkapi lab. IPA, komputer, dan bahasa untuk praktik langsung, eksperimen, dan penguasaan teknologi.</p>
-                        <span class="card-category">Fasilitas Khusus</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Lapangan Olahraga -->
-            <div class="col facility-card-wrapper" style="--delay: 0.3s;">
-                <div class="facility-card" data-facility-id="lapangan_olahraga">
-                    <div class="card-icon"><i class="fas fa-futbol"></i></div>
-                    <div class="card-body">
-                        <h5>Lapangan Olahraga</h5>
-                        <p class="text-muted">Area luas untuk kegiatan fisik seperti sepak bola, basket, voli, dan mendukung pembinaan atletik siswa.</p>
-                        <span class="card-category">Fasilitas Utama</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Kantin Sekolah -->
-            <div class="col facility-card-wrapper" style="--delay: 0.4s;">
-                <div class="facility-card" data-facility-id="kantin">
-                    <div class="card-icon"><i class="fas fa-utensils"></i></div>
-                    <div class="card-body">
-                        <h5>Kantin Sekolah</h5>
-                        <p class="text-muted">Menyediakan berbagai makanan dan minuman yang sehat, higienis, dan bergizi bagi siswa dan guru.</p>
-                        <span class="card-category">Fasilitas Pendukung</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Ruang UKS -->
-            <div class="col facility-card-wrapper" style="--delay: 0.5s;">
-                <div class="facility-card" data-facility-id="uks">
-                    <div class="card-icon"><i class="fas fa-medkit"></i></div>
-                    <div class="card-body">
-                        <h5>Ruang Kesehatan (UKS)</h5>
-                        <p class="text-muted">Tempat pertolongan pertama, dilengkapi tenaga medis dan obat-obatan dasar jika siswa sakit atau cedera.</p>
-                        <span class="card-category">Fasilitas Pendukung</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Ruang Guru dan Administrasi -->
-            <div class="col facility-card-wrapper" style="--delay: 0.6s;">
-                <div class="facility-card" data-facility-id="ruang_guru">
-                    <div class="card-icon"><i class="fas fa-users-cog"></i></div>
-                    <div class="card-body">
-                        <h5>Ruang Guru & Administrasi</h5>
-                        <p class="text-muted">Pusat manajemen dan operasional sekolah serta tempat kerja bagi para guru dan staf.</p>
-                        <span class="card-category">Fasilitas Pendukung</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Fasilitas Penunjang Kreativitas -->
-        <div class="section-divider">
-            <h2><i class="fas fa-lightbulb me-2" style="color: var(--primary);"></i> Fasilitas Kreativitas & Ekstrakurikuler</h2>
-        </div>
-        
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
-            <!-- Aula/Ruang Serbaguna -->
-            <div class="col facility-card-wrapper" style="--delay: 0s;">
-                <div class="facility-card" data-facility-id="aula">
-                    <div class="card-icon" style="background-color: var(--secondary);"><i class="fas fa-microphone-alt"></i></div>
-                    <div class="card-body">
-                        <h5>Aula / Ruang Serbaguna</h5>
-                        <p class="text-muted">Digunakan untuk acara sekolah, seminar, upacara, dan kegiatan seni berskala besar.</p>
-                        <span class="card-category">Kreativitas & Acara</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Studio Seni/Musik -->
-            <div class="col facility-card-wrapper" style="--delay: 0.1s;">
-                <div class="facility-card" data-facility-id="studio">
-                    <div class="card-icon" style="background-color: var(--secondary);"><i class="fas fa-paint-brush"></i></div>
-                    <div class="card-body">
-                        <h5>Studio Seni & Musik</h5>
-                        <p class="text-muted">Dilengkapi instrumen dan peralatan seni untuk mendukung kegiatan band, paduan suara, atau seni rupa.</p>
-                        <span class="card-category">Kreativitas & Ekstra</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Ruang OSIS/Ekstrakurikuler -->
-            <div class="col facility-card-wrapper" style="--delay: 0.2s;">
-                <div class="facility-card" data-facility-id="osis">
-                    <div class="card-icon" style="background-color: var(--secondary);"><i class="fas fa-handshake"></i></div>
-                    <div class="card-body">
-                        <h5>Ruang Organisasi Siswa</h5>
-                        <p class="text-muted">Tempat khusus bagi OSIS dan klub ekstrakurikuler untuk rapat, perencanaan, dan pengembangan kegiatan siswa.</p>
-                        <span class="card-category">Kepemimpinan Siswa</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Fasilitas Lingkungan -->
-        <div class="section-divider">
-            <h2><i class="fas fa-leaf me-2" style="color: var(--primary);"></i> Fasilitas Lingkungan & Kenyamanan</h2>
-        </div>
-
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mb-5">
-            <!-- Taman Sekolah -->
-            <div class="col facility-card-wrapper" style="--delay: 0s;">
-                <div class="facility-card" data-facility-id="taman">
-                    <div class="card-icon" style="background-color: var(--accent);"><i class="fas fa-tree"></i></div>
-                    <div class="card-body">
-                        <h5>Taman Sekolah</h5>
-                        <p class="text-muted">Menyediakan suasana hijau dan nyaman, berfungsi sebagai area relaksasi dan media pembelajaran lingkungan.</p>
-                        <span class="card-category">Kenyamanan</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Area Parkir -->
-            <div class="col facility-card-wrapper" style="--delay: 0.1s;">
-                <div class="facility-card" data-facility-id="parkir">
-                    <div class="card-icon" style="background-color: var(--accent);"><i class="fas fa-parking"></i></div>
-                    <div class="card-body">
-                        <h5>Area Parkir</h5>
-                        <p class="text-muted">Fasilitas parkir yang tertata dan aman untuk kendaraan guru, staf, dan siswa yang diizinkan.</p>
-                        <span class="card-category">Kenyamanan</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Toilet/Ruang Ganti -->
-            <div class="col facility-card-wrapper" style="--delay: 0.2s;">
-                <div class="facility-card" data-facility-id="toilet">
-                    <div class="card-icon" style="background-color: var(--accent);"><i class="fas fa-restroom"></i></div>
-                    <div class="card-body">
-                        <h5>Toilet & Ruang Ganti</h5>
-                        <p class="text-muted">Fasilitas dasar yang bersih, higienis, dan memadai, menjamin kenyamanan seluruh warga sekolah.</p>
-                        <span class="card-category">Kenyamanan</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
-    
-    <footer class="footer bg-light py-4 border-top">
-        <div class="container text-center text-muted">
-            &copy; 2025-2026 SMP NEGERI 8 CIKARANG UTARA. All Rights Reserved.
-        </div>
-    </footer>
-
-    <!-- Modal Galeri Foto Fasilitas -->
-    <div class="modal fade" id="facilityModal" tabindex="-1" aria-labelledby="facilityModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="facilityModalLabel">Galeri Foto Fasilitas</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-1">
-                    <div id="facilityCarousel" class="carousel slide" data-bs-ride="carousel">
-                        <div class="carousel-inner" id="carouselInner">
-                        </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#facilityCarousel" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#facilityCarousel" data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <main id="konten">
+   <header class="page-hero">
+    <div class="container wrap">
+     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="index.html">Beranda</a> <span class="mx-2">/</span> <span>Fasilitas</span> <span class="mx-2">/</span> <span>Galeri Fasilitas</span>
+     </nav>
+     <h1>Fasilitas Penunjang Pembelajaran</h1>
+     <p>Sarana dan lingkungan belajar yang disediakan untuk mendukung proses akademik, kreativitas, dan kenyamanan warga sekolah.</p>
     </div>
+   </header>
 
+   <!-- Fasilitas Umum -->
+   <section class="section section-tint" aria-labelledby="fasilitas-umum-title">
+    <div class="container wrap">
+     <div class="text-center mb-5">
+      <h2 id="fasilitas-umum-title" class="section-title">Fasilitas Umum di Sekolah</h2>
+      <p class="section-subtitle mb-0">Klik kartu fasilitas untuk melihat galeri foto sarana yang tersedia.</p>
+     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        const facilityData = {
-            ruang_kelas: {
-                name: "Ruang Kelas",
-                images: [
-                    "https://i.imgur.com/xwOe8Ua.png",
-                    "https://placehold.co/1200x800/00bcd4/000000?text=Ruang+Kelas+2+(Nyaman)",
-                    "https://placehold.co/1200x800/ff9800/000000?text=Ruang+Kelas+3+(Modern)",
-                ]
-            },
-            perpustakaan: {
-                name: "Perpustakaan",
-                images: [
-                    "https://i.imgur.com/k2ZFtyp.png",
-                    "https://placehold.co/1200x800/8BC34A/000000?text=Koleksi+Buku",
-                ]
-            },
-            laboratorium: {
-                name: "Laboratorium (IPA & Komputer)",
-                images: [
-                    "https://i.imgur.com/5IouDps.png",
-                    "https://i.imgur.com/JQ9IzDF.png",
-                    "https://placehold.co/1200x800/E91E63/ffffff?text=Lab+Bahasa",
-                ]
-            },
-            lapangan_olahraga: {
-                name: "Lapangan Olahraga",
-                images: [
-                    "https://i.imgur.com/VcRtuJa.png",
-                    "https://placehold.co/1200x800/2196F3/ffffff?text=Lapangan+Futsal",
-                ]
-            },
-            kantin: {
-                name: "Kantin Sekolah",
-                images: [
-                    "https://i.imgur.com/ixiXIsW.png",
-                    "https://placehold.co/1200x800/FFEB3B/000000?text=Area+Makan",
-                ]
-            },
-            uks: {
-                name: "Ruang Kesehatan (UKS)",
-                images: [
-                    "https://i.imgur.com/HKaUSbN.png",
-                ]
-            },
-            ruang_guru: {
-                name: "Ruang Guru & Administrasi",
-                images: [
-                    "https://i.imgur.com/saVuWzM.png",
-                    "https://placehold.co/1200x800/673AB7/ffffff?text=Ruang+Administrasi",
-                ]
-            },
-            aula: {
-                name: "Aula / Ruang Serbaguna",
-                images: [
-                    "https://i.imgur.com/dCiiMbI.png",
-                ]
-            },
-            studio: {
-                name: "Studio Seni & Musik",
-                images: [
-                    "https://i.imgur.com/rssGrDC.png",
-                    "https://placehold.co/1200x800/4CAF50/ffffff?text=Studio+Seni",
-                ]
-            },
-            osis: {
-                name: "Ruang Organisasi Siswa",
-                images: [
-                    "https://i.imgur.com/bi8xyFq.png",
-                ]
-            },
-            taman: {
-                name: "Taman Sekolah",
-                images: [
-                    "https://i.imgur.com/Y3BQoQr.png",
-                    "https://placehold.co/1200x800/CDDC39/000000?text=Area+Hijau",
-                ]
-            },
-            parkir: {
-                name: "Area Parkir",
-                images: [
-                    "https://i.imgur.com/0DxGk6V.png",
-                ]
-            },
-            toilet: {
-                name: "Toilet & Ruang Ganti",
-                images: [
-                    "https://i.imgur.com/Gz62WzF.png",
-                ]
-            },
-        };
+     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <!-- Ruang Kelas -->
+      <div class="col facility-card-wrapper" style="--delay: 0s;">
+       <div class="facility-card" data-facility-id="ruang_kelas">
+        <div class="card-icon"><i class="fas fa-chalkboard-user" aria-hidden="true"></i></div>
+        <h5>Ruang Kelas</h5>
+        <p>Tempat utama kegiatan belajar mengajar berlangsung, dilengkapi meja, kursi, papan tulis, dan sarana pembelajaran.</p>
+        <span class="card-category">Fasilitas Utama</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const facilityCards = document.querySelectorAll('.facility-card');
-            const modalTitle = document.getElementById('facilityModalLabel');
-            const carouselInner = document.getElementById('carouselInner');
-            const facilityModal = new bootstrap.Modal(document.getElementById('facilityModal'));
+      <!-- Perpustakaan -->
+      <div class="col facility-card-wrapper" style="--delay: 0.06s;">
+       <div class="facility-card" data-facility-id="perpustakaan">
+        <div class="card-icon"><i class="fas fa-book-open" aria-hidden="true"></i></div>
+        <h5>Perpustakaan</h5>
+        <p>Menyediakan koleksi buku pelajaran, referensi, dan literatur umum untuk memperluas wawasan dan budaya baca siswa.</p>
+        <span class="card-category">Fasilitas Utama</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
 
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1 
-            };
+      <!-- Laboratorium -->
+      <div class="col facility-card-wrapper" style="--delay: 0.12s;">
+       <div class="facility-card" data-facility-id="laboratorium">
+        <div class="card-icon"><i class="fas fa-flask" aria-hidden="true"></i></div>
+        <h5>Laboratorium (IPA &amp; Komputer)</h5>
+        <p>Sarana praktik langsung, eksperimen ilmiah, dan penguasaan teknologi informasi bagi peserta didik.</p>
+        <span class="card-category">Fasilitas Khusus</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    } else {
-                        entry.target.classList.remove('visible'); 
-                    }
-                });
-            }, observerOptions);
-            document.querySelectorAll('.facility-card-wrapper').forEach((el, index) => {
-                el.style.setProperty('--delay', `${index * 0.1}s`); 
-                observer.observe(el);
-            });
-            facilityCards.forEach(card => {
-                card.addEventListener('click', function() {
-                    const facilityId = this.getAttribute('data-facility-id');
-                    const data = facilityData[facilityId];
+      <!-- Lapangan Olahraga -->
+      <div class="col facility-card-wrapper" style="--delay: 0.18s;">
+       <div class="facility-card" data-facility-id="lapangan_olahraga">
+        <div class="card-icon"><i class="fas fa-futbol" aria-hidden="true"></i></div>
+        <h5>Lapangan Olahraga</h5>
+        <p>Area aktivitas fisik, pembelajaran PJOK, serta pembinaan olahraga dan kebugaran jasmani siswa.</p>
+        <span class="card-category">Fasilitas Utama</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
 
-                    if (data && data.images.length > 0) {
-                        modalTitle.textContent = 'Galeri Foto: ' + data.name;
-                        carouselInner.innerHTML = ''; 
+      <!-- Kantin Sekolah -->
+      <div class="col facility-card-wrapper" style="--delay: 0.24s;">
+       <div class="facility-card" data-facility-id="kantin">
+        <div class="card-icon"><i class="fas fa-utensils" aria-hidden="true"></i></div>
+        <h5>Kantin Sekolah</h5>
+        <p>Menyediakan pilihan makanan dan minuman yang bersih dan sehat bagi siswa, guru, serta tenaga kependidikan.</p>
+        <span class="card-category">Fasilitas Pendukung</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
 
-                        data.images.forEach((url, index) => {
-                            const carouselItem = document.createElement('div');
-                            carouselItem.classList.add('carousel-item');
-                            if (index === 0) {
-                                carouselItem.classList.add('active');
-                            }
+      <!-- Ruang UKS -->
+      <div class="col facility-card-wrapper" style="--delay: 0.3s;">
+       <div class="facility-card" data-facility-id="uks">
+        <div class="card-icon"><i class="fas fa-kit-medical" aria-hidden="true"></i></div>
+        <h5>Ruang Kesehatan (UKS)</h5>
+        <p>Ruang penanganan awal dan pertolongan pertama saat siswa membutuhkan istirahat atau layanan kesehatan dasar.</p>
+        <span class="card-category">Fasilitas Pendukung</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
 
-                            carouselItem.innerHTML = `
-                                <img src="${url}" class="d-block w-100" alt="${data.name} Foto ${index + 1}" 
-                                    onerror="this.onerror=null; this.src='https://placehold.co/1200x800/CCCCCC/000000?text=Gambar+Tidak+Tersedia';">
-                            `;
-                            carouselInner.appendChild(carouselItem);
-                        });
-                        facilityModal.show();
-                    } else {
-                        const cardName = this.querySelector('h5').textContent;
-                        console.warn(`Tidak ada data gambar untuk ${cardName}.`);
-                        const modalMessage = document.createElement('div');
-                        modalMessage.className = 'p-3 bg-warning text-dark rounded-lg position-fixed top-50 start-50 translate-middle shadow-lg z-30';
-                        modalMessage.style.zIndex = 1050;
-                        modalMessage.textContent = `Maaf, galeri foto untuk ${cardName} saat ini belum tersedia.`;
-                        document.body.appendChild(modalMessage);
-                        setTimeout(() => modalMessage.remove(), 3000);
-                    }
-                });
-            });
+      <!-- Ruang Guru dan Administrasi -->
+      <div class="col facility-card-wrapper" style="--delay: 0.36s;">
+       <div class="facility-card" data-facility-id="ruang_guru">
+        <div class="card-icon"><i class="fas fa-users-gear" aria-hidden="true"></i></div>
+        <h5>Ruang Guru &amp; Administrasi</h5>
+        <p>Pusat koordinasi akademik, layanan administrasi sekolah, serta ruang kerja dewan guru dan staf.</p>
+        <span class="card-category">Fasilitas Pendukung</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <!-- Fasilitas Kreativitas & Ekstrakurikuler -->
+   <section class="section" aria-labelledby="fasilitas-kreativitas-title">
+    <div class="container wrap">
+     <div class="text-center mb-5">
+      <h2 id="fasilitas-kreativitas-title" class="section-title">Fasilitas Kreativitas &amp; Ekstrakurikuler</h2>
+      <p class="section-subtitle mb-0">Ruang pengembangan bakat, seni, kepemimpinan, dan kegiatan kesiswaan.</p>
+     </div>
+
+     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <!-- Aula/Ruang Serbaguna -->
+      <div class="col facility-card-wrapper" style="--delay: 0s;">
+       <div class="facility-card" data-facility-id="aula">
+        <div class="card-icon"><i class="fas fa-microphone-lines" aria-hidden="true"></i></div>
+        <h5>Aula / Ruang Serbaguna</h5>
+        <p>Digunakan untuk kegiatan pertemuan, pentas seni, seminar, dan agenda resmi sekolah.</p>
+        <span class="card-category">Kreativitas &amp; Acara</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
+
+      <!-- Studio Seni/Musik -->
+      <div class="col facility-card-wrapper" style="--delay: 0.08s;">
+       <div class="facility-card" data-facility-id="studio">
+        <div class="card-icon"><i class="fas fa-paintbrush" aria-hidden="true"></i></div>
+        <h5>Studio Seni &amp; Musik</h5>
+        <p>Mendukung latihan seni rupa, musik, dan ekspresi kreatif peserta didik di luar jam pelajaran reguler.</p>
+        <span class="card-category">Kreativitas &amp; Ekstra</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
+
+      <!-- Ruang OSIS/Ekstrakurikuler -->
+      <div class="col facility-card-wrapper" style="--delay: 0.16s;">
+       <div class="facility-card" data-facility-id="osis">
+        <div class="card-icon"><i class="fas fa-handshake" aria-hidden="true"></i></div>
+        <h5>Ruang Organisasi Siswa</h5>
+        <p>Tempat berdiskusi, merancang program kerja, dan mengelola kegiatan OSIS serta ekstrakurikuler.</p>
+        <span class="card-category">Kepemimpinan Siswa</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <!-- Fasilitas Lingkungan & Kenyamanan -->
+   <section class="section section-tint" aria-labelledby="fasilitas-lingkungan-title">
+    <div class="container wrap">
+     <div class="text-center mb-5">
+      <h2 id="fasilitas-lingkungan-title" class="section-title">Fasilitas Lingkungan &amp; Kenyamanan</h2>
+      <p class="section-subtitle mb-0">Penataan lingkungan sekolah yang asri, tertib, dan nyaman bagi seluruh warga sekolah.</p>
+     </div>
+
+     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+      <!-- Taman Sekolah -->
+      <div class="col facility-card-wrapper" style="--delay: 0s;">
+       <div class="facility-card" data-facility-id="taman">
+        <div class="card-icon"><i class="fas fa-tree" aria-hidden="true"></i></div>
+        <h5>Taman Sekolah</h5>
+        <p>Area penghijauan yang menghadirkan suasana sejuk serta mendukung pembelajaran berbasis lingkungan.</p>
+        <span class="card-category">Kenyamanan</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
+
+      <!-- Area Parkir -->
+      <div class="col facility-card-wrapper" style="--delay: 0.08s;">
+       <div class="facility-card" data-facility-id="parkir">
+        <div class="card-icon"><i class="fas fa-square-parking" aria-hidden="true"></i></div>
+        <h5>Area Parkir</h5>
+        <p>Ruang parkir yang tertata untuk mendukung kelancaran dan keamanan keluar-masuk kendaraan di lingkungan sekolah.</p>
+        <span class="card-category">Kenyamanan</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
+
+      <!-- Toilet/Ruang Ganti -->
+      <div class="col facility-card-wrapper" style="--delay: 0.16s;">
+       <div class="facility-card" data-facility-id="toilet">
+        <div class="card-icon"><i class="fas fa-restroom" aria-hidden="true"></i></div>
+        <h5>Toilet &amp; Ruang Ganti</h5>
+        <p>Fasilitas sanitasi dan ruang ganti yang dijaga kebersihannya untuk kenyamanan seluruh warga sekolah.</p>
+        <span class="card-category">Kenyamanan</span>
+        <span class="facility-cta">Lihat galeri foto <i class="fas fa-angle-right ms-1" aria-hidden="true"></i></span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+
+  <!-- Modal Galeri Foto Fasilitas -->
+  <div class="modal fade" id="facilityModal" tabindex="-1" aria-labelledby="facilityModalLabel" aria-hidden="true">
+   <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+     <div class="modal-header">
+      <h2 class="modal-title h5 m-0" id="facilityModalLabel">Galeri Foto Fasilitas</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+     </div>
+     <div class="modal-body p-2 p-md-3" style="background:var(--mist)">
+      <div id="facilityCarousel" class="carousel slide" data-bs-ride="carousel">
+       <div class="carousel-inner" id="carouselInner"></div>
+       <button class="carousel-control-prev" type="button" data-bs-target="#facilityCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Sebelumnya</span>
+       </button>
+       <button class="carousel-control-next" type="button" data-bs-target="#facilityCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Berikutnya</span>
+       </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <footer>
+   <div class="container wrap">
+    <div class="row g-4 g-lg-5">
+     <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+       <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo SMP Negeri 8 Cikarang Utara" class="footer-logo" loading="lazy">
+       <p class="m-0 lh-sm" style="font-family:Philosopher,serif;font-weight:700;font-size:1.15rem">SMP Negeri 8<br>Cikarang Utara</p>
+      </div>
+      <ul class="list-unstyled contact d-flex flex-column gap-2 m-0">
+       <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Cikarang Utara, Kab. Bekasi, Jawa Barat</span></li>
+       <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+6285774293159">(0857) 7429 3159</a></li>
+       <li><i class="far fa-envelope" aria-hidden="true"></i><a href="mailto:smpn8citra@gmail.com">smpn8citra@gmail.com</a></li>
+       <li><i class="fab fa-youtube" aria-hidden="true"></i><a href="https://www.youtube.com/@nedacitra" target="_blank" rel="noopener noreferrer">@nedacitra</a></li>
+      </ul>
+      <a href="https://algian46-sudo.github.io/soalujian/absen_manual.html" target="_blank" rel="noopener noreferrer" aria-label="Absen manual" class="small opacity-50">-</a>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Sekolah</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="SejarahSekolah.html">Sejarah</a></li>
+       <li><a href="tujuan.html">Visi &amp; Misi</a></li>
+       <li><a href="Profil Guru.html">Guru &amp; Staf</a></li>
+       <li><a href="direktorialumni.html">Alumni</a></li>
+      </ul>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Tautan</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="index.html">Beranda</a></li>
+       <li><a href="semua_berita.html">Berita</a></li>
+       <li><a href="#">PPDB Online</a></li>
+       <li><a href="rekapabsen.html">Rekap Absensi</a></li>
+      </ul>
+     </div>
+     <div class="col-md-6 col-lg-4">
+      <h2>Lokasi</h2>
+      <iframe class="map-frame" title="Peta lokasi sekolah" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.85810573533675!2d107.13409709483001!3d-6.299206642136949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699ac578d8417f%3A0x8fee848803899c4f!2sSD%20Negeri%20Wangun%20Harja%2003!5e0!3m2!1sid!2sid!4v1766307027047!5m2!1sid!2sid" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     </div>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <a href="#konten" class="to-top" aria-label="Kembali ke atas"><i class="fas fa-angle-up" aria-hidden="true"></i></a>
+    <div class="container wrap"><p class="m-0">&copy; 2025&ndash;2026 SMP Negeri 8 Cikarang Utara</p></div>
+   </div>
+  </footer>
+
+  <a href="https://wa.me/6285774293159?text=Halo%20Admin,%20saya%20ingin%20bertanya" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Hubungi kami melalui WhatsApp">
+   <span class="wa-label">Hubungi Kami</span><span class="wa-btn"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const siteNav = document.getElementById("siteNav");
+    function updateNav() { siteNav.classList.toggle("scrolled", window.scrollY > 60); }
+    window.addEventListener("scroll", updateNav, { passive: true });
+    document.getElementById("navbarNav").addEventListener("show.bs.collapse", () => siteNav.classList.add("scrolled"));
+    document.getElementById("navbarNav").addEventListener("hidden.bs.collapse", updateNav);
+    updateNav();
+
+    const facilityData = {
+      ruang_kelas: {
+        name: "Ruang Kelas",
+        images: [
+          "https://i.imgur.com/xwOe8Ua.png",
+          "https://placehold.co/1200x800/00bcd4/000000?text=Ruang+Kelas+2+(Nyaman)",
+          "https://placehold.co/1200x800/ff9800/000000?text=Ruang+Kelas+3+(Modern)"
+        ]
+      },
+      perpustakaan: {
+        name: "Perpustakaan",
+        images: [
+          "https://i.imgur.com/k2ZFtyp.png",
+          "https://placehold.co/1200x800/8BC34A/000000?text=Koleksi+Buku"
+        ]
+      },
+      laboratorium: {
+        name: "Laboratorium (IPA & Komputer)",
+        images: [
+          "https://i.imgur.com/5IouDps.png",
+          "https://i.imgur.com/JQ9IzDF.png",
+          "https://placehold.co/1200x800/E91E63/ffffff?text=Lab+Bahasa"
+        ]
+      },
+      lapangan_olahraga: {
+        name: "Lapangan Olahraga",
+        images: [
+          "https://i.imgur.com/VcRtuJa.png",
+          "https://placehold.co/1200x800/2196F3/ffffff?text=Lapangan+Futsal"
+        ]
+      },
+      kantin: {
+        name: "Kantin Sekolah",
+        images: [
+          "https://i.imgur.com/ixiXIsW.png",
+          "https://placehold.co/1200x800/FFEB3B/000000?text=Area+Makan"
+        ]
+      },
+      uks: {
+        name: "Ruang Kesehatan (UKS)",
+        images: [
+          "https://i.imgur.com/HKaUSbN.png"
+        ]
+      },
+      ruang_guru: {
+        name: "Ruang Guru & Administrasi",
+        images: [
+          "https://i.imgur.com/saVuWzM.png",
+          "https://placehold.co/1200x800/673AB7/ffffff?text=Ruang+Administrasi"
+        ]
+      },
+      aula: {
+        name: "Aula / Ruang Serbaguna",
+        images: [
+          "https://i.imgur.com/dCiiMbI.png"
+        ]
+      },
+      studio: {
+        name: "Studio Seni & Musik",
+        images: [
+          "https://i.imgur.com/rssGrDC.png",
+          "https://placehold.co/1200x800/4CAF50/ffffff?text=Studio+Seni"
+        ]
+      },
+      osis: {
+        name: "Ruang Organisasi Siswa",
+        images: [
+          "https://i.imgur.com/bi8xyFq.png"
+        ]
+      },
+      taman: {
+        name: "Taman Sekolah",
+        images: [
+          "https://i.imgur.com/Y3BQoQr.png",
+          "https://placehold.co/1200x800/CDDC39/000000?text=Area+Hijau"
+        ]
+      },
+      parkir: {
+        name: "Area Parkir",
+        images: [
+          "https://i.imgur.com/0DxGk6V.png"
+        ]
+      },
+      toilet: {
+        name: "Toilet & Ruang Ganti",
+        images: [
+          "https://i.imgur.com/Gz62WzF.png"
+        ]
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const facilityCards = document.querySelectorAll(".facility-card");
+      const modalTitle = document.getElementById("facilityModalLabel");
+      const carouselInner = document.getElementById("carouselInner");
+      const facilityModal = new bootstrap.Modal(document.getElementById("facilityModal"));
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          } else {
+            entry.target.classList.remove("visible");
+          }
         });
-    </script>
-</body>
+      }, { root: null, rootMargin: "0px", threshold: 0.1 });
+
+      document.querySelectorAll(".facility-card-wrapper").forEach((el, index) => {
+        el.style.setProperty("--delay", `${(index % 3) * 0.08}s`);
+        observer.observe(el);
+      });
+
+      facilityCards.forEach((card) => {
+        card.addEventListener("click", function () {
+          const facilityId = this.getAttribute("data-facility-id");
+          const data = facilityData[facilityId];
+
+          if (data && Array.isArray(data.images) && data.images.length > 0) {
+            modalTitle.textContent = "Galeri Foto: " + data.name;
+            carouselInner.innerHTML = "";
+
+            data.images.forEach((url, index) => {
+              const carouselItem = document.createElement("div");
+              carouselItem.classList.add("carousel-item");
+              if (index === 0) carouselItem.classList.add("active");
+
+              carouselItem.innerHTML = `
+                <img src="${url}" class="d-block w-100" alt="${data.name} Foto ${index + 1}"
+                     onerror="this.onerror=null; this.src='https://placehold.co/1200x800/CCCCCC/000000?text=Gambar+Tidak+Tersedia';">
+              `;
+              carouselInner.appendChild(carouselItem);
+            });
+
+            facilityModal.show();
+          } else {
+            const cardName = this.querySelector("h5")?.textContent || "Fasilitas";
+            const alertBox = document.createElement("div");
+            alertBox.className = "alert alert-warning position-fixed top-50 start-50 translate-middle shadow-lg";
+            alertBox.style.zIndex = "1080";
+            alertBox.textContent = `Maaf, galeri foto untuk ${cardName} saat ini belum tersedia.`;
+            document.body.appendChild(alertBox);
+            setTimeout(() => alertBox.remove(), 3000);
+          }
+        });
+      });
+    });
+  </script>
+ </body>
 </html>
-
-
-
-

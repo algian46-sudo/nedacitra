@@ -1,392 +1,584 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arsip Karya Siswa - SMP NEGERI 8 CIKARANG UTARA</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
-    
-    <style>
-        :root {
-            --primary-color: #004aad;
-            --secondary-color: #007bff;
-            --light-bg: #f3f6fb;
-        }
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsip Karya Siswa — SMP Negeri 8 Cikarang Utara</title>
+  <meta name="description" content="Galeri dan arsip hasil karya kreatif serta inovatif siswa SMP Negeri 8 Cikarang Utara, Kabupaten Bekasi.">
+  <meta name="theme-color" content="#17396b">
+  <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal-dark: #17396b;
+      --teal: #1c5aa6;
+      --gold: #e2a523;
+      --mist: #f2f1ef;
+      --white: #ffffff;
+      --ink: #2b3434;
+      --muted: #5b6667;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Alegreya Sans", system-ui, sans-serif;
+      color: var(--muted);
+      background: var(--white);
+      font-size: 1.06rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, .brand-name, .site-nav .nav-link, .btn-kategori, .btn-navy {
+      font-family: "Philosopher", Georgia, serif;
+    }
+    h1, h2, h3, h4, h5 { color: var(--ink); }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    :focus-visible { outline: 3px solid var(--gold) !important; outline-offset: 2px; }
+    .wrap { max-width: 1160px; }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--light-bg);
-            color: #333;
-        }
-        .navbar {
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            background: rgba(255, 255, 255, 0.95) !important;
-            backdrop-filter: blur(5px);
-        }
-        .navbar-brand {
-            font-weight: 700 !important;
-            color: var(--primary-color) !important;
-        }
-        .hero-section {
-            background: linear-gradient(rgba(0, 74, 173, 0.7), rgba(0, 188, 212, 0.7)), url('https://i.imgur.com/c1n4bWr.png') no-repeat center center/cover;
-            color: white;
-            padding: 80px 0;
-            margin-bottom: 50px !important;
-            box-shadow: 0 10px 20px rgba(0, 74, 173, 0.3);
-        }
-        .hero-section h1 {
-            color: white !important;
-            font-size: 3rem;
-        }
-        /* Kategori Tabs Styling */
-        #category-tabs .btn-kategori {
-            font-weight: 600;
-            border-radius: 50px;
-            margin: 5px;
-            transition: all 0.3s ease;
-            color: #555;
-            background-color: #e9ecef;
-            border: none;
-        }
-        #category-tabs .btn-kategori.active {
-            background-color: var(--primary-color);
-            color: white;
-            box-shadow: 0 4px 10px rgba(0, 74, 173, 0.3);
-        }
-        /* Card Styling */
-        .karya-card {
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-            margin-bottom: 30px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .karya-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
-        }
-        .karya-card img {
-            width: 100%;
-            height: 200px; 
-            object-fit: cover;
-            border-top-left-radius: 15px;
-            border-top-right-radius: 15px;
-        }
-        .karya-card-content {
-            padding: 20px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .karya-card h5 {
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: -webkit-box;
-            -webkit-line-clamp: 2; 
-            -webkit-box-orient: vertical;
-        }
-        .karya-card p {
-            font-size: 0.9rem;
-            color: #666;
-            flex-grow: 1;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: -webkit-box;
-            -webkit-line-clamp: 3; 
-            -webkit-box-orient: vertical;
-        }
-        .karya-card .tag {
-            display: inline-block;
-            background: #e0f7fa; 
-            color: #00bcd4;
-            font-size: 11px;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-        /* Detail View Styling */
-        #detail-view .detail-content-box {
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        #detail-view .detail-img {
-            max-height: 500px;
-            width: 100%;
-            object-fit: contain; 
-            border-radius: 10px;
-        }
-        #detail-view .detail-text {
-            white-space: pre-wrap; 
-            line-height: 1.8;
-            font-size: 1.1rem;
-            color: #444;
-        }
-    </style>
-</head>
-<body>
+    /* Bar atas */
+    .topbar { background: var(--teal-dark); color: #c8d6ea; font-size: .88rem; }
+    .topbar a { color: #c8d6ea; text-decoration: none; }
+    .topbar a:hover { color: var(--white); }
+    .topbar .label { color: var(--white); font-weight: 700; }
+    .social { display: flex; gap: .45rem; }
+    .social a { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; color: var(--white); }
+    .social .fb { background: #3b5998; }
+    .social .ig { background: #c13584; }
+    .social .yt { background: #cd201f; }
+    .social a:hover { opacity: .85; color: var(--white); }
 
-    <nav class="navbar navbar-expand-lg sticky-top">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">
-                <i class="fas fa-school me-2"></i> SMPN 8 CIKARANG UTARA
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+    /* Navigasi */
+    .site-nav { position: absolute; top: 44px; left: 0; right: 0; z-index: 1030; background: linear-gradient(to bottom, rgba(12, 30, 58, .65), rgba(12, 30, 58, 0)); transition: background .25s, box-shadow .25s; }
+    .site-nav.scrolled { position: fixed; top: 0; background: var(--white); box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+    .site-nav .navbar-brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+    .brand-name { font-weight: 700; font-size: 1.05rem; line-height: 1.1; color: var(--white); }
+    .brand-sub { font-size: .8rem; color: rgba(255,255,255,.85); }
+    .site-nav.scrolled .brand-name { color: var(--teal); }
+    .site-nav.scrolled .brand-sub { color: var(--muted); }
+    .site-nav .nav-link { color: var(--white) !important; font-size: 1rem; padding: 1.5rem .8rem !important; }
+    .site-nav .nav-link:hover, .site-nav .nav-link.show, .site-nav .nav-link.active { color: var(--gold) !important; }
+    .site-nav.scrolled .nav-link { color: var(--ink) !important; }
+    .site-nav.scrolled .nav-link:hover, .site-nav.scrolled .nav-link.active { color: var(--gold) !important; }
+    .site-nav .dropdown-menu { border: 0; border-top: 3px solid var(--gold); border-radius: 0; padding: .4rem 0; margin-top: 0; box-shadow: 0 10px 24px rgba(0,0,0,.12); min-width: 220px; }
+    .site-nav .dropdown-item { font-size: .95rem; padding: .5rem 1.1rem; color: var(--ink); }
+    .site-nav .dropdown-item:hover, .site-nav .dropdown-item.active { background: var(--mist); color: var(--teal); font-weight: 700; }
+    .site-nav .navbar-toggler { color: var(--white); font-size: 1.4rem; }
+    .site-nav.scrolled .navbar-toggler { color: var(--teal); }
+
+    /* Sub-page Hero */
+    .page-hero {
+      position: relative;
+      min-height: 390px;
+      padding: 8.5rem 0 4rem;
+      display: flex;
+      align-items: flex-end;
+      background: var(--teal-dark) url("GALERI%20PHOTO/GEDUNG%20FULL.png") center 40% / cover no-repeat;
+      color: var(--white);
+    }
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 30, 58, .88) 0%, rgba(12, 30, 58, .58) 60%, rgba(12, 30, 58, .65) 100%);
+    }
+    .page-hero .container { position: relative; }
+    .breadcrumb-nav { font-size: .9rem; margin-bottom: .75rem; color: #c8d6ea; }
+    .breadcrumb-nav a { color: var(--gold); text-decoration: none; }
+    .breadcrumb-nav a:hover { text-decoration: underline; }
+    .page-hero h1 { color: var(--white); font-weight: 700; font-size: clamp(2rem, 4.5vw, 2.9rem); margin-bottom: .6rem; }
+    .page-hero p { color: #e3ebf6; font-size: 1.12rem; max-width: 44rem; margin-bottom: 0; }
+
+    /* Tombol */
+    .btn-navy {
+      background: var(--teal-dark);
+      color: var(--white);
+      border: 0;
+      border-radius: 2px;
+      font-weight: 700;
+      padding: .5rem 1.05rem;
+      font-size: .9rem;
+    }
+    .btn-navy:hover { background: var(--teal); color: var(--white); }
+
+    /* Bagian Umum */
+    .section { padding: 4.5rem 0; }
+    .section-tint { background: #f3f7fc; }
+    .section-title { color: var(--teal); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: .25rem; }
+
+    /* Kategori Tabs */
+    #category-tabs .btn-kategori {
+      font-weight: 700;
+      border-radius: 2px;
+      margin: .25rem;
+      padding: .5rem 1.15rem;
+      transition: all .2s ease;
+      color: var(--teal-dark);
+      background-color: var(--white);
+      border: 1px solid rgba(23, 57, 107, .22);
+      font-size: .92rem;
+    }
+    #category-tabs .btn-kategori:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    #category-tabs .btn-kategori.active {
+      background-color: var(--teal-dark);
+      color: var(--gold);
+      border-color: var(--teal-dark);
+    }
+
+    /* Kartu Karya */
+    .karya-card {
+      background: var(--white);
+      border-radius: 2px;
+      border-top: 3px solid var(--teal);
+      box-shadow: 0 3px 14px rgba(23, 57, 107, .06);
+      margin-bottom: 1.5rem;
+      transition: transform .2s ease, box-shadow .2s ease, border-top-color .2s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .karya-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(23, 57, 107, .12);
+      border-top-color: var(--gold);
+    }
+    .karya-card img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      background: var(--mist);
+      display: block;
+    }
+    .karya-card-content {
+      padding: 1.35rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .karya-card h5 {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .55rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .karya-card p {
+      font-size: .95rem;
+      color: var(--muted);
+      flex-grow: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+    .karya-card .tag {
+      display: inline-block;
+      background: var(--mist);
+      color: var(--teal-dark);
+      font-size: .78rem;
+      padding: .2rem .6rem;
+      border-radius: 2px;
+      font-weight: 700;
+      margin-bottom: .5rem;
+      align-self: flex-start;
+    }
+    .metadata {
+      color: var(--teal);
+      font-weight: 700;
+      font-size: .85rem;
+    }
+
+    /* Detail View */
+    #detail-view .detail-content-box {
+      background: var(--white);
+      border-radius: 2px;
+      border-top: 4px solid var(--gold);
+      padding: 2.25rem;
+      box-shadow: 0 3px 14px rgba(23, 57, 107, .08);
+    }
+    #detail-view .detail-img {
+      max-height: 500px;
+      width: 100%;
+      object-fit: contain;
+      border-radius: 2px;
+      background: var(--mist);
+    }
+    #detail-view .detail-text {
+      white-space: pre-wrap;
+      line-height: 1.85;
+      font-size: 1.06rem;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer { background: #dcdcda; color: var(--ink); padding: 4rem 0 0; font-size: .98rem; }
+    footer h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.1rem; }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { color: var(--teal); text-decoration: underline; }
+    footer .contact li { display: flex; gap: .7rem; }
+    footer .contact i { color: var(--teal-dark); width: 16px; margin-top: .3rem; }
+    footer .footer-logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+    footer .map-frame { width: 100%; height: 170px; border: 0; }
+    .footer-bottom { border-top: 1px solid rgba(0,0,0,.1); margin-top: 3rem; padding: 1.4rem 0; font-size: .9rem; color: var(--muted); position: relative; }
+    .to-top { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 54px; height: 54px; border-radius: 50%; background: var(--teal-dark); color: var(--white); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px #dcdcda; }
+    .to-top:hover { background: var(--teal); color: var(--white); text-decoration: none; }
+
+    .floating-wa { position: fixed; bottom: 20px; right: 20px; z-index: 1050; display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .floating-wa .wa-label { background: var(--white); color: var(--ink); font-size: .85rem; font-weight: 700; padding: .4rem .75rem; border-radius: 3px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    .floating-wa .wa-btn { width: 54px; height: 54px; border-radius: 50%; background: #25a55a; color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+    .floating-wa:hover .wa-btn { background: #1d8a4a; }
+
+    @media (max-width: 991.98px) {
+      .site-nav { top: 0; position: absolute; }
+      .site-nav .navbar-collapse { background: var(--white); margin: .5rem -.75rem 0; padding: .5rem 1.25rem 1rem; max-height: 75vh; overflow-y: auto; }
+      .site-nav .nav-link { color: var(--ink) !important; padding: .6rem 0 !important; }
+      .site-nav .dropdown-menu { box-shadow: none; border-top: 0; background: var(--mist); }
+      .page-hero { padding-top: 7.5rem; min-height: 340px; }
+    }
+    @media (max-width: 575.98px) {
+      .floating-wa .wa-label { display: none; }
+      #detail-view .detail-content-box { padding: 1.35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .karya-card, .site-nav, .btn-kategori { transition: none; }
+    }
+  </style>
+ </head>
+ <body>
+  <a href="#konten" class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white" style="z-index:2000">Langsung ke konten</a>
+
+  <div class="topbar d-none d-lg-block">
+   <div class="container wrap d-flex justify-content-between align-items-center" style="height:44px">
+    <span class="d-flex gap-4 align-items-center">
+     <span class="label">Info</span>
+     <a href="tel:+6285774293159"><i class="fas fa-phone me-2" aria-hidden="true"></i>(0857) 7429 3159</a>
+     <a href="mailto:smpn8citra@gmail.com"><i class="far fa-envelope me-2" aria-hidden="true"></i>smpn8citra@gmail.com</a>
+    </span>
+    <span class="social">
+     <a href="#" class="fb" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+     <a href="#" class="ig" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+     <a href="https://www.youtube.com/@nedacitra" class="yt" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+    </span>
+   </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg site-nav py-2 py-lg-0" id="siteNav" aria-label="Navigasi utama">
+   <div class="container-fluid px-3 px-xl-4">
+    <a class="navbar-brand d-flex align-items-center gap-2 me-auto" href="index.html">
+     <img src="https://i.imgur.com/mRmw86t.jpeg" alt="" width="46" height="46">
+     <span><span class="d-block brand-name">SMP Negeri 8</span><span class="d-block brand-sub">Cikarang Utara</span></span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka navigasi"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+     <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="profilDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Tentang Kami</a>
+       <ul class="dropdown-menu" aria-labelledby="profilDrop">
+        <li><a class="dropdown-item" href="SejarahSekolah.html">Sejarah</a></li>
+        <li><a class="dropdown-item" href="tujuan.html">Visi &amp; Misi</a></li>
+        <li><a class="dropdown-item" href="StrukturOrganigram.html">Struktur Organisasi</a></li>
+        <li><a class="dropdown-item" href="Profil Guru.html">Guru &amp; Staf</a></li>
+        <li><a class="dropdown-item" href="halloffame.html">Galeri Kepala Sekolah</a></li>
+        <li><a class="dropdown-item" href="organisasiosis.html">Galeri OSIS</a></li>
+        <li><a class="dropdown-item" href="direktorialumni.html">Direktori Alumni</a></li>
+       </ul></li>
+      <li class="nav-item"><a class="nav-link" href="index.html#berita-terbaru">Berita</a></li>
+      <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html#Pojok_Karya">Literasi</a></li>
+      <li class="nav-item"><a class="nav-link" href="galerifasilitas.html">Fasilitas</a></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="aktivitasDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Aktivitas</a>
+       <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="aktivitasDrop">
+        <li><a class="dropdown-item" href="soalexcel.html">Soal Excel</a></li>
+        <li><a class="dropdown-item" href="memorycardexcel.html">Memory Card</a></li>
+        <li><a class="dropdown-item" href="tebakfungsiexcel.html">Tebak Fungsi</a></li>
+        <li><a class="dropdown-item" href="draganddrop.html">Drag &amp; Drop</a></li>
+        <li><a class="dropdown-item" href="tts.html">Teka-Teki Silang</a></li>
+        <li><a class="dropdown-item" href="acaknama.html">Acak Nama</a></li>
+        <li><a class="dropdown-item" href="pilketos.html">E-Voting OSIS</a></li>
+        <li><a class="dropdown-item" href="apkguruwali.html">Jurnal Guru Wali</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/TKA/portaltkasmp.html" target="_blank" rel="noopener noreferrer">Pembelajaran TKA</a></li>
+        <li><a class="dropdown-item" href="tesspmb.html" target="_blank" rel="noopener noreferrer">Pembagian Kelas</a></li>
+       </ul></li>
+      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="presensiDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false">Presensi</a>
+       <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="presensiDrop">
+        <li><a class="dropdown-item" href="https://algian46-sudo.github.io/soalujian/rekapabsen.html" target="_blank" rel="noopener noreferrer">Rekap Siswa</a></li>
+       </ul></li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+
+  <main id="konten">
+   <header class="page-hero">
+    <div class="container wrap">
+     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="index.html">Beranda</a> <span class="mx-2">/</span> <span>Literasi</span> <span class="mx-2">/</span> <span>Arsip Karya Siswa</span>
+     </nav>
+     <h1>Arsip Karya Siswa</h1>
+     <p>Galeri hasil karya kreatif, literasi, dan inovatif seluruh siswa SMP Negeri 8 Cikarang Utara.</p>
+    </div>
+   </header>
+
+   <section class="section section-tint" aria-labelledby="karya-heading">
+    <div class="container wrap">
+     <div class="text-center mb-4">
+      <h2 id="karya-heading" class="section-title">Galeri &amp; Kategori Karya</h2>
+      <p class="mb-0">Pilih kategori di bawah untuk menyaring karya siswa atau klik detail untuk melihat tampilan penuh.</p>
+     </div>
+
+     <div id="list-view">
+      <div class="text-center mb-4" id="category-tabs"></div>
+
+      <div class="row g-4" id="works-container">
+       <div class="col-12 text-center py-5" id="loading">
+        <div class="spinner-border" style="color:var(--teal)" role="status">
+         <span class="visually-hidden">Memuat...</span>
+        </div>
+        <p class="mt-3 fw-bold mb-0" style="color:var(--teal-dark)">Sedang memuat data karya siswa&hellip;</p>
+       </div>
+      </div>
+
+      <div class="row justify-content-center mt-3" id="no-data" style="display:none;">
+       <div class="col-12">
+        <div class="alert alert-warning text-center rounded-0 shadow-sm">Tidak ada karya yang ditemukan untuk kategori ini.</div>
+       </div>
+      </div>
+     </div>
+
+     <div id="detail-view" style="display:none;">
+      <div class="row justify-content-center">
+       <div class="col-lg-10">
+        <button type="button" class="btn btn-navy mb-4" id="back-to-list-btn">
+         <i class="fas fa-arrow-left me-2" aria-hidden="true"></i>Kembali ke Daftar Karya
+        </button>
+        <div class="detail-content-box" id="detail-content"></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+
+  <footer>
+   <div class="container wrap">
+    <div class="row g-4 g-lg-5">
+     <div class="col-md-6 col-lg-4">
+      <div class="d-flex align-items-center gap-3 mb-3">
+       <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo SMP Negeri 8 Cikarang Utara" class="footer-logo" loading="lazy">
+       <p class="m-0 lh-sm" style="font-family:Philosopher,serif;font-weight:700;font-size:1.15rem">SMP Negeri 8<br>Cikarang Utara</p>
+      </div>
+      <ul class="list-unstyled contact d-flex flex-column gap-2 m-0">
+       <li><i class="fas fa-location-dot" aria-hidden="true"></i><span>Cikarang Utara, Kab. Bekasi, Jawa Barat</span></li>
+       <li><i class="fas fa-phone" aria-hidden="true"></i><a href="tel:+6285774293159">(0857) 7429 3159</a></li>
+       <li><i class="far fa-envelope" aria-hidden="true"></i><a href="mailto:smpn8citra@gmail.com">smpn8citra@gmail.com</a></li>
+       <li><i class="fab fa-youtube" aria-hidden="true"></i><a href="https://www.youtube.com/@nedacitra" target="_blank" rel="noopener noreferrer">@nedacitra</a></li>
+      </ul>
+      <a href="https://algian46-sudo.github.io/soalujian/absen_manual.html" target="_blank" rel="noopener noreferrer" aria-label="Absen manual" class="small opacity-50">-</a>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Sekolah</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="SejarahSekolah.html">Sejarah</a></li>
+       <li><a href="tujuan.html">Visi &amp; Misi</a></li>
+       <li><a href="Profil Guru.html">Guru &amp; Staf</a></li>
+       <li><a href="direktorialumni.html">Alumni</a></li>
+      </ul>
+     </div>
+     <div class="col-6 col-lg-2">
+      <h2>Tautan</h2>
+      <ul class="list-unstyled d-flex flex-column gap-2 m-0">
+       <li><a href="index.html">Beranda</a></li>
+       <li><a href="semua_berita.html">Berita</a></li>
+       <li><a href="#">PPDB Online</a></li>
+       <li><a href="rekapabsen.html">Rekap Absensi</a></li>
+      </ul>
+     </div>
+     <div class="col-md-6 col-lg-4">
+      <h2>Lokasi</h2>
+      <iframe class="map-frame" title="Peta lokasi sekolah" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.85810573533675!2d107.13409709483001!3d-6.299206642136949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e699ac578d8417f%3A0x8fee848803899c4f!2sSD%20Negeri%20Wangun%20Harja%2003!5e0!3m2!1sid!2sid!4v1766307027047!5m2!1sid!2sid" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     </div>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <a href="#konten" class="to-top" aria-label="Kembali ke atas"><i class="fas fa-angle-up" aria-hidden="true"></i></a>
+    <div class="container wrap"><p class="m-0">&copy; 2025&ndash;2026 SMP Negeri 8 Cikarang Utara</p></div>
+   </div>
+  </footer>
+
+  <a href="https://wa.me/6285774293159?text=Halo%20Admin,%20saya%20ingin%20bertanya" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Hubungi kami melalui WhatsApp">
+   <span class="wa-label">Hubungi Kami</span><span class="wa-btn"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const siteNav = document.getElementById("siteNav");
+    function updateNav() { siteNav.classList.toggle("scrolled", window.scrollY > 60); }
+    window.addEventListener("scroll", updateNav, { passive: true });
+    document.getElementById("navbarNav").addEventListener("show.bs.collapse", () => siteNav.classList.add("scrolled"));
+    document.getElementById("navbarNav").addEventListener("hidden.bs.collapse", updateNav);
+    updateNav();
+
+    // PASTIKAN URL INI BENAR SESUAI DENGAN DEPLOYMENT ANDA
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0Z6ak8N6FZQd18QQ1f9EPvOjNt3UvNfEfUXedIYd6hbeQSunA4u1nMn0Vx6Jqu5CU/exec';
+    let allWorksData = [];
+    let currentCategory = 'Semua Kategori';
+    let isDataLoaded = false;
+
+    function displayWorks(category = currentCategory) {
+      currentCategory = category;
+
+      const container = document.getElementById('works-container');
+      const noDataMessage = document.getElementById('no-data');
+
+      const filteredWorks = (category === 'Semua Kategori')
+        ? allWorksData
+        : allWorksData.filter(work => work.category === category);
+
+      document.querySelectorAll('.btn-kategori').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.trim() === category) {
+          btn.classList.add('active');
+        }
+      });
+
+      container.innerHTML = '';
+      noDataMessage.style.display = 'none';
+
+      if (filteredWorks.length === 0) {
+        noDataMessage.style.display = 'flex';
+        return;
+      }
+
+      filteredWorks.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      filteredWorks.forEach((work) => {
+        const fullContent = work.content || 'Tidak ada deskripsi.';
+
+        const col = document.createElement('div');
+        col.className = 'col-lg-3 col-md-4 col-sm-6';
+
+        const globalIndex = allWorksData.findIndex(w => w.title === work.title && w.category === work.category);
+        if (globalIndex === -1) return;
+
+        col.innerHTML = `
+          <div class="karya-card">
+           <img src="${work.imageLink}" alt="${work.title}" onerror="this.src='https://via.placeholder.com/600x400?text=Gambar+Tidak+Tersedia'" loading="lazy">
+           <div class="karya-card-content">
+            <span class="tag">${work.category || 'Umum'}</span>
+            <h5 class="card-title">${work.title || 'Tanpa Judul'}</h5>
+            <p class="card-text">${fullContent}</p>
+            <div class="metadata mb-2">
+             <i class="far fa-calendar-alt me-1" aria-hidden="true"></i>${work.date || 'Tgl Tidak Diketahui'}
+            </div>
+            <button type="button" class="btn btn-sm btn-navy mt-auto" onclick="showDetail(${globalIndex})">
+             Lihat Detail Penuh
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link btn btn-outline-primary px-3 rounded-pill" href="index.html">
-                            <i class="fas fa-arrow-left me-2"></i> Kembali ke Beranda
-                        </a>
-                    </li>
-                </ul>
-            </div>
+           </div>
+          </div>
+        `;
+        container.appendChild(col);
+      });
+    }
+
+    function showDetail(index) {
+      const detailContainer = document.getElementById('detail-content');
+      const work = allWorksData[index];
+
+      if (!work) {
+        detailContainer.innerHTML = '<p class="text-danger">Karya tidak ditemukan.</p>';
+        return;
+      }
+
+      document.getElementById('list-view').style.display = 'none';
+      document.getElementById('detail-view').style.display = 'block';
+
+      detailContainer.innerHTML = `
+        <h2 class="fw-bold mb-3">${work.title}</h2>
+        <div class="metadata mb-4">
+         <span class="badge me-2" style="background:var(--gold);color:var(--ink);border-radius:2px;">${work.category || 'Umum'}</span>
+         <i class="far fa-calendar-alt me-1" aria-hidden="true"></i>Diposting: ${work.date || 'Tgl Tidak Diketahui'}
         </div>
-    </nav>
 
-    <div class="hero-section">
-        <div class="container text-center">
-            <h1 class="fw-bold"><i class="fas fa-palette me-2"></i> Arsip Karya Siswa</h1>
-            <p class="lead">Galeri hasil karya kreatif dan inovatif seluruh siswa SMP NEGERI 8 CIKARANG UTARA.</p>
+        <div class="mb-4 text-center">
+         <img src="${work.imageLink}" class="detail-img img-fluid shadow-sm" alt="${work.title}" onerror="this.src='https://via.placeholder.com/1000x500?text=Gambar+Tidak+Tersedia'" loading="lazy">
         </div>
-    </div>
 
-    <div class="container mb-5">
-        
-        <div id="list-view">
-            <div class="text-center mb-5" id="category-tabs">
-                </div>
+        <div class="detail-text">${work.content ? work.content.replace(/\n/g, '<br>') : 'Tidak ada deskripsi lengkap.'}</div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-            <div class="row" id="works-container">
-                <div class="text-center py-5" id="loading">
-                    <div class="spinner-grow text-primary" role="status">
-                        <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <p class="mt-3 text-secondary fw-bold">Sedang memuat data karya siswa...</p>
-                </div>
-            </div>
-            <div class="row justify-content-center" id="no-data" style="display:none;">
-                <div class="col-12">
-                    <div class="alert alert-warning text-center rounded-3 shadow-sm">Tidak ada karya yang ditemukan untuk kategori ini.</div>
-                </div>
-            </div>
-        </div>
-        
-        <div id="detail-view" style="display:none;">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <button class="btn btn-outline-secondary mb-4" id="back-to-list-btn">
-                        <i class="fas fa-arrow-left me-2"></i> Kembali ke Daftar Karya
-                    </button>
-                    <div class="detail-content-box" id="detail-content">
-                        </div>
-                </div>
-            </div>
-        </div>
-        
+    function showListView() {
+      document.getElementById('list-view').style.display = 'block';
+      document.getElementById('detail-view').style.display = 'none';
+      displayWorks(currentCategory);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-    </div>
+    function loadWorksAndCategories() {
+      if (isDataLoaded) {
+        displayWorks(currentCategory);
+        return;
+      }
 
-    <footer class="bg-dark text-white text-center py-4 mt-auto">
-        <small>&copy; 2025-2026 SMP NEGERI 8 CIKARANG UTARA | Dibuat dengan semangat</small>
-    </footer>
+      const loading = document.getElementById('loading');
+      const tabsContainer = document.getElementById('category-tabs');
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+      fetch(APPS_SCRIPT_URL + '?mode=read')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`Gagal mengambil data: status HTTP ${response.status}`);
+          }
+          return response.json();
+        })
+        .then(data => {
+          loading.style.display = 'none';
+          allWorksData = Array.isArray(data) ? data : [];
+          isDataLoaded = true;
 
-    <script>
-        // PASTIKAN URL INI BENAR SESUAI DENGAN DEPLOYMENT ANDA
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0Z6ak8N6FZQd18QQ1f9EPvOjNt3UvNfEfUXedIYd6hbeQSunA4u1nMn0Vx6Jqu5CU/exec'; 
-        let allWorksData = []; 
-        let currentCategory = 'Semua Kategori'; 
-        let isDataLoaded = false; // Flag untuk mencegah re-load data
+          if (allWorksData.length === 0) {
+            document.getElementById('no-data').style.display = 'flex';
+            document.getElementById('no-data').querySelector('.alert').textContent = 'Belum ada karya siswa yang dipublikasikan atau data yang diterima kosong.';
+            return;
+          }
 
-        // ===========================================
-        // FUNGSI 1: Menampilkan Daftar Karya (List View)
-        // ===========================================
-        function displayWorks(category = currentCategory) {
-            currentCategory = category; 
-            
-            const container = document.getElementById('works-container');
-            const noDataMessage = document.getElementById('no-data');
+          let categories = new Set(allWorksData.map(work => work.category).filter(Boolean));
+          categories = ['Semua Kategori', ...categories];
 
-            // --- Logika Filter Data ---
-            const filteredWorks = (category === 'Semua Kategori') 
-                ? allWorksData
-                : allWorksData.filter(work => work.category === category);
+          tabsContainer.innerHTML = '';
+          categories.forEach(category => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn btn-sm btn-kategori';
+            button.textContent = category;
+            button.onclick = () => displayWorks(category);
+            tabsContainer.appendChild(button);
+          });
 
-            // Perbarui tombol aktif
-            document.querySelectorAll('.btn-kategori').forEach(btn => {
-                btn.classList.remove('active');
-                if (btn.textContent.trim() === category) {
-                    btn.classList.add('active');
-                }
-            });
+          displayWorks('Semua Kategori');
+        })
+        .catch(error => {
+          console.error('Error fetching data:', error);
+          loading.style.display = 'none';
+          document.getElementById('works-container').innerHTML = '<div class="col-12"><div class="alert alert-danger text-center rounded-0 shadow-sm">Gagal memuat data. (Periksa konsol F12). Pastikan Izin Apps Script sudah "Anyone" dan fungsi doGet(e) mengembalikan JSON.</div></div>';
+        });
+    }
 
-            container.innerHTML = ''; 
-            noDataMessage.style.display = 'none';
-
-            if (filteredWorks.length === 0) {
-                noDataMessage.style.display = 'flex';
-                return;
-            }
-
-            // Urutkan berdasarkan Tanggal (Timestamp) terbaru ke terlama
-            filteredWorks.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-            // Buat HTML untuk kartu
-            filteredWorks.forEach((work) => {
-                const fullContent = work.content || 'Tidak ada deskripsi.';
-                
-                const col = document.createElement('div');
-                col.className = 'col-lg-3 col-md-4 col-sm-6'; 
-                
-                // ⭐ Mencari indeks di array data GLOBAL (allWorksData) untuk fungsi detail
-                const globalIndex = allWorksData.findIndex(w => w.title === work.title && w.category === work.category);
-                
-                // Pastikan indeks ditemukan, jika tidak, skip atau beri nilai -1
-                if (globalIndex === -1) return;
-
-                col.innerHTML = `
-                    <div class="karya-card">
-                        <img src="${work.imageLink}" alt="${work.title}" onerror="this.src='https://via.placeholder.com/600x400?text=Gambar+Tidak+Tersedia'" loading="lazy">
-                        <div class="karya-card-content">
-                            <span class="tag">${work.category || 'Umum'}</span>
-                            <h5 class="card-title">${work.title || 'Tanpa Judul'}</h5>
-                            <p class="card-text">${fullContent}</p>
-                            <div class="metadata">
-                                <i class="far fa-calendar-alt me-1"></i> ${work.date || 'Tgl Tidak Diketahui'}
-                            </div>
-                            <button class="btn btn-sm btn-primary mt-2" onclick="showDetail(${globalIndex})">
-                                Lihat Detail Penuh
-                            </button>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(col);
-            });
-        }
-        
-        // ===========================================
-        // FUNGSI 2: Menampilkan Tampilan Detail (Single View)
-        // ===========================================
-        function showDetail(index) { 
-            const detailContainer = document.getElementById('detail-content');
-            const work = allWorksData[index]; 
-
-            if (!work) {
-                detailContainer.innerHTML = '<p class="text-danger">Karya tidak ditemukan.</p>';
-                return;
-            }
-
-            // Sembunyikan daftar dan tampilkan detail
-            document.getElementById('list-view').style.display = 'none';
-            document.getElementById('detail-view').style.display = 'block';
-
-            detailContainer.innerHTML = `
-                <h2 class="fw-bold mb-3">${work.title}</h2>
-                <div class="text-muted small mb-4">
-                    <span class="badge bg-info-subtle text-info me-2">${work.category || 'Umum'}</span>
-                    <i class="far fa-calendar-alt me-1"></i> Diposting: ${work.date || 'Tgl Tidak Diketahui'}
-                </div>
-                
-                <div class="mb-4 text-center">
-                    <img src="${work.imageLink}" class="detail-img img-fluid shadow-lg" alt="${work.title}" onerror="this.src='https://via.placeholder.com/1000x500?text=Gambar+Tidak+Tersedia'" loading="lazy">
-                </div>
-                
-                <div class="detail-text">
-                    ${work.content ? work.content.replace(/\n/g, '<br>') : 'Tidak ada deskripsi lengkap.'}
-                </div>
-            `;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-        
-        // ===========================================
-        // FUNGSI 3: Menampilkan Daftar (Tanpa Loop Tak Terbatas)
-        // ===========================================
-        function showListView() {
-            // Tampilkan daftar dan sembunyikan detail
-            document.getElementById('list-view').style.display = 'block';
-            document.getElementById('detail-view').style.display = 'none';
-            // Hanya panggil displayWorks untuk me-refresh tampilan, BUKAN untuk memuat ulang data
-            displayWorks(currentCategory); 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // ===========================================
-        // FUNGSI 4: Memuat Data dan Inisialisasi
-        // ===========================================
-        function loadWorksAndCategories() {
-            if (isDataLoaded) {
-                 displayWorks(currentCategory);
-                 return;
-            }
-            
-            const loading = document.getElementById('loading');
-            const tabsContainer = document.getElementById('category-tabs');
-            
-            // ⭐ PENTING: Menggunakan mode=read sesuai permintaan dan error sebelumnya
-            fetch(APPS_SCRIPT_URL + '?mode=read')
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`Gagal mengambil data: status HTTP ${response.status}`);
-                    }
-                    return response.json();
-                })
-                .then(data => {
-                    loading.style.display = 'none';
-                    allWorksData = Array.isArray(data) ? data : []; 
-                    isDataLoaded = true; // Set flag setelah data berhasil dimuat
-
-                    if (allWorksData.length === 0) {
-                        document.getElementById('no-data').style.display = 'flex';
-                        document.getElementById('no-data').querySelector('.alert').textContent = 'Belum ada karya siswa yang dipublikasikan atau data yang diterima kosong.';
-                        return;
-                    }
-                    
-                    // 1. Dapatkan daftar kategori unik
-                    let categories = new Set(allWorksData.map(work => work.category).filter(Boolean));
-                    categories = ['Semua Kategori', ...categories];
-
-                    // 2. Buat tombol filter
-                    tabsContainer.innerHTML = '';
-                    categories.forEach(category => {
-                        const button = document.createElement('button');
-                        button.className = 'btn btn-sm btn-kategori';
-                        button.textContent = category;
-                        button.onclick = () => displayWorks(category); 
-                        tabsContainer.appendChild(button);
-                    });
-
-                    // 3. Tampilkan semua karya saat pertama kali dimuat
-                    displayWorks('Semua Kategori');
-                })
-                .catch(error => {
-                    console.error('Error fetching data:', error);
-                    loading.style.display = 'none';
-                    document.getElementById('works-container').innerHTML = '<div class="alert alert-danger text-center rounded-3 shadow-sm">Gagal memuat data. (Periksa konsol F12). Pastikan Izin Apps Script sudah "Anyone" dan fungsi doGet(e) mengembalikan JSON.</div>';
-                });
-        }
-        
-        // Event Listener untuk tombol Kembali
-        document.getElementById('back-to-list-btn').addEventListener('click', showListView);
-
-        // Jalankan fungsi saat halaman dibuka
-        document.addEventListener('DOMContentLoaded', loadWorksAndCategories);
-    </script>
-</body>
-
+    document.getElementById('back-to-list-btn').addEventListener('click', showListView);
+    document.addEventListener('DOMContentLoaded', loadWorksAndCategories);
+  </script>
+ </body>
 </html>

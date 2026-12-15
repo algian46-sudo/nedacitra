@@ -2,135 +2,275 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>E-Voting OSIS - SMP Negeri 8 Cikarang Utara</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; margin: 0; }
-        .sky-gradient-bg { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); }
-        
-        .candidate-card {
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeIn 0.6s ease-out forwards;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            margin: 0;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #0f172a;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(125, 211, 252, 0.72) 0%, transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(244, 114, 182, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 75% 85%, rgba(167, 139, 250, 0.52) 0%, transparent 50%),
+                linear-gradient(135deg, #e0f2fe 0%, #ede9fe 52%, #fce7f3 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
         }
 
-        @keyframes fadeIn {
-            to { opacity: 1; transform: translateY(0); }
+        /* Ambient Floating Blobs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(70px);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatOrb 10s ease-in-out infinite alternate;
+        }
+        .orb-sky {
+            width: 340px;
+            height: 340px;
+            top: 6rem;
+            left: -6rem;
+            background: rgba(56, 189, 248, 0.35);
+        }
+        .orb-violet {
+            width: 380px;
+            height: 380px;
+            top: 38%;
+            right: -8rem;
+            background: rgba(168, 85, 247, 0.25);
+            animation-delay: -3s;
+        }
+        .orb-pink {
+            width: 320px;
+            height: 320px;
+            bottom: 4rem;
+            left: 18%;
+            background: rgba(244, 114, 182, 0.28);
+            animation-delay: -6s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(24px, -28px) scale(1.08); }
+        }
+
+        /* Glass Surfaces */
+        .glass-nav {
+            background: linear-gradient(120deg, rgba(14, 165, 233, 0.62), rgba(139, 92, 246, 0.56), rgba(236, 72, 153, 0.55));
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.12);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(18px) saturate(150%);
+            -webkit-backdrop-filter: blur(18px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow:
+                0 16px 36px -12px rgba(79, 70, 229, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .glass-modal {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow: 0 28px 60px -15px rgba(88, 28, 135, 0.25);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .brand-gradient-text {
+            background: linear-gradient(120deg, #0284c7 0%, #7c3aed 55%, #db2777 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn-vibrant {
+            background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%);
+            background-size: 180% 180%;
+            transition: all 0.35s ease;
+        }
+        .btn-vibrant:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(139, 92, 246, 0.45);
+        }
+
+        .candidate-card {
+            opacity: 0;
+            transform: translateY(24px) scale(0.98);
+            animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        @keyframes cardReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .candidate-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 30px -10px rgba(0, 0, 0, 0.1);
+            transform: translateY(-10px) scale(1.01);
+            border-color: rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 26px 45px -12px rgba(124, 58, 237, 0.22),
+                0 12px 24px -10px rgba(236, 72, 153, 0.14);
         }
 
-        .vote-bar { transition: width 1.5s cubic-bezier(0.17, 0.67, 0.83, 0.67); }
+        .vote-bar {
+            background: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 55%, #ec4899 100%);
+            transition: width 1.4s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
 
         ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #38bdf8, #a855f7, #f472b6);
+            border-radius: 10px;
+        }
     </style>
 </head>
-<body class="min-h-screen pb-20">
+<body class="min-h-dvh w-full pb-24 relative">
 
-    <nav class="sticky top-0 z-40 sky-gradient-bg shadow-lg text-white">
+    <div class="ambient-orb orb-sky"></div>
+    <div class="ambient-orb orb-violet"></div>
+    <div class="ambient-orb orb-pink"></div>
+
+    <nav class="sticky top-0 z-40 glass-nav text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <div class="flex items-center gap-4">
-                    <a href="index.html" class="p-2.5 bg-white/20 hover:bg-white/30 rounded-xl transition-all active:scale-90 shadow-inner group" title="Beranda">
+                    <a href="index.html" class="p-2.5 bg-white/25 hover:bg-white/40 rounded-xl transition-all active:scale-90 border border-white/40 shadow-inner group" title="Beranda">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                     </a>
                     
                     <div class="flex items-center gap-3">
-                        <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo" class="w-10 h-10 rounded-full border-2 border-white/30 hidden sm:block">
+                        <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo" class="w-10 h-10 rounded-full border-2 border-white/60 shadow-md hidden sm:block">
                         <div>
-                            <h1 class="text-lg font-bold leading-none tracking-tight">E-VOTING OSIS</h1>
-                            <p class="text-[10px] font-medium text-blue-100 uppercase tracking-widest">Real-time System Online</p>
+                            <h1 class="text-lg font-extrabold leading-none tracking-tight drop-shadow-sm">E-VOTING OSIS</h1>
+                            <p class="text-[10px] font-semibold text-white/90 uppercase tracking-widest mt-0.5 flex items-center gap-1.5">
+                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-pink-200 animate-ping"></span>
+                                Real-time System Online
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                <button onclick="fetchRekap()" class="bg-white text-blue-600 hover:bg-blue-50 py-2 px-5 rounded-xl shadow-md transition font-bold text-sm flex items-center gap-2 transform active:scale-95">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <button onclick="fetchRekap()" class="bg-white/85 hover:bg-white backdrop-blur-md text-violet-700 py-2.5 px-5 rounded-2xl shadow-lg border border-white/80 transition font-bold text-xs sm:text-sm flex items-center gap-2 transform active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-pink-500"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                     HASIL REKAP
                 </button>
             </div>
         </div>
     </nav>
 
-    <header class="max-w-7xl mx-auto px-4 mt-12 text-center">
-        <h2 class="text-3xl font-black text-slate-800 tracking-tight">Tentukan Pemimpinmu!</h2>
-        <p class="text-slate-500 mt-2 text-sm">Pilihanmu menentukan masa depan organisasi sekolah.</p>
+    <header class="relative z-10 max-w-7xl mx-auto px-4 mt-12 text-center">
+        <span class="glass-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest text-violet-700 mb-4 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 via-violet-500 to-pink-500"></span>
+            Pemilihan Ketua &amp; Wakil Ketua OSIS
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight brand-gradient-text">Tentukan Pemimpinmu!</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-xl mx-auto font-medium">Pilihanmu menentukan masa depan organisasi sekolah. Jelajahi visi &amp; misi tiap paslon sebelum memberi suara.</p>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <main class="relative z-10 max-w-7xl mx-auto px-4 mt-10 grid grid-cols-1 md:grid-cols-3 gap-8">
         
-        <div class="candidate-card bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm">
+        <div class="candidate-card glass-card rounded-[2.5rem] overflow-hidden">
             <div class="relative group cursor-pointer" onclick="showVisiMisi(1)">
                 <img src="https://i.imgur.com/Ap1Brvw.jpeg" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div class="absolute bottom-6 left-6 text-white">
-                    <span class="bg-blue-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Kandidat 01</span>
-                    <h3 class="text-2xl font-bold mt-1 text-white">Refi & Zahra</h3>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-violet-950/20 to-transparent"></div>
+                <div class="glass-pill absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-violet-800 opacity-0 group-hover:opacity-100 transition duration-300">
+                    Intip Visi Misi
+                </div>
+                <div class="absolute bottom-6 left-6 right-6 text-white">
+                    <span class="bg-gradient-to-r from-sky-500 to-violet-500 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-md">Kandidat 01</span>
+                    <h3 class="text-2xl font-extrabold mt-1.5 text-white drop-shadow">Refi &amp; Zahra</h3>
                 </div>
             </div>
             <div class="p-6 grid grid-cols-2 gap-3">
-                <button onclick="showVisiMisi(1)" class="py-3 px-4 bg-slate-100 text-slate-600 rounded-2xl font-bold text-xs hover:bg-slate-200 transition">VISI & MISI</button>
+                <button onclick="showVisiMisi(1)" class="py-3 px-4 bg-white/70 hover:bg-white text-violet-700 border border-white/80 rounded-2xl font-bold text-xs shadow-sm transition">VISI &amp; MISI</button>
+                <button onclick="submitVote(1, this)" class="py-3 px-4 btn-vibrant text-white rounded-2xl font-bold text-xs shadow-lg shadow-violet-300/40 transition">PILIH 01</button>
                 <!--<button onclick="submitVote(1, this)" class="py-3 px-4 bg-blue-600 text-white rounded-2xl font-bold text-xs hover:bg-blue-700 shadow-lg shadow-blue-200 transition">PILIH 01</button>-->
             </div>
         </div>
 
-        <div class="candidate-card bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm" style="animation-delay: 0.1s">
+        <div class="candidate-card glass-card rounded-[2.5rem] overflow-hidden" style="animation-delay: 0.12s">
             <div class="relative group cursor-pointer" onclick="showVisiMisi(2)">
                 <img src="https://i.imgur.com/ZZssi9b.jpeg" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div class="absolute bottom-6 left-6 text-white">
-                    <span class="bg-blue-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Kandidat 02</span>
-                    <h3 class="text-2xl font-bold mt-1 text-white">Hafy & Nazwa</h3>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-purple-950/20 to-transparent"></div>
+                <div class="glass-pill absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-purple-800 opacity-0 group-hover:opacity-100 transition duration-300">
+                    Intip Visi Misi
+                </div>
+                <div class="absolute bottom-6 left-6 right-6 text-white">
+                    <span class="bg-gradient-to-r from-violet-500 to-pink-500 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-md">Kandidat 02</span>
+                    <h3 class="text-2xl font-extrabold mt-1.5 text-white drop-shadow">Hafy &amp; Nazwa</h3>
                 </div>
             </div>
             <div class="p-6 grid grid-cols-2 gap-3">
-                <button onclick="showVisiMisi(2)" class="py-3 px-4 bg-slate-100 text-slate-600 rounded-2xl font-bold text-xs hover:bg-slate-200 transition">VISI & MISI</button>
+                <button onclick="showVisiMisi(2)" class="py-3 px-4 bg-white/70 hover:bg-white text-violet-700 border border-white/80 rounded-2xl font-bold text-xs shadow-sm transition">VISI &amp; MISI</button>
+                <button onclick="submitVote(2, this)" class="py-3 px-4 btn-vibrant text-white rounded-2xl font-bold text-xs shadow-lg shadow-pink-300/40 transition">PILIH 02</button>
                 <!--<button onclick="submitVote(2, this)" class="py-3 px-4 bg-blue-600 text-white rounded-2xl font-bold text-xs hover:bg-blue-700 shadow-lg shadow-blue-200 transition">PILIH 02</button>-->
             </div>
         </div>
 
-        <div class="candidate-card bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm" style="animation-delay: 0.2s">
+        <div class="candidate-card glass-card rounded-[2.5rem] overflow-hidden" style="animation-delay: 0.24s">
             <div class="relative group cursor-pointer" onclick="showVisiMisi(3)">
                 <img src="https://i.imgur.com/q1B6BYk.jpeg" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                <div class="absolute bottom-6 left-6 text-white">
-                    <span class="bg-blue-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Kandidat 03</span>
-                    <h3 class="text-2xl font-bold mt-1 text-white">Dyla & Sakhwa</h3>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-pink-950/20 to-transparent"></div>
+                <div class="glass-pill absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider text-pink-700 opacity-0 group-hover:opacity-100 transition duration-300">
+                    Intip Visi Misi
+                </div>
+                <div class="absolute bottom-6 left-6 right-6 text-white">
+                    <span class="bg-gradient-to-r from-sky-400 via-violet-500 to-pink-500 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-md">Kandidat 03</span>
+                    <h3 class="text-2xl font-extrabold mt-1.5 text-white drop-shadow">Dyla &amp; Sakhwa</h3>
                 </div>
             </div>
             <div class="p-6 grid grid-cols-2 gap-3">
-                <button onclick="showVisiMisi(3)" class="py-3 px-4 bg-slate-100 text-slate-600 rounded-2xl font-bold text-xs hover:bg-slate-200 transition">VISI & MISI</button>
+                <button onclick="showVisiMisi(3)" class="py-3 px-4 bg-white/70 hover:bg-white text-violet-700 border border-white/80 rounded-2xl font-bold text-xs shadow-sm transition">VISI &amp; MISI</button>
+                <button onclick="submitVote(3, this)" class="py-3 px-4 btn-vibrant text-white rounded-2xl font-bold text-xs shadow-lg shadow-violet-300/40 transition">PILIH 03</button>
                 <!--<button onclick="submitVote(3, this)" class="py-3 px-4 bg-blue-600 text-white rounded-2xl font-bold text-xs hover:bg-blue-700 shadow-lg shadow-blue-200 transition">PILIH 03</button>-->
             </div>
         </div>
 
     </main>
 
-    <div id="visiMisiModal" class="fixed inset-0 bg-slate-900/70 hidden flex items-center justify-center p-4 z-50 backdrop-blur-md">
-        <div class="bg-white rounded-[2.5rem] max-w-lg w-full p-8 relative shadow-2xl">
-            <button onclick="closeModal('visiMisiModal')" class="absolute top-6 right-6 p-2 text-slate-400 hover:text-slate-600 transition">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    <div id="visiMisiModal" class="fixed inset-0 bg-slate-950/45 hidden flex items-center justify-center p-4 z-50 backdrop-blur-md">
+        <div class="glass-modal rounded-[2.5rem] max-w-lg w-full p-7 sm:p-8 relative">
+            <button onclick="closeModal('visiMisiModal')" class="absolute top-6 right-6 p-2 bg-white/70 hover:bg-white rounded-full text-slate-500 hover:text-pink-600 transition shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
             <div id="visiMisiContent"></div>
         </div>
     </div>
 
-    <div id="rekapModal" class="fixed inset-0 bg-slate-900/70 hidden flex items-center justify-center p-4 z-50 backdrop-blur-md">
-        <div class="bg-white rounded-[2.5rem] max-w-md w-full p-8 relative shadow-2xl">
-            <button onclick="closeModal('rekapModal')" class="absolute top-6 right-6 p-2 text-slate-400 hover:text-slate-600 transition">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    <div id="rekapModal" class="fixed inset-0 bg-slate-950/45 hidden flex items-center justify-center p-4 z-50 backdrop-blur-md">
+        <div class="glass-modal rounded-[2.5rem] max-w-md w-full p-7 sm:p-8 relative">
+            <button onclick="closeModal('rekapModal')" class="absolute top-6 right-6 p-2 bg-white/70 hover:bg-white rounded-full text-slate-500 hover:text-pink-600 transition shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
-            <h2 class="text-2xl font-black text-slate-800 mb-6">Live Rekapitulasi</h2>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-pink-600">Statistik Langsung</span>
+            <h2 class="text-2xl font-black brand-gradient-text mt-0.5 mb-6">Live Rekapitulasi</h2>
             <div id="rekapContent" class="space-y-6"></div>
-            <p class="text-center text-[10px] text-slate-400 mt-8 uppercase tracking-widest font-bold">Data diperbarui otomatis dari sistem</p>
+            <p class="text-center text-[10px] text-slate-500 mt-8 uppercase tracking-widest font-bold">Data diperbarui otomatis dari sistem</p>
         </div>
     </div>
 
@@ -142,6 +282,45 @@
             2: { nama: "Hafy & Nazwa", visi: "Menciptakan lingkungan sekolah harmonis.", misi: ["Kotak Aspirasi Siswa", "Festival Seni Budaya", "Program Kakak Asuh"] },
             3: { nama: "Dyla & Sakhwa", visi: "Aktif, Kreatif, dan Berprestasi.", misi: ["Kolaborasi Ekstrakurikuler", "Pelatihan Kepemimpinan", "Bazaar Kreativitas"] }
         };
+
+        let activeCandidateId = 1;
+        let activeSubTab = "semua";
+
+        /* Paksa Layar Penuh (Fullscreen) saat dibuka */
+        function requestForceFullscreen() {
+            const docEl = document.documentElement;
+            const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen || docEl.mozRequestFullScreen || docEl.msRequestFullscreen;
+            if (!req) return Promise.resolve(false);
+            if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) {
+                return Promise.resolve(true);
+            }
+            try {
+                const res = req.call(docEl);
+                return res && typeof res.then === "function" ? res.then(() => true).catch(() => false) : Promise.resolve(true);
+            } catch {
+                return Promise.resolve(false);
+            }
+        }
+
+        function bindFirstInteractionFullscreen() {
+            const triggerOnGesture = () => {
+                requestForceFullscreen().then((ok) => {
+                    if (ok) {
+                        ["pointerdown", "click", "touchstart", "keydown"].forEach((ev) => {
+                            window.removeEventListener(ev, triggerOnGesture);
+                        });
+                    }
+                });
+            };
+            ["pointerdown", "click", "touchstart", "keydown"].forEach((ev) => {
+                window.addEventListener(ev, triggerOnGesture, { passive: true });
+            });
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            requestForceFullscreen();
+            bindFirstInteractionFullscreen();
+        });
 
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
@@ -165,7 +344,7 @@
         async function fetchRekap() {
             const content = document.getElementById('rekapContent');
             document.getElementById('rekapModal').classList.remove('hidden');
-            content.innerHTML = '<div class="flex justify-center py-10"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div></div>';
+            content.innerHTML = '<div class="flex justify-center py-10"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-violet-600"></div></div>';
             try {
                 const response = await fetch(API_URL);
                 const data = await response.json();
@@ -174,17 +353,105 @@
                 [1, 2, 3].forEach(id => {
                     const votes = data[id] || 0;
                     const percent = total === 0 ? 0 : Math.round((votes / total) * 100);
-                    content.innerHTML += `<div><div class="flex justify-between text-xs font-bold mb-2"><span class="text-slate-700 uppercase">Paslon 0${id}</span><span class="text-blue-600">${percent}% (${votes} Suara)</span></div><div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden"><div class="vote-bar bg-blue-600 h-full rounded-full" style="width: ${percent}%"></div></div></div>`;
+                    const labelName = visiMisiData[id] ? `${visiMisiData[id].nama}` : `Paslon 0${id}`;
+                    content.innerHTML += `
+                        <div class="bg-white/60 p-4 rounded-2xl border border-white/80 shadow-sm">
+                            <div class="flex justify-between items-baseline text-xs font-bold mb-2">
+                                <span class="text-slate-800 uppercase">0${id} &bull; ${labelName}</span>
+                                <span class="text-violet-700 font-extrabold">${percent}% (${votes} Suara)</span>
+                            </div>
+                            <div class="w-full bg-white/80 rounded-full h-3 overflow-hidden p-0.5 border border-white">
+                                <div class="vote-bar h-full rounded-full" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+                    `;
                 });
             } catch (err) {
-                content.innerHTML = '<p class="text-red-500 text-center text-xs">Gagal memuat data.</p>';
+                content.innerHTML = '<p class="text-rose-600 text-center text-xs font-semibold">Gagal memuat data.</p>';
             }
         }
 
-        function showVisiMisi(id) {
+        function switchVisiMisiTab(tab) {
+            activeSubTab = tab;
+            renderVisiMisi(activeCandidateId);
+        }
+
+        function renderVisiMisi(id) {
+            activeCandidateId = id;
             const data = visiMisiData[id];
             const content = document.getElementById('visiMisiContent');
-            content.innerHTML = `<div class="text-center mb-6"><span class="text-blue-600 font-bold text-xs uppercase tracking-[0.2em]">Visi & Misi</span><h3 class="text-2xl font-black text-slate-800">${data.nama}</h3></div><div class="space-y-4"><div class="bg-blue-50 p-5 rounded-2xl border border-blue-100"><p class="text-[10px] font-bold text-blue-500 uppercase mb-1">Visi Utama</p><p class="text-sm text-slate-700 italic font-medium">"${data.visi}"</p></div><div class="space-y-2"><p class="text-[10px] font-bold text-slate-400 uppercase ml-1">Misi Strategis</p>${data.misi.map(m => `<div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl text-xs text-slate-600 font-semibold border border-slate-100"><div class="w-1.5 h-1.5 bg-blue-400 rounded-full"></div> ${m}</div>`).join('')}</div></div>`;
+
+            const switcherButtons = [1, 2, 3].map(num => {
+                const isSelected = num === id;
+                return `
+                    <button type="button" onclick="showVisiMisi(${num})"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
+                            isSelected
+                                ? 'btn-vibrant text-white shadow-md'
+                                : 'bg-white/65 text-slate-600 hover:bg-white border border-white/80'
+                        }">
+                        Paslon 0${num}
+                    </button>
+                `;
+            }).join('');
+
+            const filterTabs = [
+                { key: 'semua', label: 'Semua' },
+                { key: 'visi', label: 'Visi' },
+                { key: 'misi', label: 'Misi' }
+            ].map(t => {
+                const active = activeSubTab === t.key;
+                return `
+                    <button type="button" onclick="switchVisiMisiTab('${t.key}')"
+                        class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition ${
+                            active
+                                ? 'bg-white text-violet-700 shadow-sm border border-white'
+                                : 'text-slate-600 hover:text-violet-700'
+                        }">
+                        ${t.label}
+                    </button>
+                `;
+            }).join('');
+
+            const visiBlock = (activeSubTab === 'semua' || activeSubTab === 'visi') ? `
+                <div class="bg-gradient-to-br from-sky-100/80 via-violet-100/70 to-pink-100/75 p-5 rounded-2xl border border-white/80 shadow-inner">
+                    <p class="text-[10px] font-extrabold text-violet-600 uppercase tracking-wider mb-1">Visi Utama</p>
+                    <p class="text-sm sm:text-base text-slate-800 italic font-semibold">"${data.visi}"</p>
+                </div>
+            ` : '';
+
+            const misiBlock = (activeSubTab === 'semua' || activeSubTab === 'misi') ? `
+                <div class="space-y-2">
+                    <p class="text-[10px] font-extrabold text-pink-600 uppercase tracking-wider ml-1">Misi Strategis</p>
+                    ${data.misi.map((m, idx) => `
+                        <div class="flex items-center gap-3 bg-white/75 hover:bg-white p-3.5 rounded-2xl text-xs sm:text-sm text-slate-700 font-semibold border border-white/85 shadow-sm transition">
+                            <span class="w-6 h-6 rounded-full btn-vibrant text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <span>${m}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            content.innerHTML = `
+                <div class="flex justify-center gap-2 mb-4 pr-8 flex-wrap">
+                    ${switcherButtons}
+                </div>
+                <div class="text-center mb-5">
+                    <span class="text-pink-600 font-extrabold text-[11px] uppercase tracking-[0.2em]">Visi &amp; Misi Kandidat 0${id}</span>
+                    <h3 class="text-2xl font-black brand-gradient-text mt-0.5">${data.nama}</h3>
+                </div>
+                <div class="flex gap-1.5 bg-white/50 p-1 rounded-2xl border border-white/75 mb-4">
+                    ${filterTabs}
+                </div>
+                <div class="space-y-4">
+                    ${visiBlock}
+                    ${misiBlock}
+                </div>
+            `;
+        }
+
+        function showVisiMisi(id) {
+            renderVisiMisi(id);
             document.getElementById('visiMisiModal').classList.remove('hidden');
         }
     </script>
