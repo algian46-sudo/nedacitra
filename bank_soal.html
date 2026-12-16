@@ -8,6 +8,10 @@
     <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
     <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX untuk render Equation Matematika dengan tajam saat preview maupun cetak -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
     <link rel="icon" type="image/jpeg" href="https://i.imgur.com/mRmw86t.jpeg">
 
     <style>
@@ -15,6 +19,9 @@
             background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .katex {
+            font-size: 1.05em !important;
         }
         @media print {
             .no-print, #login-section, #mapel-section, .quill, button, form, label, .absolute {
@@ -59,6 +66,7 @@
         let selectedMapel = "";
         let quillEditor = null;
         let rawDatabaseSoal = [];
+        let clipboardCapturedImage = "";
     </script>
 
     <!-- HALAMAN LOGIN -->
@@ -119,17 +127,48 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="flex flex-col">
-                    <label class="block text-slate-300 font-bold mb-2 text-xs uppercase tracking-wider">1. Area Tempel (Ctrl + V Dari Word Beserta Gambar)</label>
-                    <div id="editor-container" class="text-slate-900 rounded-xl" style="height: 260px; background: white;"></div>
-                    <button type="button" onclick="parseDataDariWord()" class="w-full mt-3 bg-amber-500 hover:bg-amber-400 text-slate-950 p-3 rounded-xl font-bold transition-all shadow-md"><i class="fa-solid fa-bolt-lightning"></i> Ekstrak & Pisahkan Komponen Soal</button>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <label class="block text-slate-300 font-bold text-xs uppercase tracking-wider">1. Area Tempel (Ctrl + V Teks, Gambar & Equation)</label>
+                        <button type="button" onclick="bersihkanEditorTempel()" class="text-[11px] text-slate-400 hover:text-rose-300 underline">Bersihkan Area Tempel</button>
+                    </div>
+                    <!-- Toolbar bantu sisip cepat simbol/equation -->
+                    <div class="flex flex-wrap items-center gap-1 bg-slate-900/90 border border-slate-700 rounded-t-xl px-2.5 py-1.5 text-xs">
+                        <span class="text-[10px] text-slate-400 mr-1 font-semibold">Sisip Cepat:</span>
+                        <button type="button" onclick="sisipTemplateEquation('$\\frac{a}{b}$')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 rounded border border-slate-700" title="Pecahan">a/b</button>
+                        <button type="button" onclick="sisipTemplateEquation('$x^{2}$')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 rounded border border-slate-700" title="Pangkat">x²</button>
+                        <button type="button" onclick="sisipTemplateEquation('$x_{1}$')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 rounded border border-slate-700" title="Indeks Bawah">x₁</button>
+                        <button type="button" onclick="sisipTemplateEquation('$\\sqrt{x}$')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-cyan-300 rounded border border-slate-700" title="Akar">√x</button>
+                        <button type="button" onclick="sisipTemplateEquation('×')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700">×</button>
+                        <button type="button" onclick="sisipTemplateEquation('÷')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700">÷</button>
+                        <button type="button" onclick="sisipTemplateEquation('±')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700">±</button>
+                        <button type="button" onclick="sisipTemplateEquation('≤')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700">≤</button>
+                        <button type="button" onclick="sisipTemplateEquation('≥')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700">≥</button>
+                        <button type="button" onclick="sisipTemplateEquation('≠')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700">≠</button>
+                        <button type="button" onclick="sisipTemplateEquation('π')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700">π</button>
+                        <button type="button" onclick="sisipTemplateEquation('°')" class="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700">°</button>
+                    </div>
+                    <div id="editor-container" class="text-slate-900 rounded-b-xl" style="height: 230px; background: white;"></div>
+                    <p id="paste-info-badge" class="text-[11px] text-emerald-400 mt-1.5 hidden"></p>
+                    <button type="button" onclick="parseDataDariWord()" class="w-full mt-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 p-3 rounded-xl font-bold transition-all shadow-md"><i class="fa-solid fa-bolt-lightning"></i> Ekstrak & Pisahkan Komponen Soal</button>
                 </div>
 
                 <form id="soal-form" onsubmit="handleSaveSoal(event)" class="flex flex-col justify-between">
-                    <div class="space-y-3 bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 max-h-[315px] overflow-y-auto">
+                    <div class="space-y-3 bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 max-h-[340px] overflow-y-auto">
                         <div>
-                            <label class="block text-slate-400 text-xs font-semibold mb-1">Deskripsi Butir Soal</label>
-                            <textarea id="soal-text" required class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200 h-16 resize-none"></textarea>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="block text-slate-400 text-xs font-semibold">Deskripsi Butir Soal (Mendukung Equation $...$)</label>
+                                <span class="text-[10px] text-cyan-400">Preview rumus aktif otomatis</span>
+                            </div>
+                            <textarea id="soal-text" oninput="updateLiveMathPreview()" required class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200 h-16 resize-y"></textarea>
                         </div>
+
+                        <!-- Live Preview Equation Hasil Ekstraksi -->
+                        <div id="live-math-preview-box" class="hidden p-2.5 rounded-lg bg-white text-slate-900 border border-cyan-500/40 text-xs space-y-1">
+                            <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 border-b border-slate-200 pb-1">Pratinjau Equation & Simbol Terdeteksi:</div>
+                            <div id="live-math-soal" class="font-serif text-sm whitespace-pre-line"></div>
+                            <div id="live-math-opsi" class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-xs pt-1 border-t border-slate-100"></div>
+                        </div>
+
                         <div id="image-preview-container" class="hidden">
                             <div class="flex items-center justify-between mb-1">
                                 <label class="block text-slate-400 text-xs font-semibold">Ilustrasi Gambar Terdeteksi</label>
@@ -140,10 +179,10 @@
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
-                            <div><label class="block text-slate-400 text-xs mb-0.5">Pilihan A</label><input type="text" id="opsi-a" required class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200"></div>
-                            <div><label class="block text-slate-400 text-xs mb-0.5">Pilihan B</label><input type="text" id="opsi-b" required class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200"></div>
-                            <div><label class="block text-slate-400 text-xs mb-0.5">Pilihan C</label><input type="text" id="opsi-c" required class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200"></div>
-                            <div><label class="block text-slate-400 text-xs mb-0.5">Pilihan D</label><input type="text" id="opsi-d" required class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200"></div>
+                            <div><label class="block text-slate-400 text-xs mb-0.5">Pilihan A</label><input type="text" id="opsi-a" oninput="updateLiveMathPreview()" required class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200"></div>
+                            <div><label class="block text-slate-400 text-xs mb-0.5">Pilihan B</label><input type="text" id="opsi-b" oninput="updateLiveMathPreview()" required class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200"></div>
+                            <div><label class="block text-slate-400 text-xs mb-0.5">Pilihan C</label><input type="text" id="opsi-c" oninput="updateLiveMathPreview()" required class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200"></div>
+                            <div><label class="block text-slate-400 text-xs mb-0.5">Pilihan D</label><input type="text" id="opsi-d" oninput="updateLiveMathPreview()" required class="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-sm text-slate-200"></div>
                         </div>
                         <div class="grid grid-cols-3 gap-2">
                             <div>
@@ -227,9 +266,10 @@
         window.onload = function() {
             quillEditor = new Quill('#editor-container', {
                 theme: 'snow',
-                placeholder: 'Gunakan Ctrl+V di sini...',
+                placeholder: 'Gunakan Ctrl+V di sini (mendukung Teks, Gambar, Equation Word / MathML / LaTeX, & Simbol)...',
                 modules: { toolbar: false }
             });
+            setupRichClipboardPasteHandler();
             checkSessionStorage();
         };
 
@@ -240,6 +280,550 @@
                 .replace(/>/g, "&gt;")
                 .replace(/"/g, "&quot;")
                 .replace(/'/g, "&#39;");
+        }
+
+        function renderMathInContainer(containerEl) {
+            if (!containerEl || typeof renderMathInElement !== "function") return;
+            try {
+                renderMathInElement(containerEl, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    throwOnError: false,
+                    strict: false
+                });
+            } catch (e) {
+                console.warn("KaTeX render warning:", e);
+            }
+        }
+
+        function sisipTemplateEquation(snippet) {
+            if (!quillEditor) return;
+            const range = quillEditor.getSelection(true);
+            const pos = range ? range.index : quillEditor.getLength();
+            quillEditor.insertText(pos, snippet, "user");
+            quillEditor.setSelection(pos + snippet.length);
+        }
+
+        function bersihkanEditorTempel() {
+            if (quillEditor) quillEditor.setText("");
+            clipboardCapturedImage = "";
+            hapusGambarPreview();
+            const badge = document.getElementById("paste-info-badge");
+            if (badge) {
+                badge.textContent = "";
+                badge.classList.add("hidden");
+            }
+        }
+
+        /* =========================================================================
+           MESIN KONVERSI EQUATION (OMML WORD, MATHML, HTML SUP/SUB, SIMBOL) -> LATEX
+           ========================================================================= */
+        const UNICODE_MATH_TO_LATEX = {
+            "∑": "\\sum ",
+            "∏": "\\prod ",
+            "∫": "\\int ",
+            "∬": "\\iint ",
+            "∭": "\\iiint ",
+            "∮": "\\oint ",
+            "∞": "\\infty ",
+            "∂": "\\partial ",
+            "∇": "\\nabla ",
+            "∀": "\\forall ",
+            "∃": "\\exists ",
+            "∈": "\\in ",
+            "∉": "\\notin ",
+            "⊂": "\\subset ",
+            "⊆": "\\subseteq ",
+            "∪": "\\cup ",
+            "∩": "\\cap ",
+            "→": "\\to ",
+            "⇒": "\\Rightarrow ",
+            "⇔": "\\Leftrightarrow ",
+            "≈": "\\approx ",
+            "≠": "\\neq ",
+            "≤": "\\leq ",
+            "≥": "\\geq ",
+            "±": "\\pm ",
+            "∓": "\\mp ",
+            "×": "\\times ",
+            "÷": "\\div ",
+            "⋅": "\\cdot ",
+            "°": "^{\\circ}",
+            "α": "\\alpha ",
+            "β": "\\beta ",
+            "γ": "\\gamma ",
+            "δ": "\\delta ",
+            "Δ": "\\Delta ",
+            "θ": "\\theta ",
+            "λ": "\\lambda ",
+            "μ": "\\mu ",
+            "π": "\\pi ",
+            "ρ": "\\rho ",
+            "σ": "\\sigma ",
+            "φ": "\\phi ",
+            "ω": "\\omega ",
+            "Ω": "\\Omega "
+        };
+
+        function normalizeMathAtom(rawText) {
+            let s = String(rawText || "").replace(/\u200B|\uFEFF/g, "");
+            let out = "";
+            for (const ch of s) {
+                out += UNICODE_MATH_TO_LATEX[ch] || ch;
+            }
+            return out.replace(/\s+/g, " ").trim();
+        }
+
+        function ommlNodeToLatex(node) {
+            if (!node) return "";
+            if (node.nodeType === Node.TEXT_NODE) {
+                return normalizeMathAtom(node.nodeValue || "");
+            }
+            if (node.nodeType !== Node.ELEMENT_NODE) return "";
+
+            const local = (node.localName || node.nodeName.split(":").pop()).toLowerCase();
+
+            // Abaikan properti format internal OMML (*Pr)
+            if (local.endsWith("pr")) return "";
+
+            const childrenLatex = () => Array.from(node.childNodes).map(ommlNodeToLatex).join("");
+            const getDirectChild = (name) => Array.from(node.children).find(
+                el => (el.localName || el.nodeName.split(":").pop()).toLowerCase() === name
+            );
+
+            switch (local) {
+                case "omathpara":
+                case "omath":
+                case "e":
+                case "num":
+                case "den":
+                case "sub":
+                case "sup":
+                case "deg":
+                case "lim":
+                case "fname":
+                    return childrenLatex();
+
+                case "r": {
+                    const tEl = getDirectChild("t");
+                    return tEl ? normalizeMathAtom(tEl.textContent) : childrenLatex();
+                }
+
+                case "t":
+                    return normalizeMathAtom(node.textContent);
+
+                case "f": {
+                    const num = ommlNodeToLatex(getDirectChild("num"));
+                    const den = ommlNodeToLatex(getDirectChild("den"));
+                    return `\\frac{${num || " "}}{${den || " "}}`;
+                }
+
+                case "rad": {
+                    const deg = ommlNodeToLatex(getDirectChild("deg"));
+                    const body = ommlNodeToLatex(getDirectChild("e"));
+                    return deg ? `\\sqrt[${deg}]{${body}}` : `\\sqrt{${body}}`;
+                }
+
+                case "ssup": {
+                    const base = ommlNodeToLatex(getDirectChild("e"));
+                    const sup = ommlNodeToLatex(getDirectChild("sup"));
+                    return `${base}^{${sup}}`;
+                }
+
+                case "ssub": {
+                    const base = ommlNodeToLatex(getDirectChild("e"));
+                    const sub = ommlNodeToLatex(getDirectChild("sub"));
+                    return `${base}_{${sub}}`;
+                }
+
+                case "ssubsup": {
+                    const base = ommlNodeToLatex(getDirectChild("e"));
+                    const sub = ommlNodeToLatex(getDirectChild("sub"));
+                    const sup = ommlNodeToLatex(getDirectChild("sup"));
+                    return `${base}_{${sub}}^{${sup}}`;
+                }
+
+                case "nary": {
+                    const naryPr = getDirectChild("narypr");
+                    let op = "\\sum";
+                    if (naryPr) {
+                        const chrEl = Array.from(naryPr.children).find(
+                            el => (el.localName || el.nodeName.split(":").pop()).toLowerCase() === "chr"
+                        );
+                        const val = chrEl?.getAttribute("m:val") || chrEl?.getAttribute("val") || "";
+                        if (val === "∫") op = "\\int";
+                        else if (val === "∏") op = "\\prod";
+                        else if (val) op = normalizeMathAtom(val);
+                    }
+                    const sub = ommlNodeToLatex(getDirectChild("sub"));
+                    const sup = ommlNodeToLatex(getDirectChild("sup"));
+                    const body = ommlNodeToLatex(getDirectChild("e"));
+                    return `${op}${sub ? `_{${sub}}` : ""}${sup ? `^{${sup}}` : ""} ${body}`;
+                }
+
+                case "d": {
+                    const dPr = getDirectChild("dpr");
+                    let begChr = "(";
+                    let endChr = ")";
+                    if (dPr) {
+                        const begEl = Array.from(dPr.children).find(
+                            el => (el.localName || el.nodeName.split(":").pop()).toLowerCase() === "begchr"
+                        );
+                        const endEl = Array.from(dPr.children).find(
+                            el => (el.localName || el.nodeName.split(":").pop()).toLowerCase() === "endchr"
+                        );
+                        if (begEl) begChr = begEl.getAttribute("m:val") || begEl.getAttribute("val") || "(";
+                        if (endEl) endChr = endEl.getAttribute("m:val") || endEl.getAttribute("val") || ")";
+                    }
+                    const inner = Array.from(node.children)
+                        .filter(el => (el.localName || el.nodeName.split(":").pop()).toLowerCase() === "e")
+                        .map(ommlNodeToLatex)
+                        .join(", ");
+                    const leftTok = begChr === "{" ? "\\{" : (begChr || ".");
+                    const rightTok = endChr === "}" ? "\\}" : (endChr || ".");
+                    return `\\left${leftTok}${inner}\\right${rightTok}`;
+                }
+
+                case "func": {
+                    const fn = ommlNodeToLatex(getDirectChild("fname"));
+                    const body = ommlNodeToLatex(getDirectChild("e"));
+                    const knownFn = ["sin", "cos", "tan", "csc", "sec", "cot", "log", "ln", "lim"];
+                    const cleanFn = fn.toLowerCase().trim();
+                    const fnTex = knownFn.includes(cleanFn) ? `\\${cleanFn}` : fn;
+                    return `${fnTex} ${body}`;
+                }
+
+                case "limlow": {
+                    const base = ommlNodeToLatex(getDirectChild("e"));
+                    const lim = ommlNodeToLatex(getDirectChild("lim"));
+                    const baseTex = base.toLowerCase().trim() === "lim" ? "\\lim" : base;
+                    return `${baseTex}_{${lim}}`;
+                }
+
+                case "limupp": {
+                    const base = ommlNodeToLatex(getDirectChild("e"));
+                    const lim = ommlNodeToLatex(getDirectChild("lim"));
+                    return `\\overset{${lim}}{${base}}`;
+                }
+
+                case "bar": {
+                    const body = ommlNodeToLatex(getDirectChild("e"));
+                    return `\\overline{${body}}`;
+                }
+
+                case "acc": {
+                    const body = ommlNodeToLatex(getDirectChild("e"));
+                    return `\\vec{${body}}`;
+                }
+
+                case "eqarr": {
+                    const rows = Array.from(node.children)
+                        .filter(el => (el.localName || el.nodeName.split(":").pop()).toLowerCase() === "e")
+                        .map(ommlNodeToLatex);
+                    return `\\begin{aligned}${rows.join(" \\\\ ")}\\end{aligned}`;
+                }
+
+                case "m": {
+                    const rows = Array.from(node.children)
+                        .filter(el => (el.localName || el.nodeName.split(":").pop()).toLowerCase() === "mr")
+                        .map(mr =>
+                            Array.from(mr.children)
+                                .filter(el => (el.localName || el.nodeName.split(":").pop()).toLowerCase() === "e")
+                                .map(ommlNodeToLatex)
+                                .join(" & ")
+                        );
+                    return `\\begin{matrix}${rows.join(" \\\\ ")}\\end{matrix}`;
+                }
+
+                default:
+                    return childrenLatex();
+            }
+        }
+
+        function mathmlNodeToLatex(node) {
+            if (!node) return "";
+            if (node.nodeType === Node.TEXT_NODE) {
+                return normalizeMathAtom(node.nodeValue || "");
+            }
+            if (node.nodeType !== Node.ELEMENT_NODE) return "";
+
+            const local = (node.localName || node.nodeName.split(":").pop()).toLowerCase();
+            const kids = Array.from(node.children);
+            const allLatex = () => Array.from(node.childNodes).map(mathmlNodeToLatex).join("");
+
+            switch (local) {
+                case "math":
+                case "mrow":
+                case "mstyle":
+                case "mpadded":
+                case "semantics":
+                    return allLatex();
+
+                case "annotation":
+                case "annotation-xml":
+                    return "";
+
+                case "mi":
+                case "mn":
+                case "mo":
+                case "mtext":
+                    return normalizeMathAtom(node.textContent);
+
+                case "mfrac":
+                    return `\\frac{${mathmlNodeToLatex(kids[0])}}{${mathmlNodeToLatex(kids[1])}}`;
+
+                case "msqrt":
+                    return `\\sqrt{${allLatex()}}`;
+
+                case "mroot":
+                    return `\\sqrt[${mathmlNodeToLatex(kids[1])}]{${mathmlNodeToLatex(kids[0])}}`;
+
+                case "msup":
+                    return `${mathmlNodeToLatex(kids[0])}^{${mathmlNodeToLatex(kids[1])}}`;
+
+                case "msub":
+                    return `${mathmlNodeToLatex(kids[0])}_{${mathmlNodeToLatex(kids[1])}}`;
+
+                case "msubsup":
+                    return `${mathmlNodeToLatex(kids[0])}_{${mathmlNodeToLatex(kids[1])}}^{${mathmlNodeToLatex(kids[2])}}`;
+
+                case "munder":
+                    return `${mathmlNodeToLatex(kids[0])}_{${mathmlNodeToLatex(kids[1])}}`;
+
+                case "mover":
+                    return `\\overset{${mathmlNodeToLatex(kids[1])}}{${mathmlNodeToLatex(kids[0])}}`;
+
+                case "munderover":
+                    return `${mathmlNodeToLatex(kids[0])}_{${mathmlNodeToLatex(kids[1])}}^{${mathmlNodeToLatex(kids[2])}}`;
+
+                case "mfenced": {
+                    const open = node.getAttribute("open") || "(";
+                    const close = node.getAttribute("close") || ")";
+                    const sep = node.getAttribute("separators") || ",";
+                    const inner = kids.map(mathmlNodeToLatex).join(sep + " ");
+                    return `\\left${open}${inner}\\right${close}`;
+                }
+
+                case "mtable": {
+                    const rows = kids.map(mtr =>
+                        Array.from(mtr.children).map(mathmlNodeToLatex).join(" & ")
+                    );
+                    return `\\begin{matrix}${rows.join(" \\\\ ")}\\end{matrix}`;
+                }
+
+                default:
+                    return allLatex();
+            }
+        }
+
+        function convertClipboardHtmlToStructuredText(rawHtml) {
+            if (!rawHtml) return { text: "", imageSrc: "", equationCount: 0 };
+
+            let equationCount = 0;
+
+            // Pra-proses komentar kondisional MS Word <!--[if gte msEquation 12]> ... <![endif]-->
+            let cleanedHtml = rawHtml
+                .replace(/<!--\[if[^\]]*msEquation[^\]]*\]>([\s\S]*?)<!\[endif\]-->/gi, "$1")
+                .replace(/<!--\[if[^\]]*\]>[\s\S]*?<!\[endif\]-->/gi, "");
+
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(cleanedHtml, "text/html");
+
+            // 1. Ambil gambar base64 / data URI jika tersedia di HTML clipboard
+            let imageSrc = "";
+            const imgCandidates = Array.from(doc.querySelectorAll("img"));
+            for (const img of imgCandidates) {
+                const src = img.getAttribute("src") || "";
+                // Abaikan gambar fallback equation kecil milik Word jika OMML/MathML juga tersedia
+                const isWordEqFallback = src.includes("clip_image") && (
+                    doc.querySelector("math") ||
+                    cleanedHtml.toLowerCase().includes("omath")
+                );
+                if (!isWordEqFallback && src.startsWith("data:image")) {
+                    imageSrc = src;
+                    break;
+                }
+            }
+
+            // 2. Ubah elemen MathML (<math>) menjadi token LaTeX ($ ... $)
+            doc.querySelectorAll("math").forEach(mathEl => {
+                // Cek apakah ada <annotation encoding="application/x-tex">
+                const texAnn = mathEl.querySelector('annotation[encoding*="tex" i], annotation[encoding*="latex" i]');
+                let latex = texAnn ? texAnn.textContent.trim() : mathmlNodeToLatex(mathEl).trim();
+                if (latex) {
+                    equationCount++;
+                    const isDisplay = mathEl.getAttribute("display") === "block";
+                    const token = isDisplay ? `$$${latex}$$` : `$${latex}$`;
+                    mathEl.replaceWith(doc.createTextNode(` ${token} `));
+                }
+            });
+
+            // 3. Ubah elemen OMML Word (<m:oMathPara> dan <m:oMath>) menjadi token LaTeX ($ ... $)
+            const allElements = Array.from(doc.body.querySelectorAll("*"));
+            allElements.forEach(el => {
+                if (!el.parentNode) return;
+                const local = (el.localName || el.nodeName.split(":").pop()).toLowerCase();
+                if (local === "omathpara" || local === "omath") {
+                    const latex = ommlNodeToLatex(el).trim();
+                    if (latex) {
+                        equationCount++;
+                        const token = local === "omathpara" ? `$$${latex}$$` : `$${latex}$`;
+                        el.replaceWith(doc.createTextNode(` ${token} `));
+                    }
+                }
+            });
+
+            // 4. Ubah <sup> dan <sub> HTML biasa (mis. x² atau H₂O dari browser/Docs) agar tidak hilang
+            doc.querySelectorAll("sup").forEach(supEl => {
+                const txt = supEl.textContent.trim();
+                if (txt) {
+                    equationCount++;
+                    supEl.replaceWith(doc.createTextNode(`$^{${txt}}$`));
+                }
+            });
+            doc.querySelectorAll("sub").forEach(subEl => {
+                const txt = subEl.textContent.trim();
+                if (txt) {
+                    equationCount++;
+                    subEl.replaceWith(doc.createTextNode(`$_{${txt}}$`));
+                }
+            });
+
+            // 5. Ekstrak teks dengan mempertahankan pemisahan paragraf & baris opsi A/B/C/D
+            const blockTags = new Set(["P", "DIV", "LI", "TR", "H1", "H2", "H3", "H4", "H5", "H6", "BR"]);
+            function walkText(node) {
+                if (!node) return "";
+                if (node.nodeType === Node.TEXT_NODE) {
+                    return node.nodeValue || "";
+                }
+                if (node.nodeType !== Node.ELEMENT_NODE) return "";
+                const tag = node.tagName.toUpperCase();
+                if (tag === "STYLE" || tag === "SCRIPT" || tag === "XML") return "";
+                if (tag === "BR") return "\n";
+                if (tag === "TD" || tag === "TH") {
+                    return Array.from(node.childNodes).map(walkText).join("") + "\t";
+                }
+                const inner = Array.from(node.childNodes).map(walkText).join("");
+                return blockTags.has(tag) ? `${inner}\n` : inner;
+            }
+
+            let structuredText = walkText(doc.body)
+                .replace(/\u00A0/g, " ")
+                .replace(/\$\s*\$/g, "") // Gabungkan sup/sub bersebelahan jika terpisah
+                .replace(/[ \t]+\n/g, "\n")
+                .replace(/\n{3,}/g, "\n\n")
+                .trim();
+
+            return { text: structuredText, imageSrc, equationCount };
+        }
+
+        function setupRichClipboardPasteHandler() {
+            const editorRoot = quillEditor.root;
+            editorRoot.addEventListener("paste", function(e) {
+                const cd = e.clipboardData || window.clipboardData;
+                if (!cd) return;
+
+                const htmlData = cd.getData("text/html") || "";
+                const plainData = cd.getData("text/plain") || "";
+                const items = Array.from(cd.items || []);
+                const imageItem = items.find(it => it.type && it.type.startsWith("image/"));
+
+                const hasRichMathOrHtml = Boolean(
+                    htmlData && (
+                        /omath|<math|<sup|<sub|msEquation/i.test(htmlData) ||
+                        imageItem ||
+                        /<img/i.test(htmlData)
+                    )
+                );
+
+                // Jika bukan paste equation/gambar/HTML khusus, biarkan atau tetap tangani rapi
+                if (!hasRichMathOrHtml && !imageItem) {
+                    return;
+                }
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                const badge = document.getElementById("paste-info-badge");
+
+                const applyInsertedPayload = (finalText, imgDataUrl, eqCount) => {
+                    const range = quillEditor.getSelection(true);
+                    let insertIndex = range ? range.index : quillEditor.getLength();
+
+                    if (finalText) {
+                        quillEditor.insertText(insertIndex, finalText + "\n", "user");
+                        insertIndex += finalText.length + 1;
+                    }
+
+                    if (imgDataUrl) {
+                        clipboardCapturedImage = imgDataUrl;
+                        quillEditor.insertEmbed(insertIndex, "image", imgDataUrl, "user");
+                        document.getElementById("extracted-image").src = imgDataUrl;
+                        document.getElementById("image-preview-container").classList.remove("hidden");
+                    }
+
+                    const statusParts = [];
+                    if (finalText) statusParts.push("Teks");
+                    if (eqCount > 0) statusParts.push(`${eqCount} Equation/Simbol`);
+                    if (imgDataUrl) statusParts.push("Gambar");
+
+                    if (badge && statusParts.length > 0) {
+                        badge.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Terdeteksi pada tempelan: <strong>${statusParts.join(" + ")}</strong>`;
+                        badge.classList.remove("hidden");
+                    }
+                };
+
+                const parsed = htmlData
+                    ? convertClipboardHtmlToStructuredText(htmlData)
+                    : { text: plainData, imageSrc: "", equationCount: 0 };
+
+                const finalText = (parsed.text || plainData || "").trim();
+
+                if (imageItem) {
+                    const file = imageItem.getAsFile();
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(ev) {
+                            applyInsertedPayload(finalText, ev.target.result || parsed.imageSrc, parsed.equationCount);
+                        };
+                        reader.readAsDataURL(file);
+                        return;
+                    }
+                }
+
+                applyInsertedPayload(finalText, parsed.imageSrc, parsed.equationCount);
+            }, true);
+        }
+
+        function updateLiveMathPreview() {
+            const soalVal = document.getElementById("soal-text").value.trim();
+            const aVal = document.getElementById("opsi-a").value.trim();
+            const bVal = document.getElementById("opsi-b").value.trim();
+            const cVal = document.getElementById("opsi-c").value.trim();
+            const dVal = document.getElementById("opsi-d").value.trim();
+
+            const box = document.getElementById("live-math-preview-box");
+            const soalDiv = document.getElementById("live-math-soal");
+            const opsiDiv = document.getElementById("live-math-opsi");
+
+            if (!soalVal && !aVal && !bVal && !cVal && !dVal) {
+                box.classList.add("hidden");
+                return;
+            }
+
+            box.classList.remove("hidden");
+            soalDiv.innerHTML = escapeHtml(soalVal || "(Butir soal belum diisi)");
+            opsiDiv.innerHTML = `
+                <div><strong>A.</strong> ${escapeHtml(aVal)}</div>
+                <div><strong>B.</strong> ${escapeHtml(bVal)}</div>
+                <div><strong>C.</strong> ${escapeHtml(cVal)}</div>
+                <div><strong>D.</strong> ${escapeHtml(dVal)}</div>
+            `;
+            renderMathInContainer(box);
         }
 
         function checkSessionStorage() {
@@ -470,9 +1054,14 @@
                 }
                 nomorUrut++;
             });
+
+            // Render seluruh Equation Matematika (LaTeX / KaTeX) di area cetak & pratinjau
+            renderMathInContainer(printList);
+            renderMathInContainer(tableBody);
         }
 
         function hapusGambarPreview() {
+            clipboardCapturedImage = "";
             document.getElementById("extracted-image").src = "";
             document.getElementById("image-preview-container").classList.add("hidden");
         }
@@ -480,51 +1069,80 @@
         function parseDataDariWord() {
             const htmlContent = quillEditor.root.innerHTML;
             const textContent = quillEditor.getText();
-            if (textContent.trim() === "") {
-                alert("Editor kosong!");
-                return;
-            }
-
             const parser = new DOMParser();
             const doc = parser.parseFromString(htmlContent, 'text/html');
             const imgTag = doc.querySelector('img');
             const previewContainer = document.getElementById("image-preview-container");
             const previewImg = document.getElementById("extracted-image");
 
-            if (imgTag && imgTag.src.startsWith('data:image')) {
-                previewImg.src = imgTag.src;
+            const detectedImgSrc = (imgTag && imgTag.src.startsWith('data:image'))
+                ? imgTag.src
+                : (clipboardCapturedImage || "");
+
+            if (textContent.trim() === "" && !detectedImgSrc) {
+                alert("Editor kosong!");
+                return;
+            }
+
+            if (detectedImgSrc) {
+                previewImg.src = detectedImgSrc;
                 previewContainer.classList.remove("hidden");
             } else {
                 hapusGambarPreview();
             }
 
-            const baris = textContent.split('\n').map(b => b.trim()).filter(b => b !== "");
+            // Pecah juga opsi sebaris seperti "A. ... B. ... C. ... D. ..." jika ditempel dalam 1 baris
+            const expandedLines = [];
+            textContent.split('\n').forEach(rawLine => {
+                const trimmed = rawLine.trim();
+                if (!trimmed) return;
+
+                // Deteksi jika terdapat opsi B., C., D. di tengah baris setelah opsi sebelumnya
+                const splitInline = trimmed.replace(/\s+(?=[B-Db-d][\.\)]\s+)/g, "\n");
+                splitInline.split('\n').forEach(part => {
+                    if (part.trim()) expandedLines.push(part.trim());
+                });
+            });
+
             let soalTeks = "";
             let opsiA = "", opsiB = "", opsiC = "", opsiD = "";
+            let currentTarget = "soal";
 
-            baris.forEach(line => {
-                if (line.match(/^[A|a][\.\)]/)) {
-                    opsiA = line.replace(/^[A|a][\.\)]\s*/, "");
-                } else if (line.match(/^[B|b][\.\)]/)) {
-                    opsiB = line.replace(/^[B|b][\.\)]\s*/, "");
-                } else if (line.match(/^[C|c][\.\)]/)) {
-                    opsiC = line.replace(/^[C|c][\.\)]\s*/, "");
-                } else if (line.match(/^[D|d][\.\)]/)) {
-                    opsiD = line.replace(/^[D|d][\.\)]\s*/, "");
+            expandedLines.forEach(line => {
+                if (line.match(/^[Aa][\.\)]\s*/)) {
+                    currentTarget = "A";
+                    opsiA = line.replace(/^[Aa][\.\)]\s*/, "");
+                } else if (line.match(/^[Bb][\.\)]\s*/)) {
+                    currentTarget = "B";
+                    opsiB = line.replace(/^[Bb][\.\)]\s*/, "");
+                } else if (line.match(/^[Cc][\.\)]\s*/)) {
+                    currentTarget = "C";
+                    opsiC = line.replace(/^[Cc][\.\)]\s*/, "");
+                } else if (line.match(/^[Dd][\.\)]\s*/)) {
+                    currentTarget = "D";
+                    opsiD = line.replace(/^[Dd][\.\)]\s*/, "");
                 } else {
-                    if (soalTeks === "") {
-                        soalTeks = line;
-                    } else {
-                        soalTeks += "\n" + line;
+                    if (currentTarget === "soal") {
+                        soalTeks = soalTeks === "" ? line : `${soalTeks}\n${line}`;
+                    } else if (currentTarget === "A") {
+                        opsiA += ` ${line}`;
+                    } else if (currentTarget === "B") {
+                        opsiB += ` ${line}`;
+                    } else if (currentTarget === "C") {
+                        opsiC += ` ${line}`;
+                    } else if (currentTarget === "D") {
+                        opsiD += ` ${line}`;
                     }
                 }
             });
 
             document.getElementById("soal-text").value = soalTeks;
-            document.getElementById("opsi-a").value = opsiA;
-            document.getElementById("opsi-b").value = opsiB;
-            document.getElementById("opsi-c").value = opsiC;
-            document.getElementById("opsi-d").value = opsiD;
+            document.getElementById("opsi-a").value = opsiA.trim();
+            document.getElementById("opsi-b").value = opsiB.trim();
+            document.getElementById("opsi-c").value = opsiC.trim();
+            document.getElementById("opsi-d").value = opsiD.trim();
+
+            updateLiveMathPreview();
         }
 
         async function handleSaveSoal(e) {
@@ -568,8 +1186,8 @@
 
                 await fetchDatabaseSoal();
                 document.getElementById("soal-form").reset();
-                hapusGambarPreview();
-                quillEditor.setText("");
+                bersihkanEditorTempel();
+                updateLiveMathPreview();
                 alert("Data berhasil disimpan beserta Kunci Jawaban!");
             } catch (err) {
                 console.error(err);
@@ -633,6 +1251,7 @@
                     quillEditor.setText(target.soal || "");
                 }
 
+                updateLiveMathPreview();
                 await fetchDatabaseSoal();
 
                 document.getElementById("soal-form").scrollIntoView({ behavior: "smooth", block: "center" });
