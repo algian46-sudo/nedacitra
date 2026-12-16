@@ -226,7 +226,10 @@
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <h2 class="text-lg font-semibold text-teal-400">Data Pegawai</h2>
-        <button onclick="openModal('pegawai')" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Pegawai</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-pegawai" onclick="initiateBulkDelete('pegawai')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('pegawai')" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Pegawai</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
         <input type="text" id="search-pegawai" oninput="filterTable('pegawai')" placeholder="🔍 Cari nama, NIP, jabatan, atau kontak..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -236,6 +239,7 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-pegawai" onchange="toggleSelectAll('pegawai', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></th>
            <th class="px-5 py-3 text-left text-xs font-semibold text-teal-400 uppercase">No</th>
            <th class="px-5 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Nama</th>
            <th class="px-5 py-3 text-left text-xs font-semibold text-teal-400 uppercase">NIP</th>
@@ -259,7 +263,10 @@
          <h2 class="text-lg font-semibold text-teal-400">Data Pengurus Barang / PKS Sarpras</h2>
          <p class="text-xs text-slate-400 mt-0.5">Kelola daftar pengurus barang / PKS Sarpras untuk penandatangan Berita Acara &amp; administrasi</p>
         </div>
-        <button onclick="openModal('pengurus')" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Pengurus</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-pengurus" onclick="initiateBulkDelete('pengurus')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('pengurus')" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Pengurus</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
         <input type="text" id="search-pengurus" oninput="filterTable('pengurus')" placeholder="🔍 Cari nama, NIP, atau jabatan..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -269,6 +276,7 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-pengurus" onchange="toggleSelectAll('pengurus', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></th>
            <th class="px-5 py-3 text-left text-xs font-semibold text-teal-400 uppercase">No</th>
            <th class="px-5 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Nama</th>
            <th class="px-5 py-3 text-left text-xs font-semibold text-teal-400 uppercase">NIP</th>
@@ -291,24 +299,29 @@
          <h2 class="text-lg font-semibold text-emerald-400">Data Barang Modal</h2>
          <p class="text-xs text-slate-400 mt-0.5">Aset tetap/modal dengan pantauan posisi: di Sarpras, dipinjam, atau sudah diserahkan</p>
         </div>
-        <button onclick="openModal('barangmodal')" class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Barang Modal</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-barangmodal" onclick="initiateBulkDelete('barangmodal')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('barangmodal')" class="px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Barang Modal</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
-        <input type="text" id="search-barangmodal" oninput="filterTable('barangmodal')" placeholder="🔍 Cari kode, nama barang, atau ruang..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <input type="text" id="search-barangmodal" oninput="filterTable('barangmodal')" placeholder="🔍 Cari kode, nama barang, atau tahun..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
         <span id="count-barangmodal" class="text-xs text-slate-400"></span>
        </div>
        <div class="overflow-x-auto">
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-barangmodal" onchange="toggleSelectAll('barangmodal', this.checked)" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">No</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Kode</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Nama Barang</th>
-           <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Ruang</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Satuan</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Di Sarpras</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Dipinjam</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Diserahkan</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Total</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Tahun</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-emerald-400 uppercase">Aksi</th>
           </tr>
          </thead>
@@ -324,12 +337,16 @@
          <h3 class="text-base font-semibold text-emerald-400">📋 Riwayat Realisasi &amp; Transaksi Barang Modal</h3>
          <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian, peminjaman, maupun penyerahan Barang Modal beserta tombol siap cetak BA</p>
         </div>
-        <input type="text" id="search-riwayat-barangmodal" oninput="renderCategoryHistoryPanel('barangmodal')" placeholder="🔍 Filter riwayat barang modal..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-riwayat-barangmodal" onclick="initiateBulkDelete('riwayat-barangmodal')" class="hidden px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <input type="text" id="search-riwayat-barangmodal" oninput="renderCategoryHistoryPanel('barangmodal')" placeholder="🔍 Filter riwayat barang modal..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        </div>
        </div>
        <div class="overflow-x-auto">
         <table class="w-full text-sm">
          <thead class="bg-slate-900/60">
           <tr>
+           <th class="px-3 py-2 text-center w-10"><input type="checkbox" id="select-all-riwayat-barangmodal" onchange="toggleSelectAllHistory('barangmodal', this.checked)" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer"></th>
            <th class="px-4 py-2 text-left text-slate-400">No / ID</th>
            <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
            <th class="px-4 py-2 text-left text-slate-400">Barang</th>
@@ -353,7 +370,10 @@
          <h2 class="text-lg font-semibold text-teal-400">Data Barang Habis Pakai</h2>
          <p class="text-xs text-slate-400 mt-0.5">Terpisah dari Barang Modal &amp; ATK, lengkap dengan realisasi pemakaian</p>
         </div>
-        <button onclick="openModal('habispakai')" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Habis Pakai</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-habispakai" onclick="initiateBulkDelete('habispakai')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('habispakai')" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Habis Pakai</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
         <input type="text" id="search-habispakai" oninput="filterTable('habispakai')" placeholder="🔍 Cari kode atau nama barang habis pakai..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -363,11 +383,15 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-habispakai" onchange="toggleSelectAll('habispakai', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">No</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Kode</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Nama Barang</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Satuan</th>
-           <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Stok Tersedia</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Di Sarpras</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Dipinjam</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Diserahkan</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Total</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Tahun</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Aksi</th>
           </tr>
@@ -383,12 +407,16 @@
          <h3 class="text-base font-semibold text-teal-400">📋 Riwayat Realisasi &amp; Transaksi (Habis Pakai)</h3>
          <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi Barang Habis Pakai beserta tombol cetak dan hapus (stok kembali ke Sarpras)</p>
         </div>
-        <input type="text" id="search-riwayat-habispakai" oninput="renderCategoryHistoryPanel('habispakai')" placeholder="🔍 Filter riwayat habis pakai..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-riwayat-habispakai" onclick="initiateBulkDelete('riwayat-habispakai')" class="hidden px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <input type="text" id="search-riwayat-habispakai" oninput="renderCategoryHistoryPanel('habispakai')" placeholder="🔍 Filter riwayat habis pakai..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        </div>
        </div>
        <div class="overflow-x-auto">
         <table class="w-full text-sm">
          <thead class="bg-slate-900/60">
           <tr>
+           <th class="px-3 py-2 text-center w-10"><input type="checkbox" id="select-all-riwayat-habispakai" onchange="toggleSelectAllHistory('habispakai', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></th>
            <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
            <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
            <th class="px-4 py-2 text-left text-slate-400">Barang</th>
@@ -412,7 +440,10 @@
          <h2 class="text-lg font-semibold text-cyan-400">Data Alat Tulis Kantor (ATK)</h2>
          <p class="text-xs text-slate-400 mt-0.5">Kelola stok ATK terpisah dan catat realisasi pemakaiannya</p>
         </div>
-        <button onclick="openModal('atk')" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-teal-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah ATK</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-atk" onclick="initiateBulkDelete('atk')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('atk')" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-teal-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah ATK</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
         <input type="text" id="search-atk" oninput="filterTable('atk')" placeholder="🔍 Cari kode atau nama ATK..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -422,11 +453,15 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-atk" onchange="toggleSelectAll('atk', this.checked)" class="w-4 h-4 accent-cyan-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">No</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Kode</th>
-           <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Nama ATK</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Nama Barang</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Satuan</th>
-           <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Stok Tersedia</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Di Sarpras</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Dipinjam</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Diserahkan</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Total</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Tahun</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Aksi</th>
           </tr>
@@ -443,12 +478,16 @@
          <h3 class="text-base font-semibold text-cyan-400">📋 Riwayat Realisasi &amp; Transaksi ATK</h3>
          <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi ATK beserta tombol siap cetak BA</p>
         </div>
-        <input type="text" id="search-riwayat-atk" oninput="renderCategoryHistoryPanel('atk')" placeholder="🔍 Filter riwayat ATK..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-riwayat-atk" onclick="initiateBulkDelete('riwayat-atk')" class="hidden px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <input type="text" id="search-riwayat-atk" oninput="renderCategoryHistoryPanel('atk')" placeholder="🔍 Filter riwayat ATK..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        </div>
        </div>
        <div class="overflow-x-auto">
         <table class="w-full text-sm">
          <thead class="bg-slate-900/60">
           <tr>
+           <th class="px-3 py-2 text-center w-10"><input type="checkbox" id="select-all-riwayat-atk" onchange="toggleSelectAllHistory('atk', this.checked)" class="w-4 h-4 accent-cyan-500 rounded cursor-pointer"></th>
            <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
            <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
            <th class="px-4 py-2 text-left text-slate-400">Barang</th>
@@ -472,7 +511,10 @@
          <h2 class="text-lg font-semibold text-sky-400">Data Barang Persediaan</h2>
          <p class="text-xs text-slate-400 mt-0.5">Kelola stok barang persediaan dalam tab tersendiri dengan aturan laporan &amp; transaksi yang sama</p>
         </div>
-        <button onclick="openModal('persediaan')" class="px-4 py-2 bg-gradient-to-r from-sky-500 to-cyan-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Persediaan</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-persediaan" onclick="initiateBulkDelete('persediaan')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('persediaan')" class="px-4 py-2 bg-gradient-to-r from-sky-500 to-cyan-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Persediaan</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
         <input type="text" id="search-persediaan" oninput="filterTable('persediaan')" placeholder="🔍 Cari kode atau nama barang persediaan..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -482,11 +524,15 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-persediaan" onchange="toggleSelectAll('persediaan', this.checked)" class="w-4 h-4 accent-sky-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">No</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Kode</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Nama Barang</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Satuan</th>
-           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Stok Tersedia</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Di Sarpras</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Dipinjam</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Diserahkan</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Total</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Tahun</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-sky-400 uppercase">Aksi</th>
           </tr>
@@ -503,12 +549,16 @@
          <h3 class="text-base font-semibold text-sky-400">📋 Riwayat Realisasi &amp; Transaksi Persediaan</h3>
          <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi Barang Persediaan beserta tombol siap cetak BA</p>
         </div>
-        <input type="text" id="search-riwayat-persediaan" oninput="renderCategoryHistoryPanel('persediaan')" placeholder="🔍 Filter riwayat persediaan..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-riwayat-persediaan" onclick="initiateBulkDelete('riwayat-persediaan')" class="hidden px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <input type="text" id="search-riwayat-persediaan" oninput="renderCategoryHistoryPanel('persediaan')" placeholder="🔍 Filter riwayat persediaan..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        </div>
        </div>
        <div class="overflow-x-auto">
         <table class="w-full text-sm">
          <thead class="bg-slate-900/60">
           <tr>
+           <th class="px-3 py-2 text-center w-10"><input type="checkbox" id="select-all-riwayat-persediaan" onchange="toggleSelectAllHistory('persediaan', this.checked)" class="w-4 h-4 accent-sky-500 rounded cursor-pointer"></th>
            <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
            <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
            <th class="px-4 py-2 text-left text-slate-400">Barang</th>
@@ -532,7 +582,10 @@
          <h2 class="text-lg font-semibold text-indigo-400">Data Barang Non Inventaris</h2>
          <p class="text-xs text-slate-400 mt-0.5">Kelola stok barang non inventaris dalam tab tersendiri dengan aturan laporan &amp; transaksi yang sama</p>
         </div>
-        <button onclick="openModal('noninventaris')" class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Non Inventaris</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-noninventaris" onclick="initiateBulkDelete('noninventaris')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('noninventaris')" class="px-4 py-2 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Non Inventaris</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
         <input type="text" id="search-noninventaris" oninput="filterTable('noninventaris')" placeholder="🔍 Cari kode atau nama barang non inventaris..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -542,11 +595,15 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-noninventaris" onchange="toggleSelectAll('noninventaris', this.checked)" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">No</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Kode</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Nama Barang</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Satuan</th>
-           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Stok Tersedia</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Di Sarpras</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Dipinjam</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Diserahkan</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Total</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Tahun</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-indigo-400 uppercase">Aksi</th>
           </tr>
@@ -563,12 +620,16 @@
          <h3 class="text-base font-semibold text-indigo-400">📋 Riwayat Realisasi &amp; Transaksi Non Inventaris</h3>
          <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi Barang Non Inventaris beserta tombol siap cetak BA</p>
         </div>
-        <input type="text" id="search-riwayat-noninventaris" oninput="renderCategoryHistoryPanel('noninventaris')" placeholder="🔍 Filter riwayat non inventaris..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-riwayat-noninventaris" onclick="initiateBulkDelete('riwayat-noninventaris')" class="hidden px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <input type="text" id="search-riwayat-noninventaris" oninput="renderCategoryHistoryPanel('noninventaris')" placeholder="🔍 Filter riwayat non inventaris..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        </div>
        </div>
        <div class="overflow-x-auto">
         <table class="w-full text-sm">
          <thead class="bg-slate-900/60">
           <tr>
+           <th class="px-3 py-2 text-center w-10"><input type="checkbox" id="select-all-riwayat-noninventaris" onchange="toggleSelectAllHistory('noninventaris', this.checked)" class="w-4 h-4 accent-indigo-500 rounded cursor-pointer"></th>
            <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
            <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
            <th class="px-4 py-2 text-left text-slate-400">Barang</th>
@@ -592,7 +653,10 @@
          <h2 class="text-lg font-semibold text-fuchsia-400">Data Barang Hibah</h2>
          <p class="text-xs text-slate-400 mt-0.5">Kelola stok barang hibah dalam tab tersendiri dengan aturan laporan &amp; transaksi yang sama</p>
         </div>
-        <button onclick="openModal('hibah')" class="px-4 py-2 bg-gradient-to-r from-fuchsia-500 to-pink-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Hibah</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-hibah" onclick="initiateBulkDelete('hibah')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('hibah')" class="px-4 py-2 bg-gradient-to-r from-fuchsia-500 to-pink-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Hibah</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex flex-col sm:flex-row gap-3 justify-between items-center">
         <input type="text" id="search-hibah" oninput="filterTable('hibah')" placeholder="🔍 Cari kode atau nama barang hibah..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -602,11 +666,15 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-hibah" onchange="toggleSelectAll('hibah', this.checked)" class="w-4 h-4 accent-fuchsia-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">No</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Kode</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Nama Barang</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Satuan</th>
-           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Stok Tersedia</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Di Sarpras</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Dipinjam</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Diserahkan</th>
+           <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Total</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Tahun</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-fuchsia-400 uppercase">Aksi</th>
           </tr>
@@ -623,12 +691,16 @@
          <h3 class="text-base font-semibold text-fuchsia-400">📋 Riwayat Realisasi &amp; Transaksi Hibah</h3>
          <p class="text-xs text-slate-400">Menampilkan realisasi pemakaian &amp; transaksi Barang Hibah beserta tombol siap cetak BA</p>
         </div>
-        <input type="text" id="search-riwayat-hibah" oninput="renderCategoryHistoryPanel('hibah')" placeholder="🔍 Filter riwayat hibah..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-riwayat-hibah" onclick="initiateBulkDelete('riwayat-hibah')" class="hidden px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <input type="text" id="search-riwayat-hibah" oninput="renderCategoryHistoryPanel('hibah')" placeholder="🔍 Filter riwayat hibah..." class="w-full sm:w-64 px-3 py-1.5 text-xs bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
+        </div>
        </div>
        <div class="overflow-x-auto">
         <table class="w-full text-sm">
          <thead class="bg-slate-900/60">
           <tr>
+           <th class="px-3 py-2 text-center w-10"><input type="checkbox" id="select-all-riwayat-hibah" onchange="toggleSelectAllHistory('hibah', this.checked)" class="w-4 h-4 accent-fuchsia-500 rounded cursor-pointer"></th>
            <th class="px-4 py-2 text-left text-slate-400">No. Surat / ID</th>
            <th class="px-4 py-2 text-left text-slate-400">Jenis</th>
            <th class="px-4 py-2 text-left text-slate-400">Barang</th>
@@ -652,7 +724,10 @@
          <h2 class="text-lg font-semibold text-amber-400">Peminjaman Reguler</h2>
          <p class="text-xs text-slate-400 mt-0.5">Peminjaman barang modal dengan jadwal pengembalian (mendukung multi-item dalam 1 ID Pinjam)</p>
         </div>
-        <button onclick="openModal('peminjaman')" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Peminjaman</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-peminjaman" onclick="initiateBulkDelete('peminjaman')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('peminjaman')" class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Tambah Peminjaman</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex justify-between items-center">
         <input type="text" id="search-peminjaman" oninput="filterTable('peminjaman')" placeholder="🔍 Cari ID pinjam, barang, atau peminjam..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -662,6 +737,7 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-peminjaman" onchange="toggleSelectAll('peminjaman', this.checked)" class="w-4 h-4 accent-amber-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-amber-400 uppercase">ID Pinjam</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-amber-400 uppercase">Barang</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-amber-400 uppercase">Peminjam</th>
@@ -685,6 +761,7 @@
          <p class="text-xs text-slate-400 mt-0.5">Catatan terpisah untuk penggunaan jam pelajaran (mendukung multi-item dalam 1 Kode Log &amp; cetak BA)</p>
         </div>
         <div class="flex flex-wrap gap-2">
+         <button id="bulk-del-peminjaman_sementara" onclick="initiateBulkDelete('peminjaman_sementara')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
          <button onclick="openPrintSementaraModal()" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-cyan-300 border border-cyan-500/40 rounded-lg font-medium text-sm transition-all">🖨️ Cetak Lembaran (A4)</button>
          <button onclick="openModal('peminjaman_sementara')" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Catat Pemakaian Harian</button>
         </div>
@@ -697,6 +774,7 @@
         <table class="w-full text-sm">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-peminjaman_sementara" onchange="toggleSelectAll('peminjaman_sementara', this.checked)" class="w-4 h-4 accent-cyan-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Kode</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Barang</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-cyan-400 uppercase">Pemakai</th>
@@ -718,7 +796,10 @@
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <h2 class="text-lg font-semibold text-teal-400">Data Pengembalian Reguler</h2>
-        <button onclick="openModal('pengembalian')" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Catat Pengembalian</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-pengembalian" onclick="initiateBulkDelete('pengembalian')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('pengembalian')" class="px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Catat Pengembalian</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex justify-between items-center">
         <input type="text" id="search-pengembalian" oninput="filterTable('pengembalian')" placeholder="🔍 Cari ID kembali, ID pinjam, barang, atau peminjam..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -728,6 +809,7 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-pengembalian" onchange="toggleSelectAll('pengembalian', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">ID Kembali</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">ID Pinjam</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-teal-400 uppercase">Peminjam</th>
@@ -752,7 +834,10 @@
          <h2 class="text-lg font-semibold text-purple-400">Data Penyerahan / Serah Terima Barang</h2>
          <p class="text-xs text-slate-400 mt-0.5">Barang yang diserahkan berpindah dari Sarpras ke pemegang/penerima (mendukung multi-item dalam 1 No. BA)</p>
         </div>
-        <button onclick="openModal('penyerahan')" class="px-4 py-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Catat Penyerahan</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-penyerahan" onclick="initiateBulkDelete('penyerahan')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('penyerahan')" class="px-4 py-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Catat Penyerahan</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex justify-between items-center">
         <input type="text" id="search-penyerahan" oninput="filterTable('penyerahan')" placeholder="🔍 Cari no BA, barang, pihak pertama, atau penerima..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -762,6 +847,7 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-penyerahan" onchange="toggleSelectAll('penyerahan', this.checked)" class="w-4 h-4 accent-purple-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-purple-400 uppercase">No. BA</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-purple-400 uppercase">Barang</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-purple-400 uppercase">Jumlah</th>
@@ -782,7 +868,10 @@
       <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 rounded-2xl shadow-sm border border-slate-700 overflow-hidden">
        <div class="p-5 border-b border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <h2 class="text-lg font-semibold text-rose-400">Data Barang Rusak</h2>
-        <button onclick="openModal('barangrusak')" class="px-4 py-2 bg-gradient-to-r from-rose-500 to-red-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Lapor Kerusakan</button>
+        <div class="flex flex-wrap items-center gap-2">
+         <button id="bulk-del-barangrusak" onclick="initiateBulkDelete('barangrusak')" class="hidden px-3.5 py-2 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 rounded-lg font-medium text-xs transition-all">🗑️ Hapus Terpilih (<span class="bulk-count">0</span>)</button>
+         <button onclick="openModal('barangrusak')" class="px-4 py-2 bg-gradient-to-r from-rose-500 to-red-600 text-white rounded-lg font-medium text-sm hover:shadow-lg transition-all">+ Lapor Kerusakan</button>
+        </div>
        </div>
        <div class="px-5 py-3 bg-slate-800/60 border-b border-slate-700/70 flex justify-between items-center">
         <input type="text" id="search-barangrusak" oninput="filterTable('barangrusak')" placeholder="🔍 Cari ID laporan, barang, ruang, atau status..." class="w-full sm:w-80 px-3.5 py-2 text-sm bg-slate-700/50 border border-slate-600 text-slate-100 rounded-lg outline-none">
@@ -792,6 +881,7 @@
         <table class="w-full">
          <thead class="bg-slate-700/50">
           <tr>
+           <th class="px-3 py-3 text-center w-10"><input type="checkbox" id="select-all-barangrusak" onchange="toggleSelectAll('barangrusak', this.checked)" class="w-4 h-4 accent-rose-500 rounded cursor-pointer"></th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-rose-400 uppercase">ID Laporan</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-rose-400 uppercase">Barang</th>
            <th class="px-4 py-3 text-left text-xs font-semibold text-rose-400 uppercase">Ruang</th>
@@ -1004,12 +1094,12 @@
    </div>
   </div>
 
-  <!-- Modal Delete Confirmation -->
+  <!-- Modal Delete Confirmation (Single & Bulk) -->
   <div id="delete-modal" class="fixed inset-0 z-50 hidden">
    <div class="modal-backdrop absolute inset-0 bg-black/50" onclick="cancelDelete()"></div>
    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl border border-red-500/30 confirm-modal p-6">
     <h3 class="text-lg font-bold text-red-400 mb-2">⚠️ Konfirmasi Penghapusan</h3>
-    <p class="text-slate-300 mb-4">Masukkan kode konfirmasi untuk menghapus data ini.</p>
+    <p id="delete-description" class="text-slate-300 mb-4">Masukkan kode konfirmasi untuk menghapus data ini.</p>
     <p class="text-sm text-slate-400 mb-4">
 Masukkan kode konfirmasi penghapusan.
 </p>
@@ -1161,7 +1251,7 @@ Masukkan kode konfirmasi penghapusan.
      <p id="sem-p-subtitle" style="margin: 3px 0 0 0; font-size: 9.5pt;">Tanggal Cetak: -</p>
     </div>
 
-    <table style="width: 100%; border-collapse: collapse: 1px solid #000; font-size: 9pt;">
+    <table style="width: 100%; border-collapse: collapse; border: 1px solid #000; font-size: 9pt;">
      <thead>
       <tr style="background: #f1f5f9;">
        <th style="border: 1px solid #000; padding: 5px; width: 32px; text-align: center;">No</th>
@@ -1369,53 +1459,56 @@ Masukkan kode konfirmasi penghapusan.
 
   <script>
     let CURRENT_USER = null;
-let DELETE_CODE = '';
+    let DELETE_CODE = '';
 
-const SB_STORAGE_URL = 'sarpras_sb_url';
-const SB_STORAGE_KEY = 'sarpras_sb_anon_key';
-const DEFAULT_SUPABASE_URL = 'https://xtlxkhpiosqulnehmixb.supabase.co';
-const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bHhraHBpb3NxdWxuZWhtaXhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTIxNTksImV4cCI6MjExMjQ4ODE1OX0.PwKSo-x0RpbJH_WGJA45fK9t8drIhiWOjWljVPnRmOI';
+    const SB_STORAGE_URL = 'sarpras_sb_url';
+    const SB_STORAGE_KEY = 'sarpras_sb_anon_key';
+    const DEFAULT_SUPABASE_URL = 'https://xtlxkhpiosqulnehmixb.supabase.co';
+    const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0bHhraHBpb3NxdWxuZWhtaXhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTIxNTksImV4cCI6MjExMjQ4ODE1OX0.PwKSo-x0RpbJH_WGJA45fK9t8drIhiWOjWljVPnRmOI';
 
-const KNOWN_CATEGORIES = [
-    'Barang Modal',
-    'Habis Pakai',
-    'ATK',
-    'Persediaan',
-    'Non Inventaris',
-    'Hibah'
-];
+    const KNOWN_CATEGORIES = [
+        'Barang Modal',
+        'Habis Pakai',
+        'ATK',
+        'Persediaan',
+        'Non Inventaris',
+        'Hibah'
+    ];
 
-const STOCK_TAB_KEYS = [
-    'barangmodal',
-    'habispakai',
-    'atk',
-    'persediaan',
-    'noninventaris',
-    'hibah'
-];
+    const STOCK_TAB_KEYS = [
+        'barangmodal',
+        'habispakai',
+        'atk',
+        'persediaan',
+        'noninventaris',
+        'hibah'
+    ];
 
-const KATEGORI_BY_KEY = {
-    barangmodal: 'Barang Modal',
-    habispakai: 'Habis Pakai',
-    atk: 'ATK',
-    persediaan: 'Persediaan',
-    noninventaris: 'Non Inventaris',
-    hibah: 'Hibah'
-};
+    const KATEGORI_BY_KEY = {
+        barangmodal: 'Barang Modal',
+        habispakai: 'Habis Pakai',
+        atk: 'ATK',
+        persediaan: 'Persediaan',
+        noninventaris: 'Non Inventaris',
+        hibah: 'Hibah'
+    };
 
-const MULTI_ITEM_MODAL_KEYS = [
-    'peminjaman',
-    'peminjaman_sementara',
-    'penyerahan'
-];
+    const MULTI_ITEM_MODAL_KEYS = [
+        'peminjaman',
+        'peminjaman_sementara',
+        'penyerahan'
+    ];
 
-let supabaseClient = null;
-let cachedRecords = {};
-let currentModal = null;
-let editRecordId = null;
-let deleteTargetKey = null;
-let deleteTargetId = null;
-let multiItemDrafts = [];
+    let supabaseClient = null;
+    let cachedRecords = {};
+    let currentModal = null;
+    let editRecordId = null;
+    let deleteTargetKey = null;
+    let deleteTargetId = null;
+    let bulkDeleteTargets = []; // [{ key, id, row }]
+    let selectedRowIds = {}; // { [keyOrHistoryKey]: Set<string> }
+    let historyRowMap = {}; // { [historyKey]: Map<string, itemObj> }
+    let multiItemDrafts = [];
 
     const TABLES = {
       pegawai: 'pegawai',
@@ -1615,6 +1708,15 @@ let multiItemDrafts = [];
       }
     };
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function getSupabaseCredentials() {
       const url = (localStorage.getItem(SB_STORAGE_URL) || DEFAULT_SUPABASE_URL || '').trim();
       const key = (localStorage.getItem(SB_STORAGE_KEY) || DEFAULT_SUPABASE_ANON_KEY || '').trim();
@@ -1668,96 +1770,56 @@ let multiItemDrafts = [];
     }
 
     async function handleLogin(event) {
+      event.preventDefault();
 
-    event.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+      const errorDiv = document.getElementById('login-error');
 
-    const username = document
-        .getElementById('login-username')
-        .value
-        .trim();
-
-    const password = document
-        .getElementById('login-password')
-        .value
-        .trim();
-
-    const errorDiv =
-        document.getElementById('login-error');
-
-    try {
-
-        const client =
-            supabaseClient || initSupabaseClient();
-
+      try {
+        const client = supabaseClient || initSupabaseClient();
         const { data, error } = await client
-            .from('users_admin')
-            .select('*')
-            .eq('username', username)
-            .eq('password', password)
-            .eq('aktif', true);
+          .from('users_admin')
+          .select('*')
+          .eq('username', username)
+          .eq('password', password)
+          .eq('aktif', true);
 
-        console.log('DATA LOGIN:', data);
-        console.log('ERROR LOGIN:', error);
-
-        if (error) {
-            throw error;
-        }
+        if (error) throw error;
 
         if (!data || data.length === 0) {
-
-            errorDiv.textContent =
-                '❌ Username atau password salah!';
-
-            errorDiv.classList.remove('hidden');
-
-            return;
+          errorDiv.textContent = '❌ Username atau password salah!';
+          errorDiv.classList.remove('hidden');
+          return;
         }
 
         CURRENT_USER = data[0];
+        DELETE_CODE = CURRENT_USER.delete_code || '';
+        sessionStorage.setItem('sarpras_user', JSON.stringify(CURRENT_USER));
 
-        DELETE_CODE =
-            CURRENT_USER.delete_code || '';
-
-        sessionStorage.setItem(
-            'sarpras_user',
-            JSON.stringify(CURRENT_USER)
-        );
-
-        document
-            .getElementById('login-screen')
-            .classList.add('hidden');
-
-        document
-            .getElementById('app')
-            .classList.remove('hidden');
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app').classList.remove('hidden');
 
         updateDate();
-
         await preloadMasterOptions();
-
         updateStats();
-
-        showToast(
-            `✅ Selamat datang ${CURRENT_USER.username}`,
-            'success'
-        );
-
-    } catch (err) {
-    console.log(err);
-}
-}
+        showToast(`✅ Selamat datang ${CURRENT_USER.username}`, 'success');
+      } catch (err) {
+        console.log(err);
+        if (errorDiv) {
+          errorDiv.textContent = '❌ Gagal login: ' + (err.message || 'Kesalahan koneksi');
+          errorDiv.classList.remove('hidden');
+        }
+      }
+    }
 
     function handleLogout() {
-    if (
-        !confirm('Anda yakin ingin keluar?')
-    ) return;
-    sessionStorage.removeItem(
-        'sarpras_user'
-    );
-    CURRENT_USER = null;
-    DELETE_CODE = '';
-    location.reload();
-}
+      if (!confirm('Anda yakin ingin keluar?')) return;
+      sessionStorage.removeItem('sarpras_user');
+      CURRENT_USER = null;
+      DELETE_CODE = '';
+      location.reload();
+    }
 
     function updateDate() {
       const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
@@ -1779,8 +1841,9 @@ let multiItemDrafts = [];
       if (!pinRes.error) cachedRecords.peminjaman = pinRes.data || [];
     }
 
-    function filterBarangByKategori(kategori, onlyAvailable = false) {
+    function filterBarangByKategori(kategori, onlyAvailable = false, searchQuery = '') {
       const items = cachedRecords.barang || [];
+      const q = String(searchQuery || '').toLowerCase().trim();
       return items.filter(b => {
         const kat = b.kategori || 'Barang Modal';
         const matchKat = !kategori
@@ -1789,24 +1852,90 @@ let multiItemDrafts = [];
             ? !KNOWN_CATEGORIES.includes(kat)
             : kat === kategori);
         const matchStok = onlyAvailable ? ((b.stok_sarpras ?? 0) > 0) : true;
-        return matchKat && matchStok;
+        const matchSearch = !q || [b.nama, b.kode, b.tahun, kat].some(v => String(v ?? '').toLowerCase().includes(q));
+        return matchKat && matchStok && matchSearch;
       });
+    }
+
+    function formatBarangSearchResultItem(b, index, onPickExpr) {
+      const stokSarpras = b.stok_sarpras ?? 0;
+      const tahun = b.tahun || '-';
+      const satuan = b.satuan ? ` ${b.satuan}` : '';
+      return `
+        <button type="button" onclick="${onPickExpr}" class="w-full text-left px-3 py-2 hover:bg-teal-500/15 focus:bg-teal-500/15 transition flex items-center justify-between gap-2 text-xs border-b border-slate-800 last:border-b-0">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-100 truncate">${escapeHtml(b.nama || '-')}</div>
+            <div class="text-[11px] text-slate-400">Tahun Perolehan: <span class="text-cyan-300 font-medium">${escapeHtml(tahun)}</span>${b.kode ? ` • Kode: <span class="font-mono text-slate-300">${escapeHtml(b.kode)}</span>` : ''}</div>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold">Stok Sarpras: ${stokSarpras}${escapeHtml(satuan)}</span>
+        </button>
+      `;
+    }
+
+    function renderSingleBarangSearchResults(form, kategori, onlyAvailable, query, selectedValue = '') {
+      const box = form?.querySelector('[data-role="single-barang-search-results"]');
+      if (!box) return;
+      const matches = filterBarangByKategori(kategori, onlyAvailable, query);
+      if (!matches.length) {
+        box.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 italic">Tidak ada barang yang cocok dengan pencarian "${escapeHtml(query)}".</div>`;
+        box.classList.remove('hidden');
+        return;
+      }
+      box.innerHTML = matches.slice(0, 12).map((b, idx) => {
+        const safeName = String(b.nama || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return formatBarangSearchResultItem(b, idx, `pickSingleBarangFromSearch(this, '${safeName}')`);
+      }).join('');
+      box.classList.remove('hidden');
+    }
+
+    function handleSingleBarangSearchInput(inputEl, onlyAvailable = true) {
+      const form = inputEl.closest('form');
+      if (!form) return;
+      const kat = form.querySelector('[name="kategori"]')?.value || '';
+      const sel = form.querySelector('[name="nama_barang"]');
+      renderSingleBarangSearchResults(form, kat, onlyAvailable, inputEl.value, sel?.value || '');
+    }
+
+    function pickSingleBarangFromSearch(btnEl, namaBarang) {
+      const form = btnEl.closest('form');
+      if (!form) return;
+      const sel = form.querySelector('[name="nama_barang"]');
+      const searchInput = form.querySelector('[data-role="single-barang-search-input"]');
+      const box = form.querySelector('[data-role="single-barang-search-results"]');
+      if (sel) {
+        if (!Array.from(sel.options).some(o => o.value === namaBarang)) {
+          const item = (cachedRecords.barang || []).find(b => b.nama === namaBarang);
+          const opt = document.createElement('option');
+          opt.value = namaBarang;
+          opt.textContent = item ? `${item.nama} — Di Sarpras: ${item.stok_sarpras ?? 0} ${item.satuan || ''} (${item.tahun || '-'})` : namaBarang;
+          sel.appendChild(opt);
+        }
+        sel.value = namaBarang;
+      }
+      if (searchInput) searchInput.value = namaBarang;
+      if (box) box.classList.add('hidden');
     }
 
     function populateBarangSelect(form, kategori, onlyAvailable = false, selectedValue = '') {
       const brgSelect = form?.querySelector('[name="nama_barang"]');
       if (!brgSelect) return;
-      const filtered = filterBarangByKategori(kategori, onlyAvailable);
+      const filtered = filterBarangByKategori(kategori, onlyAvailable, '');
       const placeholderText = !kategori
         ? 'Pilih Kategori Barang terlebih dahulu'
         : (filtered.length === 0 ? `Tidak ada barang ${onlyAvailable ? 'tersedia ' : ''}untuk kategori ${kategori}` : `Pilih Barang (${kategori})`);
 
       brgSelect.innerHTML = `<option value="">${placeholderText}</option>` + filtered.map(b => {
+        const thnLabel = b.tahun ? ` • Thn: ${b.tahun}` : '';
         const label = onlyAvailable
-          ? `${b.nama} — Di Sarpras: ${b.stok_sarpras ?? 0} ${b.satuan || ''}`
-          : `${b.nama} (${b.kategori || 'Barang Modal'})`;
-        return `<option value="${b.nama}" ${String(selectedValue) === String(b.nama) ? 'selected' : ''}>${label}</option>`;
+          ? `${b.nama} — Di Sarpras: ${b.stok_sarpras ?? 0} ${b.satuan || ''}${thnLabel}`
+          : `${b.nama} (${b.kategori || 'Barang Modal'}${thnLabel})`;
+        return `<option value="${escapeHtml(b.nama)}" ${String(selectedValue) === String(b.nama) ? 'selected' : ''}>${escapeHtml(label)}</option>`;
       }).join('');
+
+      const searchInput = form?.querySelector('[data-role="single-barang-search-input"]');
+      const box = form?.querySelector('[data-role="single-barang-search-results"]');
+      if (searchInput) searchInput.value = selectedValue || '';
+      if (box) box.classList.add('hidden');
     }
 
     function handleKategoriBarangChange(selectEl, onlyAvailable = false) {
@@ -1824,11 +1953,11 @@ let multiItemDrafts = [];
       }
       if (sourceList === 'barang_tersedia_by_kategori') {
         return filterBarangByKategori(selectedKategori, true)
-          .map(b => ({ value: b.nama, label: `${b.nama} — Di Sarpras: ${b.stok_sarpras} ${b.satuan || ''}` }));
+          .map(b => ({ value: b.nama, label: `${b.nama} — Di Sarpras: ${b.stok_sarpras} ${b.satuan || ''} (Thn: ${b.tahun || '-'})` }));
       }
       if (sourceList === 'barang_all_by_kategori') {
         return filterBarangByKategori(selectedKategori, false)
-          .map(b => ({ value: b.nama, label: `${b.nama} (${b.kategori || 'Barang Modal'})` }));
+          .map(b => ({ value: b.nama, label: `${b.nama} (${b.kategori || 'Barang Modal'} • Thn: ${b.tahun || '-'})` }));
       }
       if (sourceList === 'peminjaman_aktif') {
         return (cachedRecords.peminjaman || [])
@@ -1846,7 +1975,7 @@ let multiItemDrafts = [];
          <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
            <h4 class="text-sm font-semibold text-teal-300">📦 Daftar Item Barang dalam 1 Berita Acara / Transaksi</h4>
-           <p class="text-xs text-slate-400">Tambahkan beberapa item dengan jumlah berbeda, lalu klik "+ Tambah ke Daftar".</p>
+           <p class="text-xs text-slate-400">Bisa pilih lewat dropdown atau ketik nama barang di kolom cari (menampilkan nama, stok di sarpras, dan tahun perolehan).</p>
           </div>
           <span id="multi-item-count" class="text-xs px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 font-semibold">0 Item</span>
          </div>
@@ -1859,8 +1988,8 @@ let multiItemDrafts = [];
            </select>
           </div>
           <div class="sm:col-span-5">
-           <label class="block text-xs text-slate-300 mb-1">Pilih Barang (Tersedia)</label>
-           <select id="mi-barang" class="w-full px-3 py-2 bg-slate-800 border border-slate-600 text-slate-100 rounded-lg text-xs outline-none"></select>
+           <label class="block text-xs text-slate-300 mb-1">Pilih Barang (Dropdown)</label>
+           <select id="mi-barang" onchange="syncMultiItemSearchFromSelect()" class="w-full px-3 py-2 bg-slate-800 border border-slate-600 text-slate-100 rounded-lg text-xs outline-none"></select>
           </div>
           <div class="sm:col-span-2">
            <label class="block text-xs text-slate-300 mb-1">Jumlah</label>
@@ -1869,6 +1998,12 @@ let multiItemDrafts = [];
           <div class="sm:col-span-2">
            <button type="button" onclick="addDraftMultiItem()" class="w-full px-3 py-2 bg-gradient-to-r from-teal-500 to-emerald-600 text-white rounded-lg text-xs font-semibold hover:shadow transition">+ Tambah</button>
           </div>
+         </div>
+
+         <div class="relative">
+          <label class="block text-xs text-cyan-300 mb-1">🔎 Cari Nama Barang (Nama • Stok di Sarpras • Tahun Perolehan)</label>
+          <input type="text" id="mi-search-nama" oninput="renderMultiItemSearchResults()" onfocus="renderMultiItemSearchResults()" placeholder="Ketik nama barang untuk mencari..." autocomplete="off" class="w-full px-3 py-2 bg-slate-800 border border-cyan-500/40 text-slate-100 rounded-lg text-xs outline-none focus:ring-2 focus:ring-cyan-500">
+          <div id="mi-search-results" class="hidden mt-1 max-h-48 overflow-y-auto rounded-lg border border-slate-700 bg-slate-950 shadow-xl z-20"></div>
          </div>
 
          <div class="overflow-x-auto border border-slate-700 rounded-lg">
@@ -1889,16 +2024,68 @@ let multiItemDrafts = [];
       `;
     }
 
+    function syncMultiItemSearchFromSelect() {
+      const sel = document.getElementById('mi-barang');
+      const searchEl = document.getElementById('mi-search-nama');
+      const box = document.getElementById('mi-search-results');
+      if (searchEl && sel) searchEl.value = sel.value || '';
+      if (box) box.classList.add('hidden');
+    }
+
+    function renderMultiItemSearchResults() {
+      const kat = document.getElementById('mi-kategori')?.value || 'Barang Modal';
+      const query = document.getElementById('mi-search-nama')?.value || '';
+      const box = document.getElementById('mi-search-results');
+      if (!box) return;
+
+      const matches = filterBarangByKategori(kat, true, query);
+      if (!matches.length) {
+        box.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 italic">Tidak ada barang tersedia untuk "${escapeHtml(query)}" di kategori ${escapeHtml(kat)}.</div>`;
+        box.classList.remove('hidden');
+        return;
+      }
+
+      box.innerHTML = matches.slice(0, 12).map((b, idx) => {
+        const safeName = String(b.nama || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return formatBarangSearchResultItem(b, idx, `pickMultiItemFromSearch('${safeName}')`);
+      }).join('');
+      box.classList.remove('hidden');
+    }
+
+    function pickMultiItemFromSearch(namaBarang) {
+      const sel = document.getElementById('mi-barang');
+      const searchEl = document.getElementById('mi-search-nama');
+      const box = document.getElementById('mi-search-results');
+      if (sel) {
+        if (!Array.from(sel.options).some(o => o.value === namaBarang)) {
+          const item = (cachedRecords.barang || []).find(b => b.nama === namaBarang);
+          const opt = document.createElement('option');
+          opt.value = namaBarang;
+          opt.dataset.stok = item?.stok_sarpras ?? 0;
+          opt.dataset.satuan = item?.satuan || '';
+          opt.textContent = item ? `${item.nama} — Tersedia: ${item.stok_sarpras ?? 0} ${item.satuan || ''} (Thn: ${item.tahun || '-'})` : namaBarang;
+          sel.appendChild(opt);
+        }
+        sel.value = namaBarang;
+      }
+      if (searchEl) searchEl.value = namaBarang;
+      if (box) box.classList.add('hidden');
+    }
+
     function handleMultiItemKategoriChange() {
       const kat = document.getElementById('mi-kategori')?.value || 'Barang Modal';
       const sel = document.getElementById('mi-barang');
+      const searchEl = document.getElementById('mi-search-nama');
+      const box = document.getElementById('mi-search-results');
       if (!sel) return;
-      const filtered = filterBarangByKategori(kat, true);
+      const filtered = filterBarangByKategori(kat, true, '');
       sel.innerHTML = filtered.length === 0
-        ? `<option value="">Tidak ada stok tersedia (${kat})</option>`
+        ? `<option value="">Tidak ada stok tersedia (${escapeHtml(kat)})</option>`
         : `<option value="">Pilih Barang</option>` + filtered.map(b =>
-            `<option value="${b.nama}" data-stok="${b.stok_sarpras ?? 0}" data-satuan="${b.satuan || ''}">${b.nama} — Tersedia: ${b.stok_sarpras ?? 0} ${b.satuan || ''}</option>`
+            `<option value="${escapeHtml(b.nama)}" data-stok="${b.stok_sarpras ?? 0}" data-satuan="${escapeHtml(b.satuan || '')}">${escapeHtml(b.nama)} — Tersedia: ${b.stok_sarpras ?? 0} ${escapeHtml(b.satuan || '')} (Thn: ${escapeHtml(b.tahun || '-')})</option>`
           ).join('');
+      if (searchEl) searchEl.value = '';
+      if (box) box.classList.add('hidden');
     }
 
     function addDraftMultiItem() {
@@ -1946,15 +2133,15 @@ let multiItemDrafts = [];
       if (!tbody) return;
 
       if (multiItemDrafts.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="px-3 py-4 text-center text-slate-400 italic">Belum ada item ditambahkan. Klik "+ Tambah" untuk memasukkan item (atau isi field satuan di atas).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="px-3 py-4 text-center text-slate-400 italic">Belum ada item ditambahkan. Pilih barang lalu klik "+ Tambah".</td></tr>`;
         return;
       }
 
       tbody.innerHTML = multiItemDrafts.map((item, idx) => `
         <tr>
           <td class="px-3 py-2 text-slate-300">${idx + 1}</td>
-          <td class="px-3 py-2 text-slate-100 font-medium">${item.nama_barang}</td>
-          <td class="px-3 py-2 text-slate-300">${item.kategori}</td>
+          <td class="px-3 py-2 text-slate-100 font-medium">${escapeHtml(item.nama_barang)}</td>
+          <td class="px-3 py-2 text-slate-300">${escapeHtml(item.kategori)}</td>
           <td class="px-3 py-2 text-center font-bold text-teal-300">${item.jumlah}</td>
           <td class="px-3 py-2 text-center">
             <button type="button" onclick="removeDraftMultiItem(${idx})" class="text-rose-400 hover:text-rose-300 font-semibold">✕ Hapus</button>
@@ -1968,7 +2155,7 @@ let multiItemDrafts = [];
       const readonlyClass = field.readonly ? "bg-slate-800 text-slate-400 cursor-not-allowed" : "";
       const reqAttr = field.required ? 'required' : '';
       const roAttr = field.readonly ? 'readonly' : '';
-      const phAttr = field.placeholder ? `placeholder="${field.placeholder}"` : '';
+      const phAttr = field.placeholder ? `placeholder="${escapeHtml(field.placeholder)}"` : '';
 
       if (field.type === 'select') {
         const onlyAvail = ['peminjaman', 'peminjaman_sementara', 'penyerahan'].includes(currentModalType);
@@ -1976,12 +2163,12 @@ let multiItemDrafts = [];
         const optsHtml = (field.options || []).map(opt => {
           const optVal = typeof opt === 'object' ? opt.value : opt;
           const optLabel = typeof opt === 'object' ? opt.label : opt;
-          return `<option value="${optVal}" ${String(value) === String(optVal) ? 'selected' : ''}>${optLabel}</option>`;
+          return `<option value="${escapeHtml(optVal)}" ${String(value) === String(optVal) ? 'selected' : ''}>${escapeHtml(optLabel)}</option>`;
         }).join('');
         return `<div>
-          <label class="block text-sm font-medium text-slate-300 mb-1.5">${field.label}</label>
+          <label class="block text-sm font-medium text-slate-300 mb-1.5">${escapeHtml(field.label)}</label>
           <select name="${field.name}" ${onChange} class="${commonClass}" ${reqAttr}>
-            <option value="">Pilih ${field.label}</option>
+            <option value="">Pilih ${escapeHtml(field.label)}</option>
             ${optsHtml}
           </select>
         </div>`;
@@ -1990,19 +2177,30 @@ let multiItemDrafts = [];
       if (field.type === 'select-dynamic') {
         const opts = getDynamicOptions(field.sourceList, selectedKategori);
         const onChange = field.name === 'id_pinjam' ? 'onchange="handleIdPinjamChange(this)"' : '';
-        const optsHtml = opts.map(o => `<option value="${o.value}" ${String(value) === String(o.value) ? 'selected' : ''}>${o.label}</option>`).join('');
+        const optsHtml = opts.map(o => `<option value="${escapeHtml(o.value)}" ${String(value) === String(o.value) ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('');
+
+        const isBarangField = field.name === 'nama_barang' && ['barang_tersedia_by_kategori', 'barang_all_by_kategori'].includes(field.sourceList);
+        const onlyAvailSearch = field.sourceList === 'barang_tersedia_by_kategori';
+        const searchAddon = isBarangField ? `
+          <div class="mt-2 relative">
+           <input type="text" data-role="single-barang-search-input" value="${escapeHtml(value || '')}" oninput="handleSingleBarangSearchInput(this, ${onlyAvailSearch})" onfocus="handleSingleBarangSearchInput(this, ${onlyAvailSearch})" placeholder="🔎 Cari nama barang (tampil nama, stok di sarpras & tahun)..." autocomplete="off" class="w-full px-3.5 py-2 text-xs bg-slate-800/90 border border-cyan-500/40 text-slate-100 rounded-lg outline-none focus:ring-2 focus:ring-cyan-500">
+           <div data-role="single-barang-search-results" class="hidden mt-1 max-h-44 overflow-y-auto rounded-lg border border-slate-700 bg-slate-950 shadow-xl z-20"></div>
+          </div>
+        ` : '';
+
         return `<div>
-          <label class="block text-sm font-medium text-slate-300 mb-1.5">${field.label}</label>
+          <label class="block text-sm font-medium text-slate-300 mb-1.5">${escapeHtml(field.label)}</label>
           <select name="${field.name}" ${onChange} class="${commonClass}" ${reqAttr}>
-            <option value="">Pilih ${field.label}</option>
+            <option value="">Pilih ${escapeHtml(field.label)}</option>
             ${optsHtml}
           </select>
+          ${searchAddon}
         </div>`;
       }
 
       return `<div>
-        <label class="block text-sm font-medium text-slate-300 mb-1.5">${field.label}</label>
-        <input type="${field.type}" name="${field.name}" value="${value ?? ''}" ${phAttr} ${roAttr} class="${commonClass} ${readonlyClass}" ${reqAttr}>
+        <label class="block text-sm font-medium text-slate-300 mb-1.5">${escapeHtml(field.label)}</label>
+        <input type="${field.type}" name="${field.name}" value="${escapeHtml(value ?? '')}" ${phAttr} ${roAttr} class="${commonClass} ${readonlyClass}" ${reqAttr}>
       </div>`;
     }
 
@@ -2499,175 +2697,288 @@ let multiItemDrafts = [];
         showToast('❌ Gagal memuat data: ' + error.message, 'error');
         return;
       }
-     
 
-cachedRecords[key] = data || [];
-renderTable(key, cachedRecords[key]);
       cachedRecords[key] = data || [];
-      renderTable(key, cachedRecords[key]);
-      cachedRecords[key] = data || [];
+      if (selectedRowIds[key]) selectedRowIds[key].clear();
       renderTable(key, cachedRecords[key]);
       if (['realisasi', 'peminjaman', 'peminjaman_sementara', 'penyerahan', ...STOCK_TAB_KEYS].includes(key)) {
         refreshAllCategoryHistoryPanels();
       }
     }
-    
+
+    /* === CHECKBOX & HAPUS BLOK / SEBAGIAN === */
+    function getSelectionSet(scopeKey) {
+      if (!selectedRowIds[scopeKey]) selectedRowIds[scopeKey] = new Set();
+      return selectedRowIds[scopeKey];
+    }
+
+    function updateBulkDeleteButton(scopeKey) {
+      const btn = document.getElementById(`bulk-del-${scopeKey}`);
+      const set = getSelectionSet(scopeKey);
+      if (!btn) return;
+      const countSpan = btn.querySelector('.bulk-count');
+      if (countSpan) countSpan.textContent = set.size;
+      if (set.size > 0) btn.classList.remove('hidden');
+      else btn.classList.add('hidden');
+    }
+
+    function syncSelectAllCheckbox(scopeKey, visibleIds = []) {
+      const selectAllEl = document.getElementById(`select-all-${scopeKey}`);
+      if (!selectAllEl) return;
+      const set = getSelectionSet(scopeKey);
+      if (!visibleIds.length) {
+        selectAllEl.checked = false;
+        selectAllEl.indeterminate = false;
+        return;
+      }
+      const checkedCount = visibleIds.filter(id => set.has(String(id))).length;
+      selectAllEl.checked = checkedCount === visibleIds.length;
+      selectAllEl.indeterminate = checkedCount > 0 && checkedCount < visibleIds.length;
+    }
+
+    function toggleRowSelection(scopeKey, rowId, checked) {
+      const set = getSelectionSet(scopeKey);
+      const idStr = String(rowId);
+      if (checked) set.add(idStr);
+      else set.delete(idStr);
+
+      if (scopeKey.startsWith('riwayat-')) {
+        const catKey = scopeKey.replace('riwayat-', '');
+        renderCategoryHistoryPanel(catKey);
+      } else {
+        filterTable(scopeKey);
+      }
+    }
+
+    function toggleSelectAll(key, checked) {
+      const keyword = (document.getElementById(`search-${key}`)?.value || '').toLowerCase().trim();
+      const all = cachedRecords[key] || [];
+      const visibleRows = all.filter(row => Object.values(row).some(val => String(val ?? '').toLowerCase().includes(keyword)));
+      const set = getSelectionSet(key);
+      visibleRows.forEach(r => {
+        if (checked) set.add(String(r.id));
+        else set.delete(String(r.id));
+      });
+      filterTable(key);
+    }
+
+    function toggleSelectAllHistory(catKey, checked) {
+      const scopeKey = `riwayat-${catKey}`;
+      const kw = (document.getElementById(`search-riwayat-${catKey}`)?.value || '').toLowerCase().trim();
+      const rows = getCategoryHistoryItems(catKey).filter(item => {
+        if (!kw) return true;
+        return [item.kodeOrNo, item.jenis, item.barang, item.pihak, item.tanggal]
+          .some(val => String(val || '').toLowerCase().includes(kw));
+      });
+      const set = getSelectionSet(scopeKey);
+      rows.forEach(item => {
+        if (checked) set.add(String(item.id));
+        else set.delete(String(item.id));
+      });
+      renderCategoryHistoryPanel(catKey);
+    }
+
+    function renderStockItemRow(key, r, i) {
+      const set = getSelectionSet(key);
+      const isChecked = set.has(String(r.id));
+      const sarpras = r.stok_sarpras ?? 0;
+      const dipinjam = r.stok_dipinjam ?? 0;
+      const diserahkan = r.stok_diserahkan ?? 0;
+      const total = r.stok_total ?? (Number(sarpras) + Number(dipinjam) + Number(diserahkan));
+      const kategoriLabel = KATEGORI_BY_KEY[key];
+      const safeNama = String(r.nama || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+      const realisasiBtn = key !== 'barangmodal'
+        ? `<button onclick="openRealisasiModal('${safeNama}', '${kategoriLabel}')" class="text-emerald-400 hover:text-emerald-300" title="Catat Pemakaian">📋</button>`
+        : '';
+
+      return `
+        <tr class="border-b border-slate-700/50 hover:bg-slate-700/20 ${isChecked ? 'bg-rose-500/10' : ''}">
+          <td class="px-3 py-3 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('${key}', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></td>
+          <td class="px-4 py-3 text-sm text-slate-300">${r.no ?? i + 1}</td>
+          <td class="px-4 py-3 text-sm font-mono text-teal-300">${escapeHtml(r.kode || '-')}</td>
+          <td class="px-4 py-3 text-sm text-slate-200 font-medium">${escapeHtml(r.nama || '-')}</td>
+          <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.satuan || '-')}</td>
+          <td class="px-4 py-3 text-sm text-emerald-400 font-bold">${sarpras}</td>
+          <td class="px-4 py-3 text-sm text-amber-400 font-semibold">${dipinjam}</td>
+          <td class="px-4 py-3 text-sm text-purple-400 font-semibold">${diserahkan}</td>
+          <td class="px-4 py-3 text-sm text-slate-200 font-semibold">${total}</td>
+          <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.tahun || '-')}</td>
+          <td class="px-4 py-3 text-sm flex gap-2">
+            ${realisasiBtn}
+            <button onclick="requestEdit('${key}', '${escapeHtml(r.id)}')" class="text-blue-400 hover:text-blue-300" title="Edit">📝</button>
+            <button onclick="initiateDelete('${key}', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300" title="Hapus">🗑️</button>
+          </td>
+        </tr>`;
+    }
+
     function renderTable(key, records) {
       const tbody = document.getElementById(`table-${key}`);
       const countEl = document.getElementById(`count-${key}`);
       if (countEl) countEl.textContent = `Total ${records.length} data`;
       if (!tbody) return;
 
+      const set = getSelectionSet(key);
+      const validIds = new Set(records.map(r => String(r.id)));
+      Array.from(set).forEach(id => {
+        if (!validIds.has(id)) set.delete(id);
+      });
+      syncSelectAllCheckbox(key, records.map(r => r.id));
+      updateBulkDeleteButton(key);
+
       if (records.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="px-5 py-8 text-center text-slate-400 italic">Belum ada data</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" class="px-5 py-8 text-center text-slate-400 italic">Belum ada data</td></tr>`;
         return;
       }
 
       if (key === 'pegawai') {
-        tbody.innerHTML = records.map((r, i) => `
-          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
+        tbody.innerHTML = records.map((r, i) => {
+          const isChecked = set.has(String(r.id));
+          return `
+          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20 ${isChecked ? 'bg-rose-500/10' : ''}">
+            <td class="px-3 py-3 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('pegawai', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></td>
             <td class="px-5 py-3 text-sm text-slate-300">${r.no ?? i + 1}</td>
-            <td class="px-5 py-3 text-sm text-slate-200 font-medium">${r.nama || '-'}</td>
-            <td class="px-5 py-3 text-sm text-slate-300">${r.nip || '-'}</td>
-            <td class="px-5 py-3 text-sm text-slate-300">${r.jabatan_unit || '-'}</td>
-            <td class="px-5 py-3 text-sm text-slate-300">${r.alamat || '-'}</td>
-            <td class="px-5 py-3 text-sm text-slate-300">${r.telpon || '-'}</td>
+            <td class="px-5 py-3 text-sm text-slate-200 font-medium">${escapeHtml(r.nama || '-')}</td>
+            <td class="px-5 py-3 text-sm text-slate-300">${escapeHtml(r.nip || '-')}</td>
+            <td class="px-5 py-3 text-sm text-slate-300">${escapeHtml(r.jabatan_unit || '-')}</td>
+            <td class="px-5 py-3 text-sm text-slate-300">${escapeHtml(r.alamat || '-')}</td>
+            <td class="px-5 py-3 text-sm text-slate-300">${escapeHtml(r.telpon || '-')}</td>
             <td class="px-5 py-3 text-sm flex gap-3">
-              <button onclick="requestEdit('pegawai', '${r.id}')" class="text-blue-400 hover:text-blue-300">📝 Edit</button>
-              <button onclick="initiateDelete('pegawai', '${r.id}')" class="text-red-400 hover:text-red-300">🗑️ Hapus</button>
+              <button onclick="requestEdit('pegawai', '${escapeHtml(r.id)}')" class="text-blue-400 hover:text-blue-300">📝 Edit</button>
+              <button onclick="initiateDelete('pegawai', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300">🗑️ Hapus</button>
             </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
       } else if (key === 'pengurus') {
-        tbody.innerHTML = records.map((r, i) => `
-          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
+        tbody.innerHTML = records.map((r, i) => {
+          const isChecked = set.has(String(r.id));
+          return `
+          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20 ${isChecked ? 'bg-rose-500/10' : ''}">
+            <td class="px-3 py-3 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('pengurus', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></td>
             <td class="px-5 py-3 text-sm text-slate-300">${r.no ?? i + 1}</td>
-            <td class="px-5 py-3 text-sm text-slate-200 font-medium">${r.nama || '-'}</td>
-            <td class="px-5 py-3 text-sm text-slate-300">${r.nip || '-'}</td>
-            <td class="px-5 py-3 text-sm text-slate-300">${r.jabatan || '-'}</td>
+            <td class="px-5 py-3 text-sm text-slate-200 font-medium">${escapeHtml(r.nama || '-')}</td>
+            <td class="px-5 py-3 text-sm text-slate-300">${escapeHtml(r.nip || '-')}</td>
+            <td class="px-5 py-3 text-sm text-slate-300">${escapeHtml(r.jabatan || '-')}</td>
             <td class="px-5 py-3 text-sm"><span class="px-2.5 py-0.5 rounded-full text-xs ${r.aktif !== false ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-600/30 text-slate-400'}">${r.aktif !== false ? 'Aktif' : 'Nonaktif'}</span></td>
             <td class="px-5 py-3 text-sm flex gap-3">
-              <button onclick="requestEdit('pengurus', '${r.id}')" class="text-blue-400 hover:text-blue-300">📝 Edit</button>
-              <button onclick="initiateDelete('pengurus', '${r.id}')" class="text-red-400 hover:text-red-300">🗑️ Hapus</button>
+              <button onclick="requestEdit('pengurus', '${escapeHtml(r.id)}')" class="text-blue-400 hover:text-blue-300">📝 Edit</button>
+              <button onclick="initiateDelete('pengurus', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300">🗑️ Hapus</button>
             </td>
-          </tr>`).join('');
-      } else if (key === 'barangmodal') {
-        tbody.innerHTML = records.map((r, i) => `
-          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
-            <td class="px-4 py-3 text-sm text-slate-300">${r.no ?? i + 1}</td>
-            <td class="px-4 py-3 text-sm font-mono text-emerald-300">${r.kode || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-200 font-medium">${r.nama || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.ruang || '-'}</td>
-            <td class="px-4 py-3 text-sm text-emerald-400 font-bold">${r.stok_sarpras ?? 0}</td>
-            <td class="px-4 py-3 text-sm text-amber-400 font-semibold">${r.stok_dipinjam ?? 0}</td>
-            <td class="px-4 py-3 text-sm text-purple-400 font-semibold">${r.stok_diserahkan ?? 0}</td>
-            <td class="px-4 py-3 text-sm text-slate-200">${r.stok_total ?? 0} ${r.satuan || ''}</td>
-            <td class="px-4 py-3 text-sm flex gap-2">
-              <button onclick="requestEdit('barangmodal', '${r.id}')" class="text-blue-400">📝</button>
-              <button onclick="initiateDelete('barangmodal', '${r.id}')" class="text-red-400">🗑️</button>
-            </td>
-          </tr>`).join('');
-      } else if (['habispakai', 'atk', 'persediaan', 'noninventaris', 'hibah'].includes(key)) {
-        const kategoriLabel = KATEGORI_BY_KEY[key];
-        tbody.innerHTML = records.map((r, i) => `
-          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
-            <td class="px-4 py-3 text-sm text-slate-300">${r.no ?? i + 1}</td>
-            <td class="px-4 py-3 text-sm font-mono text-teal-300">${r.kode || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-200 font-medium">${r.nama || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.satuan || '-'}</td>
-            <td class="px-4 py-3 text-sm text-emerald-400 font-bold">${r.stok_sarpras ?? 0}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.tahun || '-'}</td>
-            <td class="px-4 py-3 text-sm flex gap-2">
-              <button onclick="openRealisasiModal('${(r.nama || '').replace(/'/g, "\\'")}', '${kategoriLabel}')" class="text-emerald-400" title="Catat Pemakaian">📋</button>
-              <button onclick="requestEdit('${key}', '${r.id}')" class="text-blue-400" title="Edit">📝</button>
-              <button onclick="initiateDelete('${key}', '${r.id}')" class="text-red-400" title="Hapus">🗑️</button>
-            </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
+      } else if (STOCK_TAB_KEYS.includes(key)) {
+        tbody.innerHTML = records.map((r, i) => renderStockItemRow(key, r, i)).join('');
       } else if (key === 'realisasi') {
-        tbody.innerHTML = records.map(r => `
-          <tr class="border-b border-slate-700/50">
-            <td class="px-4 py-2 text-slate-300 font-mono">${r.no_surat || '-'}</td>
-            <td class="px-4 py-2 text-slate-200">${r.nama_barang || '-'}</td>
-            <td class="px-4 py-2 text-slate-300">${r.kategori || '-'}</td>
+        tbody.innerHTML = records.map(r => {
+          const isChecked = set.has(String(r.id));
+          return `
+          <tr class="border-b border-slate-700/50 ${isChecked ? 'bg-rose-500/10' : ''}">
+            <td class="px-3 py-2 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('realisasi', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></td>
+            <td class="px-4 py-2 text-slate-300 font-mono">${escapeHtml(r.no_surat || '-')}</td>
+            <td class="px-4 py-2 text-slate-200">${escapeHtml(r.nama_barang || '-')}</td>
+            <td class="px-4 py-2 text-slate-300">${escapeHtml(r.kategori || '-')}</td>
             <td class="px-4 py-2 text-emerald-400 font-semibold">${r.jumlah || 0}</td>
-            <td class="px-4 py-2 text-slate-300">${r.nama_pemakai || '-'}</td>
-            <td class="px-4 py-2 text-slate-300">${r.tanggal || '-'}</td>
-            <td class="px-4 py-2"><button onclick="openBAPreview('realisasi', '${r.id}')" class="text-teal-400 hover:text-teal-300 font-semibold text-xs">🖨️ Cetak BA</button></td>
-          </tr>`).join('');
+            <td class="px-4 py-2 text-slate-300">${escapeHtml(r.nama_pemakai || '-')}</td>
+            <td class="px-4 py-2 text-slate-300">${escapeHtml(r.tanggal || '-')}</td>
+            <td class="px-4 py-2 flex items-center gap-2">
+              <button onclick="openBAPreview('realisasi', '${escapeHtml(r.id)}')" class="text-teal-400 hover:text-teal-300 font-semibold text-xs">🖨️ Cetak BA</button>
+              <button onclick="initiateDelete('realisasi', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300 text-xs">🗑️</button>
+            </td>
+          </tr>`;
+        }).join('');
       } else if (key === 'peminjaman') {
-        tbody.innerHTML = records.map(r => `
-          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
-            <td class="px-4 py-3 text-sm font-mono text-amber-300">${r.id_pinjam || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-200 font-medium">${r.nama_barang || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.nama_peminjam || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.pengurus_nama || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.tgl_pinjam || '-'}</td>
+        tbody.innerHTML = records.map(r => {
+          const isChecked = set.has(String(r.id));
+          return `
+          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20 ${isChecked ? 'bg-rose-500/10' : ''}">
+            <td class="px-3 py-3 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('peminjaman', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-amber-500 rounded cursor-pointer"></td>
+            <td class="px-4 py-3 text-sm font-mono text-amber-300">${escapeHtml(r.id_pinjam || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-200 font-medium">${escapeHtml(r.nama_barang || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.nama_peminjam || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.pengurus_nama || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.tgl_pinjam || '-')}</td>
             <td class="px-4 py-3 text-sm text-slate-300">${r.jumlah || 0} / ${r.jumlah_kembali || 0}</td>
-            <td class="px-4 py-3 text-sm"><span class="px-2 py-0.5 rounded-full text-xs ${r.status === 'Selesai' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${r.status || 'Dipinjam'}</span></td>
+            <td class="px-4 py-3 text-sm"><span class="px-2 py-0.5 rounded-full text-xs ${r.status === 'Selesai' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(r.status || 'Dipinjam')}</span></td>
             <td class="px-4 py-3 text-sm flex items-center gap-2">
-              <button onclick="openBAPreview('peminjaman', '${r.id}')" class="text-blue-400 hover:text-blue-300 font-semibold text-xs">🖨️ BA Pinjam</button>
-              <button onclick="initiateDelete('peminjaman', '${r.id}')" class="text-red-400">🗑️</button>
+              <button onclick="openBAPreview('peminjaman', '${escapeHtml(r.id)}')" class="text-blue-400 hover:text-blue-300 font-semibold text-xs">🖨️ BA Pinjam</button>
+              <button onclick="initiateDelete('peminjaman', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300">🗑️</button>
             </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
       } else if (key === 'pengembalian') {
-        tbody.innerHTML = records.map(r => `
-          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
-            <td class="px-4 py-3 text-sm font-mono text-teal-300">${r.id_kembali || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.id_pinjam || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-200">${r.nama_peminjam || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-200">${r.nama_barang || '-'}</td>
+        tbody.innerHTML = records.map(r => {
+          const isChecked = set.has(String(r.id));
+          return `
+          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20 ${isChecked ? 'bg-rose-500/10' : ''}">
+            <td class="px-3 py-3 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('pengembalian', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></td>
+            <td class="px-4 py-3 text-sm font-mono text-teal-300">${escapeHtml(r.id_kembali || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.id_pinjam || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-200">${escapeHtml(r.nama_peminjam || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-200">${escapeHtml(r.nama_barang || '-')}</td>
             <td class="px-4 py-3 text-sm text-emerald-400 font-semibold">${r.jumlah_kembali || 0}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.kondisi_kembali || 'Baik'}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.tgl_kembali || '-'}</td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.kondisi_kembali || 'Baik')}</td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.tgl_kembali || '-')}</td>
             <td class="px-4 py-3 text-sm flex items-center gap-2">
-              <button onclick="openBAPreview('pengembalian', '${r.id}')" class="text-teal-400 hover:text-teal-300 font-semibold text-xs">🖨️ BA Kembali</button>
-              <button onclick="initiateDelete('pengembalian', '${r.id}')" class="text-red-400">🗑️</button>
+              <button onclick="openBAPreview('pengembalian', '${escapeHtml(r.id)}')" class="text-teal-400 hover:text-teal-300 font-semibold text-xs">🖨️ BA Kembali</button>
+              <button onclick="initiateDelete('pengembalian', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300">🗑️</button>
             </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
       } else if (key === 'penyerahan') {
-        tbody.innerHTML = records.map(r => `
-          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
-            <td class="px-4 py-3 text-sm font-mono text-purple-300">${r.no_ba || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-200 font-medium">${r.nama_barang || '-'}</td>
+        tbody.innerHTML = records.map(r => {
+          const isChecked = set.has(String(r.id));
+          return `
+          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20 ${isChecked ? 'bg-rose-500/10' : ''}">
+            <td class="px-3 py-3 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('penyerahan', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-purple-500 rounded cursor-pointer"></td>
+            <td class="px-4 py-3 text-sm font-mono text-purple-300">${escapeHtml(r.no_ba || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-200 font-medium">${escapeHtml(r.nama_barang || '-')}</td>
             <td class="px-4 py-3 text-sm text-purple-300 font-semibold">${r.jumlah || 1}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.pihak_pertama_nama || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-200">${r.pihak_kedua_nama || '-'} <span class="text-xs text-slate-400">(${r.pihak_kedua_unit || '-'})</span></td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.tgl_serah || '-'}</td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.pihak_pertama_nama || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-200">${escapeHtml(r.pihak_kedua_nama || '-')} <span class="text-xs text-slate-400">(${escapeHtml(r.pihak_kedua_unit || '-')})</span></td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.tgl_serah || '-')}</td>
             <td class="px-4 py-3 text-sm flex items-center gap-2">
-              <button onclick="openBAPreview('penyerahan', '${r.id}')" class="text-purple-400 hover:text-purple-300 font-semibold text-xs">🖨️ BA Serah</button>
-              <button onclick="initiateDelete('penyerahan', '${r.id}')" class="text-red-400">🗑️</button>
+              <button onclick="openBAPreview('penyerahan', '${escapeHtml(r.id)}')" class="text-purple-400 hover:text-purple-300 font-semibold text-xs">🖨️ BA Serah</button>
+              <button onclick="initiateDelete('penyerahan', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300">🗑️</button>
             </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
       } else if (key === 'barangrusak') {
-        tbody.innerHTML = records.map(r => `
-          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
-            <td class="px-4 py-3 text-sm font-mono text-rose-300">${r.id_laporan || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-200 font-medium">${r.nama_barang || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.ruang || '-'}</td>
-            <td class="px-4 py-3 text-sm text-slate-300">${r.jenis_kerusakan || '-'}</td>
-            <td class="px-4 py-3 text-sm text-amber-300">${r.status || '-'}</td>
+        tbody.innerHTML = records.map(r => {
+          const isChecked = set.has(String(r.id));
+          return `
+          <tr class="border-b border-slate-700/50 hover:bg-slate-700/20 ${isChecked ? 'bg-rose-500/10' : ''}">
+            <td class="px-3 py-3 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('barangrusak', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-rose-500 rounded cursor-pointer"></td>
+            <td class="px-4 py-3 text-sm font-mono text-rose-300">${escapeHtml(r.id_laporan || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-200 font-medium">${escapeHtml(r.nama_barang || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.ruang || '-')}</td>
+            <td class="px-4 py-3 text-sm text-slate-300">${escapeHtml(r.jenis_kerusakan || '-')}</td>
+            <td class="px-4 py-3 text-sm text-amber-300">${escapeHtml(r.status || '-')}</td>
             <td class="px-4 py-3 text-sm flex gap-2">
-              <button onclick="requestEdit('barangrusak', '${r.id}')" class="text-blue-400">📝</button>
-              <button onclick="initiateDelete('barangrusak', '${r.id}')" class="text-red-400">🗑️</button>
+              <button onclick="requestEdit('barangrusak', '${escapeHtml(r.id)}')" class="text-blue-400 hover:text-blue-300">📝</button>
+              <button onclick="initiateDelete('barangrusak', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300">🗑️</button>
             </td>
-          </tr>`).join('');
+          </tr>`;
+        }).join('');
       } else if (key === 'peminjaman_sementara') {
         tbody.innerHTML = records.map((r, i) => {
+          const isChecked = set.has(String(r.id));
           const isDipakai = r.status !== 'Selesai';
           const jamRange = `${(r.jam_pinjam || '-').slice(0, 5)}${r.jam_rencana_kembali ? ' - ' + (r.jam_rencana_kembali || '').slice(0, 5) : ''}${r.jam_kembali_aktual ? ' (Kembali: ' + (r.jam_kembali_aktual || '').slice(0, 5) + ')' : ''}`;
           return `
-            <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
-              <td class="px-4 py-3 text-xs font-mono text-cyan-300">${r.kode_log || ('LOG-' + (i + 1))}</td>
-              <td class="px-4 py-3 text-slate-200 font-medium">${r.nama_barang || '-'} ${r.kategori ? `<span class="text-xs text-slate-400">(${r.kategori})</span>` : ''}</td>
-              <td class="px-4 py-3 text-slate-300">${r.nama_peminjam || '-'}</td>
-              <td class="px-4 py-3 text-slate-300">${r.ruang_kelas || '-'}</td>
-              <td class="px-4 py-3 text-xs text-slate-300"><div>${r.tanggal || '-'}</div><div class="text-cyan-300">${jamRange}</div></td>
+            <tr class="border-b border-slate-700/50 hover:bg-slate-700/20 ${isChecked ? 'bg-rose-500/10' : ''}">
+              <td class="px-3 py-3 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('peminjaman_sementara', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-cyan-500 rounded cursor-pointer"></td>
+              <td class="px-4 py-3 text-xs font-mono text-cyan-300">${escapeHtml(r.kode_log || ('LOG-' + (i + 1)))}</td>
+              <td class="px-4 py-3 text-slate-200 font-medium">${escapeHtml(r.nama_barang || '-')} ${r.kategori ? `<span class="text-xs text-slate-400">(${escapeHtml(r.kategori)})</span>` : ''}</td>
+              <td class="px-4 py-3 text-slate-300">${escapeHtml(r.nama_peminjam || '-')}</td>
+              <td class="px-4 py-3 text-slate-300">${escapeHtml(r.ruang_kelas || '-')}</td>
+              <td class="px-4 py-3 text-xs text-slate-300"><div>${escapeHtml(r.tanggal || '-')}</div><div class="text-cyan-300">${escapeHtml(jamRange)}</div></td>
               <td class="px-4 py-3 text-slate-200 font-semibold">${r.jumlah ?? 1}</td>
-              <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs ${isDipakai ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${r.status || 'Dipakai'}</span></td>
+              <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full text-xs ${isDipakai ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${escapeHtml(r.status || 'Dipakai')}</span></td>
               <td class="px-4 py-3 flex items-center gap-2">
-                ${isDipakai ? `<button onclick="selesaikanPeminjamanSementara('${r.id}')" class="px-2 py-1 text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 rounded border border-emerald-500/40" title="Tandai Selesai / Kembali">✅ Kembali</button>` : ''}
-                <button onclick="openBAPreview('peminjaman_sementara', '${r.id}')" class="text-cyan-400 hover:text-cyan-300 font-semibold text-xs" title="Cetak BA Sementara">🖨️ BA</button>
-                <button onclick="requestEdit('peminjaman_sementara', '${r.id}')" class="text-blue-400 hover:text-blue-300" title="Edit">📝</button>
-                <button onclick="initiateDelete('peminjaman_sementara', '${r.id}')" class="text-red-400 hover:text-red-300" title="Hapus">🗑️</button>
+                ${isDipakai ? `<button onclick="selesaikanPeminjamanSementara('${escapeHtml(r.id)}')" class="px-2 py-1 text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 rounded border border-emerald-500/40" title="Tandai Selesai / Kembali">✅ Kembali</button>` : ''}
+                <button onclick="openBAPreview('peminjaman_sementara', '${escapeHtml(r.id)}')" class="text-cyan-400 hover:text-cyan-300 font-semibold text-xs" title="Cetak BA Sementara">🖨️ BA</button>
+                <button onclick="requestEdit('peminjaman_sementara', '${escapeHtml(r.id)}')" class="text-blue-400 hover:text-blue-300" title="Edit">📝</button>
+                <button onclick="initiateDelete('peminjaman_sementara', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300" title="Hapus">🗑️</button>
               </td>
             </tr>`;
         }).join('');
@@ -2686,9 +2997,69 @@ renderTable(key, cachedRecords[key]);
     function initiateDelete(key, recordId) {
       deleteTargetKey = key;
       deleteTargetId = recordId;
+      bulkDeleteTargets = [];
+      document.getElementById('delete-description').textContent = 'Masukkan kode konfirmasi untuk menghapus data ini.';
       document.getElementById('delete-code').value = '';
       document.getElementById('delete-error').classList.add('hidden');
       document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function initiateBulkDelete(scopeKey) {
+      const set = getSelectionSet(scopeKey);
+      if (!set.size) return;
+
+      const targets = [];
+      if (scopeKey.startsWith('riwayat-')) {
+        const catKey = scopeKey.replace('riwayat-', '');
+        const map = historyRowMap[catKey] || new Map();
+        set.forEach(id => {
+          const item = map.get(String(id));
+          if (item) {
+            const srcRow = (cachedRecords[item.sourceKey] || []).find(r => String(r.id) === String(item.id));
+            targets.push({ key: item.sourceKey, id: item.id, row: srcRow });
+          }
+        });
+      } else {
+        set.forEach(id => {
+          const srcRow = (cachedRecords[scopeKey] || []).find(r => String(r.id) === String(id));
+          targets.push({ key: scopeKey, id, row: srcRow });
+        });
+      }
+
+      if (!targets.length) return;
+
+      deleteTargetKey = null;
+      deleteTargetId = null;
+      bulkDeleteTargets = targets;
+      document.getElementById('delete-description').textContent = `Masukkan kode konfirmasi untuk menghapus ${targets.length} data terpilih sekaligus.`;
+      document.getElementById('delete-code').value = '';
+      document.getElementById('delete-error').classList.add('hidden');
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    async function rollbackStockForDeletedRow(targetKey, existingRow) {
+      if (!existingRow) return;
+      if (targetKey === 'peminjaman' && existingRow.status !== 'Selesai') {
+        const sisa = Math.max(0, Number(existingRow.jumlah || 0) - Number(existingRow.jumlah_kembali || 0));
+        if (sisa > 0 && existingRow.nama_barang) {
+          await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: sisa, dipinjamDelta: -sisa });
+        }
+      } else if (targetKey === 'peminjaman_sementara' && existingRow.status !== 'Selesai') {
+        const jml = Number(existingRow.jumlah || 1);
+        if (jml > 0 && existingRow.nama_barang) {
+          await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: jml, dipinjamDelta: -jml });
+        }
+      } else if (targetKey === 'penyerahan') {
+        const jml = Number(existingRow.jumlah || 1);
+        if (jml > 0 && existingRow.nama_barang) {
+          await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: jml, diserahkanDelta: -jml });
+        }
+      } else if (targetKey === 'realisasi') {
+        const jml = Number(existingRow.jumlah || 0);
+        if (jml > 0 && existingRow.nama_barang) {
+          await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: jml, totalDelta: jml });
+        }
+      }
     }
 
     async function confirmDelete() {
@@ -2702,50 +3073,51 @@ renderTable(key, cachedRecords[key]);
       const client = supabaseClient || initSupabaseClient();
       if (!client) return;
 
-      const targetKey = deleteTargetKey;
-      const targetId = deleteTargetId;
-      const existingRow = (cachedRecords[targetKey] || []).find(r => String(r.id) === String(targetId));
+      try {
+        if (bulkDeleteTargets.length > 0) {
+          const affectedKeys = new Set();
+          for (const t of bulkDeleteTargets) {
+            const { error } = await client.from(TABLES[t.key]).delete().eq('id', t.id);
+            if (error) throw error;
+            await rollbackStockForDeletedRow(t.key, t.row);
+            affectedKeys.add(t.key);
+          }
 
-      const { error } = await client.from(TABLES[targetKey]).delete().eq('id', targetId);
-      if (error) {
-        showToast('❌ Gagal menghapus: ' + error.message, 'error');
-        return;
-      }
+          const countDeleted = bulkDeleteTargets.length;
+          showToast(`✅ ${countDeleted} data berhasil dihapus`, 'success');
+          cancelDelete();
 
-      if (existingRow) {
-        if (targetKey === 'peminjaman' && existingRow.status !== 'Selesai') {
-          const sisa = Math.max(0, Number(existingRow.jumlah || 0) - Number(existingRow.jumlah_kembali || 0));
-          if (sisa > 0 && existingRow.nama_barang) {
-            await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: sisa, dipinjamDelta: -sisa });
+          for (const k of affectedKeys) {
+            await loadData(k);
           }
-        } else if (targetKey === 'peminjaman_sementara' && existingRow.status !== 'Selesai') {
-          const jml = Number(existingRow.jumlah || 1);
-          if (jml > 0 && existingRow.nama_barang) {
-            await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: jml, dipinjamDelta: -jml });
-          }
-        } else if (targetKey === 'penyerahan') {
-          const jml = Number(existingRow.jumlah || 1);
-          if (jml > 0 && existingRow.nama_barang) {
-            await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: jml, diserahkanDelta: -jml });
-          }
-        } else if (targetKey === 'realisasi') {
-          const jml = Number(existingRow.jumlah || 0);
-          if (jml > 0 && existingRow.nama_barang) {
-            await adjustBarangStock(existingRow.nama_barang, { sarprasDelta: jml, totalDelta: jml });
-          }
+          refreshAllCategoryHistoryPanels();
+          updateStats();
+          return;
         }
-      }
 
-      showToast('✅ Data berhasil dihapus', 'success');
-      cancelDelete();
-      await loadData(targetKey);
-      refreshAllCategoryHistoryPanels();
-      updateStats();
+        const targetKey = deleteTargetKey;
+        const targetId = deleteTargetId;
+        const existingRow = (cachedRecords[targetKey] || []).find(r => String(r.id) === String(targetId));
+
+        const { error } = await client.from(TABLES[targetKey]).delete().eq('id', targetId);
+        if (error) throw error;
+
+        await rollbackStockForDeletedRow(targetKey, existingRow);
+
+        showToast('✅ Data berhasil dihapus', 'success');
+        cancelDelete();
+        await loadData(targetKey);
+        refreshAllCategoryHistoryPanels();
+        updateStats();
+      } catch (err) {
+        showToast('❌ Gagal menghapus: ' + (err.message || err), 'error');
+      }
     }
 
     function cancelDelete() {
       deleteTargetKey = null;
       deleteTargetId = null;
+      bulkDeleteTargets = [];
       document.getElementById('delete-modal').classList.add('hidden');
       document.getElementById('delete-error').classList.add('hidden');
     }
@@ -2822,31 +3194,49 @@ renderTable(key, cachedRecords[key]);
       const tbody = document.getElementById(tbodyId);
       if (!tbody) return;
 
+      const scopeKey = `riwayat-${catKey}`;
+      const set = getSelectionSet(scopeKey);
+      const allCatItems = getCategoryHistoryItems(catKey);
+      const map = new Map();
+      allCatItems.forEach(it => map.set(String(it.id), it));
+      historyRowMap[catKey] = map;
+
+      Array.from(set).forEach(id => {
+        if (!map.has(id)) set.delete(id);
+      });
+
       const kw = (document.getElementById(`search-riwayat-${catKey}`)?.value || '').toLowerCase().trim();
-      const rows = getCategoryHistoryItems(catKey).filter(item => {
+      const rows = allCatItems.filter(item => {
         if (!kw) return true;
         return [item.kodeOrNo, item.jenis, item.barang, item.pihak, item.tanggal]
           .some(val => String(val || '').toLowerCase().includes(kw));
       });
 
+      syncSelectAllCheckbox(scopeKey, rows.map(r => r.id));
+      updateBulkDeleteButton(scopeKey);
+
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-5 text-center text-slate-400 italic">Belum ada riwayat realisasi atau transaksi untuk kategori ini</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-5 text-center text-slate-400 italic">Belum ada riwayat realisasi atau transaksi untuk kategori ini</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = rows.map(r => `
-        <tr class="border-b border-slate-700/50 hover:bg-slate-700/20">
-          <td class="px-4 py-2 font-mono text-emerald-300">${r.kodeOrNo}</td>
-          <td class="px-4 py-2 text-slate-300 text-xs">${r.jenis}</td>
-          <td class="px-4 py-2 text-slate-200 font-medium">${r.barang}</td>
+      tbody.innerHTML = rows.map(r => {
+        const isChecked = set.has(String(r.id));
+        return `
+        <tr class="border-b border-slate-700/50 hover:bg-slate-700/20 ${isChecked ? 'bg-rose-500/10' : ''}">
+          <td class="px-3 py-2 text-center"><input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleRowSelection('${scopeKey}', '${escapeHtml(r.id)}', this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer"></td>
+          <td class="px-4 py-2 font-mono text-emerald-300">${escapeHtml(r.kodeOrNo)}</td>
+          <td class="px-4 py-2 text-slate-300 text-xs">${escapeHtml(r.jenis)}</td>
+          <td class="px-4 py-2 text-slate-200 font-medium">${escapeHtml(r.barang)}</td>
           <td class="px-4 py-2 text-emerald-400 font-semibold">${r.jumlah}</td>
-          <td class="px-4 py-2 text-slate-300">${r.pihak}</td>
-          <td class="px-4 py-2 text-slate-300">${r.tanggal}</td>
+          <td class="px-4 py-2 text-slate-300">${escapeHtml(r.pihak)}</td>
+          <td class="px-4 py-2 text-slate-300">${escapeHtml(r.tanggal)}</td>
           <td class="px-4 py-2 flex items-center gap-3">
-            <button onclick="openBAPreview('${r.sourceKey}', '${r.id}')" class="text-teal-400 hover:text-teal-300 font-semibold text-xs">🖨️ Cetak BA</button>
-            <button onclick="initiateDelete('${r.sourceKey}', '${r.id}')" class="text-red-400 hover:text-red-300 text-xs">🗑️ Hapus</button>
+            <button onclick="openBAPreview('${r.sourceKey}', '${escapeHtml(r.id)}')" class="text-teal-400 hover:text-teal-300 font-semibold text-xs">🖨️ Cetak BA</button>
+            <button onclick="initiateDelete('${r.sourceKey}', '${escapeHtml(r.id)}')" class="text-red-400 hover:text-red-300 text-xs">🗑️ Hapus</button>
           </td>
-        </tr>`).join('');
+        </tr>`;
+      }).join('');
     }
 
     function refreshAllCategoryHistoryPanels() {
@@ -2941,429 +3331,82 @@ renderTable(key, cachedRecords[key]);
       }
 
       const sisaPinjamReguler = (!pinRes.error && Array.isArray(pinRes.data))
-        ? pinRes.data.reduce((acc, r) => acc + Math.max(0, Number(r.jumlah || 0) - Number(r.jumlah_kembali || 0)), 0)
+        ? pinRes.data.reduce((sum, r) => sum + Math.max(0, Number(r.jumlah || 0) - Number(r.jumlah_kembali || 0)), 0)
         : 0;
 
-      const aktifSementaraList = (!pinSemRes.error && Array.isArray(pinSemRes.data)) ? pinSemRes.data : [];
-      const jmlSementaraAktif = aktifSementaraList.reduce((acc, r) => acc + Number(r.jumlah || 1), 0);
+      const aktifSementaraRows = (!pinSemRes.error && Array.isArray(pinSemRes.data)) ? pinSemRes.data : [];
+      const qtySementaraAktif = aktifSementaraRows.reduce((sum, r) => sum + Number(r.jumlah || 1), 0);
 
-      document.getElementById('stat-peminjaman').textContent = sisaPinjamReguler + jmlSementaraAktif;
-      document.getElementById('stat-peminjaman-detail').textContent = `Reguler: ${sisaPinjamReguler} • Sementara: ${jmlSementaraAktif}`;
+      document.getElementById('stat-peminjaman').textContent = sisaPinjamReguler + qtySementaraAktif;
+      document.getElementById('stat-peminjaman-detail').textContent = `Reguler: ${sisaPinjamReguler} • Sementara: ${qtySementaraAktif}`;
 
       document.getElementById('pos-sarpras').textContent = totalSarpras;
-      document.getElementById('pos-sarpras-sub').textContent = `Modal: ${perKategoriSarpras['Barang Modal']} • Habis Pakai: ${perKategoriSarpras['Habis Pakai']} • ATK: ${perKategoriSarpras['ATK']} • Persediaan: ${perKategoriSarpras['Persediaan']} • Non Inventaris: ${perKategoriSarpras['Non Inventaris']} • Hibah: ${perKategoriSarpras['Hibah']}`;
+      document.getElementById('pos-sarpras-sub').textContent =
+        `Modal: ${perKategoriSarpras['Barang Modal']} • Habis Pakai: ${perKategoriSarpras['Habis Pakai']} • ATK: ${perKategoriSarpras['ATK']} • Persediaan: ${perKategoriSarpras['Persediaan']} • Non Inventaris: ${perKategoriSarpras['Non Inventaris']} • Hibah: ${perKategoriSarpras['Hibah']}`;
       document.getElementById('pos-dipinjam').textContent = totalDipinjam;
       document.getElementById('pos-diserahkan').textContent = totalDiserahkan;
 
-      const activityEl = document.getElementById('recent-activity');
-      if (activityEl) {
-        if (aktifSementaraList.length === 0) {
-          activityEl.innerHTML = `<p class="text-slate-400">Tidak ada peminjaman sementara / pemakaian harian yang sedang berlangsung.</p>`;
-        } else {
-          activityEl.innerHTML = aktifSementaraList.map(item => `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-900/60 border border-slate-700/70">
-              <div>
-                <span class="font-mono text-xs text-cyan-300">${item.kode_log || '-'}</span> •
-                <strong class="text-slate-100">${item.nama_barang}</strong> (${item.jumlah || 1} unit) dipakai oleh
-                <span class="text-emerald-300">${item.nama_peminjam}</span> di <span class="text-amber-300">${item.ruang_kelas || '-'}</span>
-              </div>
-              <span class="text-xs text-slate-400">Mulai jam ${(item.jam_pinjam || '').slice(0, 5)}</span>
+      const actDiv = document.getElementById('recent-activity');
+      if (aktifSementaraRows.length === 0) {
+        actDiv.innerHTML = `<p class="text-slate-400">Tidak ada peminjaman sementara / harian yang sedang berjalan saat ini.</p>`;
+      } else {
+        actDiv.innerHTML = aktifSementaraRows.map(r => `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-3.5 py-2.5 rounded-xl bg-slate-800/70 border border-slate-700">
+            <div>
+              <span class="font-mono text-xs text-cyan-300 mr-2">[${escapeHtml(r.kode_log || 'LOG')}]</span>
+              <strong class="text-slate-100">${escapeHtml(r.nama_barang)}</strong>
+              <span class="text-slate-400"> (${r.jumlah ?? 1} unit) dipakai oleh </span>
+              <span class="text-amber-300 font-medium">${escapeHtml(r.nama_peminjam)}</span>
+              <span class="text-slate-400"> di </span>
+              <span class="text-emerald-300">${escapeHtml(r.ruang_kelas)}</span>
             </div>
-          `).join('');
-        }
+            <span class="text-xs text-slate-400">Sejak pukul ${(r.jam_pinjam || '-').slice(0, 5)}</span>
+          </div>
+        `).join('');
       }
     }
 
-    function showToast(msg, type) {
+    function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = `px-4 py-3 ${type === 'success' ? 'bg-emerald-600' : 'bg-red-600'} text-white rounded-lg shadow-lg text-sm`;
-      toast.textContent = msg;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3000);
+      const div = document.createElement('div');
+      div.className = `px-4 py-3 rounded-lg text-white text-sm font-medium shadow-lg ${type === 'error' ? 'bg-red-500' : 'bg-emerald-600'}`;
+      div.textContent = msg;
+      container.appendChild(div);
+      setTimeout(() => div.remove(), 3500);
     }
 
-    document.addEventListener(
-    'DOMContentLoaded',
-    async () => {
-        initSupabaseClient();
-        const savedUser =
-            sessionStorage.getItem(
-                'sarpras_user'
-            );
-        if (!savedUser) return;
-        try {
-            CURRENT_USER =
-                JSON.parse(savedUser);
-            DELETE_CODE =
-                CURRENT_USER.delete_code || '';
-            document.getElementById(
-                'login-screen'
-            ).classList.add('hidden');
-            document.getElementById(
-                'app'
-            ).classList.remove('hidden');
-            updateDate();
-            await preloadMasterOptions();
-            updateStats();
-        } catch (err) {
-            sessionStorage.removeItem(
-                'sarpras_user'
-            );
-        }
-    }
-);
-    
+    /* === LAPORAN LENGKAP SARPRAS (REKAP + SEMUA TRANSAKSI + EXCEL + PRINT) === */
+    let laporanCache = {
+      barang: [],
+      peminjaman: [],
+      peminjaman_sementara: [],
+      pengembalian: [],
+      penyerahan: [],
+      realisasi: [],
+      barang_rusak: [],
+      pengurus_sarpras: []
+    };
 
-    let pendingBAData = null;
-    let baPhotoDataUrl = '';
-
-    function getDefaultBANumber(type, row) {
-      if (!row) return '-';
-      if (type === 'penyerahan') return row.no_ba || '-';
-      if (type === 'peminjaman') return row.id_pinjam || '-';
-      if (type === 'peminjaman_sementara') return row.kode_log || '-';
-      if (type === 'pengembalian') return row.id_kembali || '-';
-      if (type === 'realisasi') return row.no_surat || '-';
-      return '-';
-    }
-
-    function getGroupedRowsForBA(type, row) {
-      const list = cachedRecords[type] || [];
-      if (!row) return [];
-      if (type === 'penyerahan' && row.no_ba) {
-        const grouped = list.filter(r => r.no_ba === row.no_ba);
-        return grouped.length ? grouped : [row];
+    function setPrintPageOrientation(orientation = 'portrait') {
+      const styleEl = document.getElementById('dynamic-print-page-style');
+      if (styleEl) {
+        const cleanOri = orientation === 'landscape' ? 'landscape' : 'portrait';
+        styleEl.textContent = `@page { size: A4 ${cleanOri}; margin: 10mm; }`;
       }
-      if (type === 'peminjaman' && row.id_pinjam) {
-        const grouped = list.filter(r => r.id_pinjam === row.id_pinjam);
-        return grouped.length ? grouped : [row];
-      }
-      if (type === 'peminjaman_sementara' && row.kode_log) {
-        const grouped = list.filter(r => r.kode_log === row.kode_log);
-        return grouped.length ? grouped : [row];
-      }
-      return [row];
-    }
-
-    function handleBANumberModeChange() {
-      const modeEl = document.getElementById('ba-number-mode');
-      const numEl = document.getElementById('ba-custom-number');
-      if (!modeEl || !numEl || !pendingBAData) return;
-
-      if (modeEl.value === 'id') {
-        numEl.value = getDefaultBANumber(pendingBAData.type, pendingBAData.row);
-        numEl.readOnly = true;
-        numEl.className = 'w-full px-3.5 py-2 bg-slate-800 border border-slate-600 text-slate-300 rounded-lg text-sm outline-none cursor-not-allowed';
-      } else {
-        numEl.readOnly = false;
-        numEl.className = 'w-full px-3.5 py-2 bg-slate-700/50 border border-teal-500 text-white rounded-lg text-sm outline-none focus:ring-2 focus:ring-teal-500';
-        numEl.focus();
-      }
-    }
-
-    function openBAPreview(type, recordId) {
-      const list = cachedRecords[type] || [];
-      const row = list.find(r => r.id === recordId);
-      if (!row) return;
-
-      pendingBAData = { type, row };
-      baPhotoDataUrl = '';
-
-      document.getElementById('ba-number-mode').value = 'id';
-      document.getElementById('ba-include-kepsek').value = 'yes';
-      document.getElementById('ba-custom-number').value = getDefaultBANumber(type, row);
-      handleBANumberModeChange();
-
-      document.getElementById('ba-photo-title').value = type === 'penyerahan' ? 'Gambar BA Penyerahan' : '';
-      document.getElementById('ba-photo-file').value = '';
-      document.getElementById('ba-photo-preview-box').classList.add('hidden');
-      document.getElementById('ba-preview-modal').classList.remove('hidden');
-    }
-
-    function closeBAPreview() {
-      document.getElementById('ba-preview-modal').classList.add('hidden');
-      pendingBAData = null;
-    }
-
-    function handleBAPhotoChange(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        baPhotoDataUrl = reader.result;
-        const judul = document.getElementById('ba-photo-title').value.trim();
-        document.getElementById('ba-photo-caption-preview').textContent = judul || 'Lampiran Gambar';
-        document.getElementById('ba-photo-img-preview').src = baPhotoDataUrl;
-        document.getElementById('ba-photo-preview-box').classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearBAPhoto() {
-      baPhotoDataUrl = '';
-      document.getElementById('ba-photo-file').value = '';
-      document.getElementById('ba-photo-preview-box').classList.add('hidden');
-    }
-
-    function parseLocalDate(dateStr) {
-      if (!dateStr) return null;
-      if (dateStr instanceof Date) return isNaN(dateStr.getTime()) ? null : dateStr;
-      const str = String(dateStr).trim();
-      const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(str);
-      if (match) {
-        const year = Number(match[1]);
-        const month = Number(match[2]) - 1;
-        const day = Number(match[3]);
-        const d = new Date(year, month, day);
-        return isNaN(d.getTime()) ? null : d;
-      }
-      const d = new Date(str);
-      return isNaN(d.getTime()) ? null : d;
-    }
-
-    function formatTanggalIndo(dateStr) {
-      const d = parseLocalDate(dateStr);
-      if (!d) return dateStr || '-';
-      const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-      return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
-    }
-
-    function getNamaHari(dateStr) {
-      const d = parseLocalDate(dateStr);
-      if (!d) return '-';
-      const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-      return hari[d.getDay()];
-    }
-
-    function executePrintBA() {
-      if (!pendingBAData) return;
-      const { type, row } = pendingBAData;
-      const items = getGroupedRowsForBA(type, row);
-      const pengurusAktif = (cachedRecords.pengurus || []).find(p => p.aktif !== false);
-      const defaultPihak1 = pengurusAktif?.nama || 'Pengurus Barang / PKS Sarpras';
-      const defaultJab1 = pengurusAktif?.jabatan || 'Pengurus Barang / PKS Sarpras';
-
-      const modeNomor = document.getElementById('ba-number-mode')?.value || 'id';
-      const inputNomor = (document.getElementById('ba-custom-number')?.value || '').trim();
-      const includeKepsek = (document.getElementById('ba-include-kepsek')?.value || 'yes') === 'yes';
-
-      let nomor = getDefaultBANumber(type, row);
-      let tglRaw = '', pihak1 = defaultPihak1, jab1 = defaultJab1, pihak2 = '-', unit2 = 'SMP Negeri 8 Cikarang Utara', judul = 'BERITA ACARA', ket = '';
-
-      if (type === 'penyerahan') {
-        judul = 'BERITA ACARA PENYERAHAN BARANG';
-        tglRaw = row.tgl_serah;
-        pihak1 = row.pihak_pertama_nama || defaultPihak1;
-        jab1 = row.pihak_pertama_jabatan || defaultJab1;
-        pihak2 = row.pihak_kedua_nama;
-        unit2 = row.pihak_kedua_unit || unit2;
-        ket = 'PIHAK PERTAMA menyerahkan kepada PIHAK KEDUA, dan PIHAK KEDUA menyatakan telah menerima barang dari PIHAK PERTAMA dengan rincian sebagai berikut:';
-      } else if (type === 'peminjaman') {
-        judul = 'BERITA ACARA PEMINJAMAN BARANG';
-        tglRaw = row.tgl_pinjam;
-        pihak1 = row.pengurus_nama || defaultPihak1;
-        pihak2 = row.nama_peminjam;
-        ket = 'PIHAK PERTAMA meminjamkan kepada PIHAK KEDUA barang dengan rincian sebagai berikut untuk digunakan sesuai ketentuan:';
-      } else if (type === 'peminjaman_sementara') {
-        judul = 'BERITA ACARA PEMINJAMAN SEMENTARA / HARIAN';
-        tglRaw = row.tanggal;
-        pihak1 = defaultPihak1;
-        jab1 = defaultJab1;
-        pihak2 = row.nama_peminjam;
-        unit2 = row.ruang_kelas || 'SMP Negeri 8 Cikarang Utara';
-        ket = `PIHAK PERTAMA memberikan izin pemakaian sementara kepada PIHAK KEDUA (${row.ruang_kelas || '-'}, jam ${(row.jam_pinjam || '-').slice(0, 5)}) dengan rincian barang sebagai berikut:`;
-      } else if (type === 'pengembalian') {
-        judul = 'BERITA ACARA PENGEMBALIAN BARANG';
-        tglRaw = row.tgl_kembali;
-        pihak1 = row.nama_peminjam;
-        jab1 = 'Pihak Yang Mengembalikan';
-        pihak2 = defaultPihak1;
-        unit2 = defaultJab1;
-        ket = 'PIHAK PERTAMA mengembalikan kepada PIHAK KEDUA barang pinjaman dengan rincian sebagai berikut:';
-      } else if (type === 'realisasi') {
-        judul = `BERITA ACARA PEMAKAIAN BARANG (${(row.kategori || 'HABIS PAKAI').toUpperCase()})`;
-        tglRaw = row.tanggal;
-        pihak1 = defaultPihak1;
-        jab1 = defaultJab1;
-        pihak2 = row.nama_pemakai;
-        unit2 = 'SMP Negeri 8 Cikarang Utara';
-        ket = 'PIHAK PERTAMA telah menyerahkan/merealisasikan kepada PIHAK KEDUA barang untuk keperluan operasional/pembelajaran dengan rincian sebagai berikut:';
-      }
-
-      if (modeNomor === 'custom' && inputNomor) {
-        nomor = inputNomor;
-      }
-
-      document.getElementById('p-judul-ba').textContent = judul;
-      document.getElementById('p-nomor').textContent = nomor || '-';
-      document.getElementById('p-hari').textContent = getNamaHari(tglRaw);
-      document.getElementById('p-tanggal').textContent = formatTanggalIndo(tglRaw);
-      document.getElementById('p-nama1').textContent = pihak1 || '-';
-      document.getElementById('p-jabatan1').textContent = jab1 || '-';
-      document.getElementById('p-nama2').textContent = pihak2 || '-';
-      document.getElementById('p-jabatan2').textContent = unit2 || '-';
-      document.getElementById('p-keterangan').textContent = ket;
-
-      const itemsTbody = document.getElementById('p-items-tbody');
-      if (itemsTbody) {
-        itemsTbody.innerHTML = items.map((it, idx) => {
-          let brgNama = it.nama_barang || '-';
-          let jmlVal = '-';
-          let stVal = '-';
-
-          if (type === 'penyerahan') {
-            jmlVal = it.jumlah ?? 1;
-            stVal = `Diserahkan${it.kategori ? ' (' + it.kategori + ')' : ''}`;
-          } else if (type === 'peminjaman') {
-            jmlVal = it.jumlah ?? 0;
-            stVal = `${it.status || 'Dipinjam'}${it.kategori ? ' (' + it.kategori + ')' : ''}`;
-          } else if (type === 'peminjaman_sementara') {
-            jmlVal = it.jumlah ?? 1;
-            stVal = `${it.status || 'Dipakai'}${it.ruang_kelas ? ' @ ' + it.ruang_kelas : ''}`;
-          } else if (type === 'pengembalian') {
-            jmlVal = it.jumlah_kembali ?? 0;
-            stVal = `Dikembalikan (${it.kondisi_kembali || 'Baik'})`;
-          } else if (type === 'realisasi') {
-            jmlVal = it.jumlah ?? 0;
-            stVal = `Digunakan (${it.kategori || 'Habis Pakai'})`;
-          }
-
-          return `
-            <tr>
-             <td style="border: 1px solid #000; padding: 6px 8px; text-align: center;">${idx + 1}</td>
-             <td style="border: 1px solid #000; padding: 6px 8px; text-align: left;">${brgNama}</td>
-             <td style="border: 1px solid #000; padding: 6px 8px; text-align: center;">${jmlVal}</td>
-             <td style="border: 1px solid #000; padding: 6px 8px; text-align: center;">${stVal}</td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      document.getElementById('ttd-1').textContent = pihak1 || '-';
-      document.getElementById('ttd-2').textContent = pihak2 || '-';
-
-      const kepsekEl = document.getElementById('p-kepsek-block');
-      if (kepsekEl) {
-        kepsekEl.style.display = includeKepsek ? 'block' : 'none';
-      }
-
-      const photoSection = document.getElementById('print-photo-section');
-      const photoTitleEl = document.getElementById('print-photo-title');
-      const photoImgEl = document.getElementById('print-photo-img');
-      const inputTitle = document.getElementById('ba-photo-title').value.trim();
-
-      if (baPhotoDataUrl) {
-        photoTitleEl.textContent = inputTitle || 'Lampiran Gambar Berita Acara';
-        photoImgEl.src = baPhotoDataUrl;
-        photoSection.style.display = 'block';
-      } else {
-        photoImgEl.src = '';
-        photoSection.style.display = 'none';
-      }
-
-      closeBAPreview();
-      triggerPrintWithMode('printing-ba', 'portrait');
-    }
-
-    document.addEventListener('input', (e) => {
-      if (e.target && e.target.id === 'ba-photo-title' && baPhotoDataUrl) {
-        const cap = document.getElementById('ba-photo-caption-preview');
-        if (cap) cap.textContent = e.target.value.trim() || 'Lampiran Gambar';
-      }
-    });
-
-    let printModeResetTimer = null;
-
-    function setPrintOrientation(orientation = 'portrait') {
-      const styleTag = document.getElementById('dynamic-print-page-style');
-      if (styleTag) {
-        styleTag.textContent = `@page { size: A4 ${orientation}; margin: 10mm; }`;
-      }
-    }
-
-    function triggerPrintWithMode(modeClass, orientation = 'portrait') {
-      setPrintOrientation(orientation);
-      document.body.classList.remove('printing-ba', 'printing-sementara', 'printing-laporan');
-      document.body.classList.add(modeClass);
-
-      if (printModeResetTimer) clearTimeout(printModeResetTimer);
-      const cleanup = () => {
-        document.body.classList.remove('printing-ba', 'printing-sementara', 'printing-laporan');
-        setPrintOrientation('portrait');
-      };
-      window.addEventListener('afterprint', cleanup, { once: true });
-      printModeResetTimer = setTimeout(cleanup, 1500);
-
-      setTimeout(() => window.print(), 200);
-    }
-
-    function openPrintSementaraModal() {
-      document.getElementById('sementara-print-modal')?.classList.remove('hidden');
-    }
-
-    function closePrintSementaraModal() {
-      document.getElementById('sementara-print-modal')?.classList.add('hidden');
-    }
-
-    function executePrintSementara() {
-      const orientation = document.getElementById('sem-print-orientation')?.value || 'landscape';
-      const filterStatus = document.getElementById('sem-print-filter')?.value || 'all';
-      const includeKepsek = (document.getElementById('sem-include-kepsek')?.value || 'yes') === 'yes';
-
-      const allRows = cachedRecords.peminjaman_sementara || [];
-      const rows = filterStatus === 'all' ? allRows : allRows.filter(r => (r.status || 'Dipakai') === filterStatus);
-
-      const tbody = document.getElementById('sem-print-tbody');
-      if (tbody) {
-        if (rows.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="10" style="border: 1px solid #000; padding: 10px; text-align: center; font-style: italic;">Tidak ada data peminjaman sementara sesuai filter.</td></tr>`;
-        } else {
-          tbody.innerHTML = rows.map((r, idx) => {
-            const jamRange = `${(r.jam_pinjam || '-').slice(0, 5)}${r.jam_rencana_kembali ? ' - ' + (r.jam_rencana_kembali || '').slice(0, 5) : ''}${r.jam_kembali_aktual ? ' / Kembali: ' + (r.jam_kembali_aktual || '').slice(0, 5) : ''}`;
-            return `
-              <tr>
-                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${idx + 1}</td>
-                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.kode_log || '-'}</td>
-                <td style="border: 1px solid #000; padding: 6px 5px;">${r.nama_barang || '-'}</td>
-                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.kategori || 'Barang Modal'}</td>
-                <td style="border: 1px solid #000; padding: 6px 5px;">${r.nama_peminjam || '-'}</td>
-                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.ruang_kelas || '-'}</td>
-                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.tanggal || '-'}<br>${jamRange}</td>
-                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.jumlah ?? 1}</td>
-                <td style="border: 1px solid #000; padding: 6px 5px; text-align: center;">${r.status || 'Dipakai'}</td>
-                <td style="border: 1px solid #000; padding: 14px 5px; text-align: center;"></td>
-              </tr>`;
-          }).join('');
-        }
-      }
-
-      const pengurusAktif = (cachedRecords.pengurus || []).find(p => p.aktif !== false);
-      const ttdPengurus = document.getElementById('sem-ttd-pengurus');
-      if (ttdPengurus) ttdPengurus.textContent = pengurusAktif?.nama || 'Pengurus Barang / PKS Sarpras';
-
-      const subEl = document.getElementById('sem-p-subtitle');
-      if (subEl) subEl.textContent = `Dicetak pada: ${formatTanggalIndo(new Date().toISOString().split('T')[0])} • Total: ${rows.length} baris`;
-
-      const kepsekEl = document.getElementById('sem-kepsek-block');
-      if (kepsekEl) kepsekEl.style.display = includeKepsek ? 'block' : 'none';
-
-      closePrintSementaraModal();
-      triggerPrintWithMode('printing-sementara', orientation);
     }
 
     async function loadAllLaporanData() {
       const client = supabaseClient || initSupabaseClient();
       if (!client) {
-        showToast('⚠️ Silakan isi Koneksi Supabase terlebih dahulu', 'error');
+        showToast('⚠️ Konfigurasi Supabase belum diisi', 'error');
         return;
       }
 
       const badge = document.getElementById('lap-summary-badge');
       if (badge) badge.textContent = 'Memuat data laporan...';
 
-      const [brgRes, pinRes, semRes, kmbRes, serRes, realRes, rskRes, pengRes] = await Promise.all([
-        client.from('barang').select('*').order('no', { ascending: true, nullsFirst: false }).order('nama'),
+      const [brg, pin, sem, kmb, srh, rls, rsk, pgr] = await Promise.all([
+        client.from('barang').select('*').order('kategori').order('nama'),
         client.from('peminjaman').select('*').order('tgl_pinjam', { ascending: false }),
         client.from('peminjaman_sementara').select('*').order('tanggal', { ascending: false }),
         client.from('pengembalian').select('*').order('tgl_kembali', { ascending: false }),
@@ -3373,393 +3416,602 @@ renderTable(key, cachedRecords[key]);
         client.from('pengurus_sarpras').select('*').order('nama')
       ]);
 
-      if (!brgRes.error) cachedRecords.barang = brgRes.data || [];
-      if (!pinRes.error) cachedRecords.peminjaman = pinRes.data || [];
-      if (!semRes.error) cachedRecords.peminjaman_sementara = semRes.data || [];
-      if (!kmbRes.error) cachedRecords.pengembalian = kmbRes.data || [];
-      if (!serRes.error) cachedRecords.penyerahan = serRes.data || [];
-      if (!realRes.error) cachedRecords.realisasi = realRes.data || [];
-      if (!rskRes.error) cachedRecords.barangrusak = rskRes.data || [];
-      if (!pengRes.error) cachedRecords.pengurus = pengRes.data || [];
+      laporanCache = {
+        barang: brg.data || [],
+        peminjaman: pin.data || [],
+        peminjaman_sementara: sem.data || [],
+        pengembalian: kmb.data || [],
+        penyerahan: srh.data || [],
+        realisasi: rls.data || [],
+        barang_rusak: rsk.data || [],
+        pengurus_sarpras: pgr.data || []
+      };
 
       renderAllLaporanSections();
     }
 
-    function matchesLaporanKeyword(row, kw) {
-      if (!kw) return true;
-      return Object.values(row || {}).some(v => String(v ?? '').toLowerCase().includes(kw));
-    }
+    function getFilteredLaporanBundle() {
+      const kw = (document.getElementById('lap-search')?.value || '').toLowerCase().trim();
+      const match = (obj) => {
+        if (!kw) return true;
+        return Object.values(obj || {}).some(v => String(v ?? '').toLowerCase().includes(kw));
+      };
 
-    function computeRekapBarangRows(kw = '') {
-      const barangList = cachedRecords.barang || [];
-      const realisasiList = cachedRecords.realisasi || [];
+      const terpakaiMap = {};
+      (laporanCache.realisasi || []).forEach(r => {
+        const key = `${r.nama_barang || ''}__${r.kategori || ''}`;
+        terpakaiMap[key] = (terpakaiMap[key] || 0) + Number(r.jumlah || 0);
+      });
 
-      const dipakaiMap = {};
-      for (const r of realisasiList) {
-        const key = String(r.nama_barang || '').trim().toLowerCase();
-        if (!key) continue;
-        dipakaiMap[key] = (dipakaiMap[key] || 0) + Number(r.jumlah || 0);
-      }
-
-      return barangList
-        .map((b, idx) => {
-          const sarpras = Number(b.stok_sarpras ?? 0);
-          const dipinjam = Number(b.stok_dipinjam ?? 0);
-          const diserahkan = Number(b.stok_diserahkan ?? 0);
-          const key = String(b.nama || '').trim().toLowerCase();
-          const habisTerpakai = Number(dipakaiMap[key] || 0);
-          const totalAwal = Number(b.stok_total ?? (sarpras + dipinjam + diserahkan + habisTerpakai));
+      const rekapRows = (laporanCache.barang || [])
+        .map(b => {
+          const sarpras = Number(b.stok_sarpras || 0);
+          const dipinjam = Number(b.stok_dipinjam || 0);
+          const diserahkan = Number(b.stok_diserahkan || 0);
+          const kat = b.kategori || 'Barang Modal';
+          const terpakai = terpakaiMap[`${b.nama || ''}__${kat}`] || 0;
+          const totalAwal = Number(b.stok_total ?? (sarpras + dipinjam + diserahkan + terpakai));
           return {
-            no: b.no ?? idx + 1,
             kode: b.kode || '-',
             nama: b.nama || '-',
-            kategori: b.kategori || 'Barang Modal',
-            satuan: b.satuan || '',
+            kategori: kat,
             sarpras,
             dipinjam,
             diserahkan,
-            habisTerpakai,
+            terpakai,
             totalAwal
           };
         })
-        .filter(item => matchesLaporanKeyword(item, kw));
+        .filter(match);
+
+      return {
+        rekapRows,
+        peminjaman: (laporanCache.peminjaman || []).filter(match),
+        sementara: (laporanCache.peminjaman_sementara || []).filter(match),
+        pengembalian: (laporanCache.pengembalian || []).filter(match),
+        penyerahan: (laporanCache.penyerahan || []).filter(match),
+        realisasi: (laporanCache.realisasi || []).filter(match),
+        rusak: (laporanCache.barang_rusak || []).filter(match)
+      };
     }
 
     function renderAllLaporanSections() {
-      const kw = (document.getElementById('lap-search')?.value || '').toLowerCase().trim();
-      const rekapRows = computeRekapBarangRows(kw);
-      const pinRows = (cachedRecords.peminjaman || []).filter(r => matchesLaporanKeyword(r, kw));
-      const semRows = (cachedRecords.peminjaman_sementara || []).filter(r => matchesLaporanKeyword(r, kw));
-      const kmbRows = (cachedRecords.pengembalian || []).filter(r => matchesLaporanKeyword(r, kw));
-      const serRows = (cachedRecords.penyerahan || []).filter(r => matchesLaporanKeyword(r, kw));
-      const realRows = (cachedRecords.realisasi || []).filter(r => matchesLaporanKeyword(r, kw));
-      const rskRows = (cachedRecords.barangrusak || []).filter(r => matchesLaporanKeyword(r, kw));
-
+      const d = getFilteredLaporanBundle();
       const badge = document.getElementById('lap-summary-badge');
       if (badge) {
-        badge.textContent = `${rekapRows.length} Barang • ${pinRows.length + semRows.length} Pinjam • ${serRows.length} Serah • ${realRows.length} Pakai • ${rskRows.length} Rusak`;
+        badge.textContent = `Rekap: ${d.rekapRows.length} item • Pinjam: ${d.peminjaman.length} • Sementara: ${d.sementara.length} • Kembali: ${d.pengembalian.length} • Serah: ${d.penyerahan.length} • Pakai: ${d.realisasi.length} • Rusak: ${d.rusak.length}`;
       }
 
-      const tbodyRekap = document.getElementById('lap-tbody-rekap');
-      if (tbodyRekap) {
-        tbodyRekap.innerHTML = rekapRows.length === 0
-          ? `<tr><td colspan="9" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data barang</td></tr>`
-          : rekapRows.map((r, i) => `
-            <tr class="hover:bg-slate-700/20">
-              <td class="px-3 py-2 text-slate-300">${r.no ?? i + 1}</td>
-              <td class="px-3 py-2 font-mono text-emerald-300">${r.kode}</td>
-              <td class="px-3 py-2 text-slate-100 font-medium">${r.nama}</td>
-              <td class="px-3 py-2 text-slate-300">${r.kategori}</td>
-              <td class="px-3 py-2 text-center font-bold text-emerald-400">${r.sarpras}</td>
-              <td class="px-3 py-2 text-center font-semibold text-amber-400">${r.dipinjam}</td>
-              <td class="px-3 py-2 text-center font-semibold text-purple-400">${r.diserahkan}</td>
-              <td class="px-3 py-2 text-center font-semibold text-rose-400">${r.habisTerpakai}</td>
-              <td class="px-3 py-2 text-center text-slate-200">${r.totalAwal} ${r.satuan}</td>
-            </tr>`).join('');
-      }
+      document.getElementById('lap-tbody-rekap').innerHTML = d.rekapRows.length
+        ? d.rekapRows.map((r, i) => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-3 py-2 text-slate-400">${i + 1}</td>
+            <td class="px-3 py-2 font-mono text-xs text-slate-300">${escapeHtml(r.kode)}</td>
+            <td class="px-3 py-2 font-medium text-slate-100">${escapeHtml(r.nama)}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.kategori)}</td>
+            <td class="px-3 py-2 text-center font-bold text-emerald-400">${r.sarpras}</td>
+            <td class="px-3 py-2 text-center font-semibold text-amber-300">${r.dipinjam}</td>
+            <td class="px-3 py-2 text-center font-semibold text-purple-300">${r.diserahkan}</td>
+            <td class="px-3 py-2 text-center font-semibold text-rose-300">${r.terpakai}</td>
+            <td class="px-3 py-2 text-center font-bold text-slate-100">${r.totalAwal}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="9" class="px-4 py-5 text-center text-slate-400 italic">Tidak ada data rekap barang</td></tr>`;
 
-      const tbodyPin = document.getElementById('lap-tbody-peminjaman');
-      if (tbodyPin) {
-        tbodyPin.innerHTML = pinRows.length === 0
-          ? `<tr><td colspan="8" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data peminjaman reguler</td></tr>`
-          : pinRows.map(r => {
-            const jml = Number(r.jumlah || 0);
-            const kmb = Number(r.jumlah_kembali || 0);
-            const sisa = Math.max(0, jml - kmb);
-            return `
-              <tr class="hover:bg-slate-700/20">
-                <td class="px-3 py-2 font-mono text-amber-300">${r.id_pinjam || '-'}</td>
-                <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
-                <td class="px-3 py-2 text-slate-300">${r.kategori || 'Barang Modal'}</td>
-                <td class="px-3 py-2 text-slate-200 font-medium">${r.nama_peminjam || '-'}</td>
-                <td class="px-3 py-2 text-slate-300">${r.pengurus_nama || '-'}</td>
-                <td class="px-3 py-2 text-slate-300">${r.tgl_pinjam || '-'}</td>
-                <td class="px-3 py-2 text-center text-slate-200">${jml} / ${kmb} / <strong class="text-amber-300">${sisa}</strong></td>
-                <td class="px-3 py-2 text-center text-amber-300">${r.status || 'Dipinjam'}</td>
-              </tr>`;
-          }).join('');
-      }
+      document.getElementById('lap-tbody-peminjaman').innerHTML = d.peminjaman.length
+        ? d.peminjaman.map(r => {
+          const jml = Number(r.jumlah || 0);
+          const kmb = Number(r.jumlah_kembali || 0);
+          const sisa = Math.max(0, jml - kmb);
+          return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-3 py-2 font-mono text-xs text-amber-300">${escapeHtml(r.id_pinjam || '-')}</td>
+            <td class="px-3 py-2 text-slate-100 font-medium">${escapeHtml(r.nama_barang || '-')}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.kategori || 'Barang Modal')}</td>
+            <td class="px-3 py-2 text-slate-200">${escapeHtml(r.nama_peminjam || '-')}</td>
+            <td class="px-3 py-2 text-slate-300">${escapeHtml(r.pengurus_nama || '-')}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.tgl_pinjam || '-')}</td>
+            <td class="px-3 py-2 text-center text-slate-200">${jml} / ${kmb} / <strong class="text-amber-300">${sisa}</strong></td>
+            <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded-full text-xs ${r.status === 'Selesai' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(r.status || 'Dipinjam')}</span></td>
+          </tr>`;
+        }).join('')
+        : `<tr><td colspan="8" class="px-4 py-5 text-center text-slate-400 italic">Tidak ada data peminjaman reguler</td></tr>`;
 
-      const tbodySem = document.getElementById('lap-tbody-sementara');
-      if (tbodySem) {
-        tbodySem.innerHTML = semRows.length === 0
-          ? `<tr><td colspan="8" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data peminjaman sementara</td></tr>`
-          : semRows.map(r => {
-            const jamRange = `${(r.jam_pinjam || '-').slice(0, 5)}${r.jam_rencana_kembali ? ' - ' + (r.jam_rencana_kembali || '').slice(0, 5) : ''}`;
-            return `
-              <tr class="hover:bg-slate-700/20">
-                <td class="px-3 py-2 font-mono text-cyan-300">${r.kode_log || '-'}</td>
-                <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
-                <td class="px-3 py-2 text-slate-300">${r.kategori || 'Barang Modal'}</td>
-                <td class="px-3 py-2 text-slate-200 font-medium">${r.nama_peminjam || '-'}</td>
-                <td class="px-3 py-2 text-slate-300">${r.ruang_kelas || '-'}</td>
-                <td class="px-3 py-2 text-slate-300">${r.tanggal || '-'} (${jamRange})</td>
-                <td class="px-3 py-2 text-center font-semibold text-cyan-300">${r.jumlah ?? 1}</td>
-                <td class="px-3 py-2 text-center text-cyan-300">${r.status || 'Dipakai'}</td>
-              </tr>`;
-          }).join('');
-      }
+      document.getElementById('lap-tbody-sementara').innerHTML = d.sementara.length
+        ? d.sementara.map(r => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-3 py-2 font-mono text-xs text-cyan-300">${escapeHtml(r.kode_log || '-')}</td>
+            <td class="px-3 py-2 text-slate-100 font-medium">${escapeHtml(r.nama_barang || '-')}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.kategori || 'Barang Modal')}</td>
+            <td class="px-3 py-2 text-slate-200">${escapeHtml(r.nama_peminjam || '-')}</td>
+            <td class="px-3 py-2 text-slate-300">${escapeHtml(r.ruang_kelas || '-')}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.tanggal || '-')} (${escapeHtml((r.jam_pinjam || '').slice(0, 5))})</td>
+            <td class="px-3 py-2 text-center font-semibold text-cyan-300">${r.jumlah ?? 1}</td>
+            <td class="px-3 py-2 text-center"><span class="px-2 py-0.5 rounded-full text-xs ${r.status === 'Selesai' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(r.status || 'Dipakai')}</span></td>
+          </tr>`).join('')
+        : `<tr><td colspan="8" class="px-4 py-5 text-center text-slate-400 italic">Tidak ada data peminjaman sementara</td></tr>`;
 
-      const tbodyKmb = document.getElementById('lap-tbody-pengembalian');
-      if (tbodyKmb) {
-        tbodyKmb.innerHTML = kmbRows.length === 0
-          ? `<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data pengembalian</td></tr>`
-          : kmbRows.map(r => `
-            <tr class="hover:bg-slate-700/20">
-              <td class="px-3 py-2 font-mono text-teal-300">${r.id_kembali || '-'}</td>
-              <td class="px-3 py-2 font-mono text-slate-300">${r.id_pinjam || '-'}</td>
-              <td class="px-3 py-2 text-slate-200 font-medium">${r.nama_peminjam || '-'}</td>
-              <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
-              <td class="px-3 py-2 text-center font-semibold text-emerald-400">${r.jumlah_kembali || 0}</td>
-              <td class="px-3 py-2 text-slate-300">${r.kondisi_kembali || 'Baik'}</td>
-              <td class="px-3 py-2 text-slate-300">${r.tgl_kembali || '-'}</td>
-            </tr>`).join('');
-      }
+      document.getElementById('lap-tbody-pengembalian').innerHTML = d.pengembalian.length
+        ? d.pengembalian.map(r => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-3 py-2 font-mono text-xs text-teal-300">${escapeHtml(r.id_kembali || '-')}</td>
+            <td class="px-3 py-2 font-mono text-xs text-slate-300">${escapeHtml(r.id_pinjam || '-')}</td>
+            <td class="px-3 py-2 text-slate-200">${escapeHtml(r.nama_peminjam || '-')}</td>
+            <td class="px-3 py-2 text-slate-100 font-medium">${escapeHtml(r.nama_barang || '-')}</td>
+            <td class="px-3 py-2 text-center font-semibold text-emerald-400">${r.jumlah_kembali || 0}</td>
+            <td class="px-3 py-2 text-slate-300">${escapeHtml(r.kondisi_kembali || 'Baik')}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.tgl_kembali || '-')}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="7" class="px-4 py-5 text-center text-slate-400 italic">Tidak ada data pengembalian</td></tr>`;
 
-      const tbodySer = document.getElementById('lap-tbody-penyerahan');
-      if (tbodySer) {
-        tbodySer.innerHTML = serRows.length === 0
-          ? `<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data penyerahan</td></tr>`
-          : serRows.map(r => `
-            <tr class="hover:bg-slate-700/20">
-              <td class="px-3 py-2 font-mono text-purple-300">${r.no_ba || '-'}</td>
-              <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
-              <td class="px-3 py-2 text-slate-300">${r.kategori || 'Barang Modal'}</td>
-              <td class="px-3 py-2 text-center font-semibold text-purple-300">${r.jumlah || 1}</td>
-              <td class="px-3 py-2 text-slate-300">${r.pihak_pertama_nama || '-'}</td>
-              <td class="px-3 py-2 text-slate-200 font-medium">${r.pihak_kedua_nama || '-'}</td>
-              <td class="px-3 py-2 text-slate-300">${r.tgl_serah || '-'}</td>
-            </tr>`).join('');
-      }
+      document.getElementById('lap-tbody-penyerahan').innerHTML = d.penyerahan.length
+        ? d.penyerahan.map(r => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-3 py-2 font-mono text-xs text-purple-300">${escapeHtml(r.no_ba || '-')}</td>
+            <td class="px-3 py-2 text-slate-100 font-medium">${escapeHtml(r.nama_barang || '-')}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.kategori || 'Barang Modal')}</td>
+            <td class="px-3 py-2 text-center font-semibold text-purple-300">${r.jumlah || 1}</td>
+            <td class="px-3 py-2 text-slate-300">${escapeHtml(r.pihak_pertama_nama || '-')}</td>
+            <td class="px-3 py-2 text-slate-200">${escapeHtml(r.pihak_kedua_nama || '-')} <span class="text-xs text-slate-400">(${escapeHtml(r.pihak_kedua_unit || '-')})</span></td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.tgl_serah || '-')}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="7" class="px-4 py-5 text-center text-slate-400 italic">Tidak ada data penyerahan barang</td></tr>`;
 
-      const tbodyReal = document.getElementById('lap-tbody-realisasi');
-      if (tbodyReal) {
-        tbodyReal.innerHTML = realRows.length === 0
-          ? `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data realisasi pemakaian</td></tr>`
-          : realRows.map(r => `
-            <tr class="hover:bg-slate-700/20">
-              <td class="px-3 py-2 font-mono text-emerald-300">${r.no_surat || '-'}</td>
-              <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
-              <td class="px-3 py-2 text-slate-300">${r.kategori || 'Habis Pakai'}</td>
-              <td class="px-3 py-2 text-center font-bold text-rose-400">${r.jumlah || 0}</td>
-              <td class="px-3 py-2 text-slate-200 font-medium">${r.nama_pemakai || '-'}</td>
-              <td class="px-3 py-2 text-slate-300">${r.tanggal || '-'}</td>
-            </tr>`).join('');
-      }
+      document.getElementById('lap-tbody-realisasi').innerHTML = d.realisasi.length
+        ? d.realisasi.map(r => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-3 py-2 font-mono text-xs text-emerald-300">${escapeHtml(r.no_surat || '-')}</td>
+            <td class="px-3 py-2 text-slate-100 font-medium">${escapeHtml(r.nama_barang || '-')}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.kategori || '-')}</td>
+            <td class="px-3 py-2 text-center font-bold text-rose-300">${r.jumlah || 0}</td>
+            <td class="px-3 py-2 text-slate-200">${escapeHtml(r.nama_pemakai || '-')}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.tanggal || '-')}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="6" class="px-4 py-5 text-center text-slate-400 italic">Tidak ada data realisasi pemakaian barang</td></tr>`;
 
-      const tbodyRsk = document.getElementById('lap-tbody-rusak');
-      if (tbodyRsk) {
-        tbodyRsk.innerHTML = rskRows.length === 0
-          ? `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400 italic">Tidak ada data barang rusak</td></tr>`
-          : rskRows.map(r => `
-            <tr class="hover:bg-slate-700/20">
-              <td class="px-3 py-2 font-mono text-rose-300">${r.id_laporan || '-'}</td>
-              <td class="px-3 py-2 text-slate-100">${r.nama_barang || '-'}</td>
-              <td class="px-3 py-2 text-slate-300">${r.kategori || 'Barang Modal'}</td>
-              <td class="px-3 py-2 text-slate-300">${r.ruang || '-'}</td>
-              <td class="px-3 py-2 text-slate-200">${r.jenis_kerusakan || '-'}</td>
-              <td class="px-3 py-2 text-center text-amber-300">${r.status || 'Menunggu'}</td>
-            </tr>`).join('');
-      }
-    }
-
-    function escapeCsvCell(val) {
-      const s = String(val ?? '').replace(/"/g, '""');
-      return `"${s}"`;
+      document.getElementById('lap-tbody-rusak').innerHTML = d.rusak.length
+        ? d.rusak.map(r => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-3 py-2 font-mono text-xs text-rose-300">${escapeHtml(r.id_laporan || '-')}</td>
+            <td class="px-3 py-2 text-slate-100 font-medium">${escapeHtml(r.nama_barang || '-')}</td>
+            <td class="px-3 py-2 text-slate-300 text-xs">${escapeHtml(r.kategori || 'Barang Modal')}</td>
+            <td class="px-3 py-2 text-slate-300">${escapeHtml(r.ruang || '-')}</td>
+            <td class="px-3 py-2 text-slate-200">${escapeHtml(r.jenis_kerusakan || '-')}</td>
+            <td class="px-3 py-2 text-center text-amber-300 font-semibold text-xs">${escapeHtml(r.status || '-')}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="6" class="px-4 py-5 text-center text-slate-400 italic">Tidak ada laporan barang rusak</td></tr>`;
     }
 
     function exportLaporanExcel() {
-      const kw = (document.getElementById('lap-search')?.value || '').toLowerCase().trim();
-      const rekapRows = computeRekapBarangRows(kw);
-      const pinRows = (cachedRecords.peminjaman || []).filter(r => matchesLaporanKeyword(r, kw));
-      const semRows = (cachedRecords.peminjaman_sementara || []).filter(r => matchesLaporanKeyword(r, kw));
-      const kmbRows = (cachedRecords.pengembalian || []).filter(r => matchesLaporanKeyword(r, kw));
-      const serRows = (cachedRecords.penyerahan || []).filter(r => matchesLaporanKeyword(r, kw));
-      const realRows = (cachedRecords.realisasi || []).filter(r => matchesLaporanKeyword(r, kw));
-      const rskRows = (cachedRecords.barangrusak || []).filter(r => matchesLaporanKeyword(r, kw));
+      const d = getFilteredLaporanBundle();
+      const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const tableBlock = (title, headers, rowsHtml) => `
+        <h3>${esc(title)}</h3>
+        <table border="1" cellspacing="0" cellpadding="5">
+          <thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+          <tbody>${rowsHtml || `<tr><td colspan="${headers.length}">Tidak ada data</td></tr>`}</tbody>
+        </table><br>`;
 
-      const lines = [];
-      lines.push(['LAPORAN LENGKAP SARPRAS - SMP NEGERI 8 CIKARANG UTARA'].map(escapeCsvCell).join(';'));
-      lines.push(['Tanggal Export', new Date().toLocaleDateString('id-ID')].map(escapeCsvCell).join(';'));
-      lines.push('');
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="UTF-8"></head>
+        <body>
+          <h2>LAPORAN LENGKAP SARPRAS - SMP NEGERI 8 CIKARANG UTARA</h2>
+          ${tableBlock('1. Rekap Posisi & Pemakaian Barang', ['No', 'Kode', 'Nama Barang', 'Kategori', 'Di Sarpras', 'Dipinjam', 'Diserahkan', 'Sudah Habis/Terpakai', 'Total Awal'],
+            d.rekapRows.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.kode)}</td><td>${esc(r.nama)}</td><td>${esc(r.kategori)}</td><td>${r.sarpras}</td><td>${r.dipinjam}</td><td>${r.diserahkan}</td><td>${r.terpakai}</td><td>${r.totalAwal}</td></tr>`).join(''))}
+          ${tableBlock('2. Peminjaman Reguler', ['ID Pinjam', 'Barang', 'Kategori', 'Peminjam', 'Pengurus', 'Tgl Pinjam', 'Jumlah', 'Kembali', 'Sisa', 'Status'],
+            d.peminjaman.map(r => {
+              const jml = Number(r.jumlah || 0); const kmb = Number(r.jumlah_kembali || 0);
+              return `<tr><td>${esc(r.id_pinjam)}</td><td>${esc(r.nama_barang)}</td><td>${esc(r.kategori)}</td><td>${esc(r.nama_peminjam)}</td><td>${esc(r.pengurus_nama)}</td><td>${esc(r.tgl_pinjam)}</td><td>${jml}</td><td>${kmb}</td><td>${Math.max(0, jml - kmb)}</td><td>${esc(r.status)}</td></tr>`;
+            }).join(''))}
+          ${tableBlock('3. Peminjaman Sementara / Harian', ['Kode Log', 'Barang', 'Kategori', 'Pemakai', 'Ruang', 'Tanggal', 'Jam Pinjam', 'Jumlah', 'Status'],
+            d.sementara.map(r => `<tr><td>${esc(r.kode_log)}</td><td>${esc(r.nama_barang)}</td><td>${esc(r.kategori)}</td><td>${esc(r.nama_peminjam)}</td><td>${esc(r.ruang_kelas)}</td><td>${esc(r.tanggal)}</td><td>${esc(r.jam_pinjam)}</td><td>${r.jumlah ?? 1}</td><td>${esc(r.status)}</td></tr>`).join(''))}
+          ${tableBlock('4. Pengembalian Reguler', ['ID Kembali', 'ID Pinjam', 'Peminjam', 'Barang', 'Jml Kembali', 'Kondisi', 'Tgl Kembali'],
+            d.pengembalian.map(r => `<tr><td>${esc(r.id_kembali)}</td><td>${esc(r.id_pinjam)}</td><td>${esc(r.nama_peminjam)}</td><td>${esc(r.nama_barang)}</td><td>${r.jumlah_kembali || 0}</td><td>${esc(r.kondisi_kembali)}</td><td>${esc(r.tgl_kembali)}</td></tr>`).join(''))}
+          ${tableBlock('5. Penyerahan Barang', ['No. BA', 'Barang', 'Kategori', 'Jumlah', 'Pihak I', 'Pihak II', 'Unit', 'Tanggal'],
+            d.penyerahan.map(r => `<tr><td>${esc(r.no_ba)}</td><td>${esc(r.nama_barang)}</td><td>${esc(r.kategori)}</td><td>${r.jumlah || 1}</td><td>${esc(r.pihak_pertama_nama)}</td><td>${esc(r.pihak_kedua_nama)}</td><td>${esc(r.pihak_kedua_unit)}</td><td>${esc(r.tgl_serah)}</td></tr>`).join(''))}
+          ${tableBlock('6. Realisasi Pemakaian Barang', ['No. Surat', 'Barang', 'Kategori', 'Jumlah Habis/Dipakai', 'Pemakai', 'Tanggal'],
+            d.realisasi.map(r => `<tr><td>${esc(r.no_surat)}</td><td>${esc(r.nama_barang)}</td><td>${esc(r.kategori)}</td><td>${r.jumlah || 0}</td><td>${esc(r.nama_pemakai)}</td><td>${esc(r.tanggal)}</td></tr>`).join(''))}
+          ${tableBlock('7. Barang Rusak', ['ID Laporan', 'Barang', 'Kategori', 'Ruang', 'Jenis Kerusakan', 'Status'],
+            d.rusak.map(r => `<tr><td>${esc(r.id_laporan)}</td><td>${esc(r.nama_barang)}</td><td>${esc(r.kategori)}</td><td>${esc(r.ruang)}</td><td>${esc(r.jenis_kerusakan)}</td><td>${esc(r.status)}</td></tr>`).join(''))}
+        </body></html>`;
 
-      lines.push(['1. REKAP POSISI & PEMAKAIAN BARANG'].map(escapeCsvCell).join(';'));
-      lines.push(['No', 'Kode', 'Nama Barang', 'Kategori', 'Satuan', 'Di Sarpras', 'Dipinjam', 'Diserahkan', 'Habis/Terpakai', 'Total Awal'].map(escapeCsvCell).join(';'));
-      rekapRows.forEach((r, i) => {
-        lines.push([r.no ?? i + 1, r.kode, r.nama, r.kategori, r.satuan, r.sarpras, r.dipinjam, r.diserahkan, r.habisTerpakai, r.totalAwal].map(escapeCsvCell).join(';'));
-      });
-      lines.push('');
-
-      lines.push(['2. PEMINJAMAN REGULER'].map(escapeCsvCell).join(';'));
-      lines.push(['ID Pinjam', 'Barang', 'Kategori', 'Peminjam', 'Pengurus', 'Tgl Pinjam', 'Jumlah', 'Kembali', 'Status'].map(escapeCsvCell).join(';'));
-      pinRows.forEach(r => {
-        lines.push([r.id_pinjam, r.nama_barang, r.kategori, r.nama_peminjam, r.pengurus_nama, r.tgl_pinjam, r.jumlah, r.jumlah_kembali, r.status].map(escapeCsvCell).join(';'));
-      });
-      lines.push('');
-
-      lines.push(['3. PEMINJAMAN SEMENTARA / HARIAN'].map(escapeCsvCell).join(';'));
-      lines.push(['Kode Log', 'Barang', 'Kategori', 'Pemakai', 'Ruang', 'Tanggal', 'Jam Pinjam', 'Jumlah', 'Status'].map(escapeCsvCell).join(';'));
-      semRows.forEach(r => {
-        lines.push([r.kode_log, r.nama_barang, r.kategori, r.nama_peminjam, r.ruang_kelas, r.tanggal, r.jam_pinjam, r.jumlah, r.status].map(escapeCsvCell).join(';'));
-      });
-      lines.push('');
-
-      lines.push(['4. PENGEMBALIAN'].map(escapeCsvCell).join(';'));
-      lines.push(['ID Kembali', 'ID Pinjam', 'Peminjam', 'Barang', 'Jml Kembali', 'Kondisi', 'Tgl Kembali'].map(escapeCsvCell).join(';'));
-      kmbRows.forEach(r => {
-        lines.push([r.id_kembali, r.id_pinjam, r.nama_peminjam, r.nama_barang, r.jumlah_kembali, r.kondisi_kembali, r.tgl_kembali].map(escapeCsvCell).join(';'));
-      });
-      lines.push('');
-
-      lines.push(['5. PENYERAHAN / SERAH TERIMA'].map(escapeCsvCell).join(';'));
-      lines.push(['No BA', 'Barang', 'Kategori', 'Jumlah', 'Pihak I', 'Pihak II', 'Tanggal'].map(escapeCsvCell).join(';'));
-      serRows.forEach(r => {
-        lines.push([r.no_ba, r.nama_barang, r.kategori, r.jumlah, r.pihak_pertama_nama, r.pihak_kedua_nama, r.tgl_serah].map(escapeCsvCell).join(';'));
-      });
-      lines.push('');
-
-      lines.push(['6. REALISASI PEMAKAIAN'].map(escapeCsvCell).join(';'));
-      lines.push(['No Surat', 'Barang', 'Kategori', 'Jumlah', 'Pemakai', 'Tanggal'].map(escapeCsvCell).join(';'));
-      realRows.forEach(r => {
-        lines.push([r.no_surat, r.nama_barang, r.kategori, r.jumlah, r.nama_pemakai, r.tanggal].map(escapeCsvCell).join(';'));
-      });
-      lines.push('');
-
-      lines.push(['7. BARANG RUSAK'].map(escapeCsvCell).join(';'));
-      lines.push(['ID Laporan', 'Barang', 'Kategori', 'Ruang', 'Jenis Kerusakan', 'Status'].map(escapeCsvCell).join(';'));
-      rskRows.forEach(r => {
-        lines.push([r.id_laporan, r.nama_barang, r.kategori, r.ruang, r.jenis_kerusakan, r.status].map(escapeCsvCell).join(';'));
-      });
-
-      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const stamp = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `Laporan_Sarpras_SMPN8_${stamp}.csv`;
+      a.download = `Laporan_Sarpras_SMPN8_${new Date().toISOString().slice(0, 10)}.xls`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('📊 File laporan berhasil diunduh!', 'success');
+      showToast('📊 File Excel laporan berhasil diunduh!', 'success');
     }
 
     function printLaporanLengkap() {
+      const d = getFilteredLaporanBundle();
       const orientation = document.getElementById('lap-orientation')?.value || 'landscape';
-      const includeKepsek = (document.getElementById('lap-include-kepsek')?.value || 'yes') === 'yes';
-      const kw = (document.getElementById('lap-search')?.value || '').toLowerCase().trim();
+      const includeKepsek = document.getElementById('lap-include-kepsek')?.value !== 'no';
 
-      const rekapRows = computeRekapBarangRows(kw);
-      const pinRows = (cachedRecords.peminjaman || []).filter(r => matchesLaporanKeyword(r, kw));
-      const semRows = (cachedRecords.peminjaman_sementara || []).filter(r => matchesLaporanKeyword(r, kw));
-      const kmbRows = (cachedRecords.pengembalian || []).filter(r => matchesLaporanKeyword(r, kw));
-      const serRows = (cachedRecords.penyerahan || []).filter(r => matchesLaporanKeyword(r, kw));
-      const realRows = (cachedRecords.realisasi || []).filter(r => matchesLaporanKeyword(r, kw));
-      const rskRows = (cachedRecords.barangrusak || []).filter(r => matchesLaporanKeyword(r, kw));
+      setPrintPageOrientation(orientation);
+      document.getElementById('lap-p-subtitle').textContent = `Dicetak pada: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
 
-      const printRekap = document.getElementById('lap-print-rekap');
-      if (printRekap) {
-        printRekap.innerHTML = rekapRows.length === 0
-          ? `<tr><td colspan="9" style="border: 1px solid #000; padding: 6px; text-align: center;">Tidak ada data</td></tr>`
-          : rekapRows.map((r, i) => `
-            <tr>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.no ?? i + 1}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.kode}</td>
-              <td style="border: 1px solid #000; padding: 4px;">${r.nama}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.kategori}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.sarpras}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.dipinjam}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.diserahkan}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.habisTerpakai}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.totalAwal}</td>
-            </tr>`).join('');
-      }
+      const aktifPengurus = (laporanCache.pengurus_sarpras || []).find(p => p.aktif !== false) || (laporanCache.pengurus_sarpras || [])[0];
+      document.getElementById('lap-ttd-pengurus').textContent = aktifPengurus?.nama || 'Algian Manggara, S.Agr';
+      document.getElementById('lap-kepsek-block').style.display = includeKepsek ? 'block' : 'none';
 
-      const gabunganTransaksi = [
-        ...pinRows.map(r => ({
-          jenis: 'Pinjam Reguler',
-          noId: r.id_pinjam || '-',
-          tgl: r.tgl_pinjam || '-',
-          barang: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
-          pihak: `${r.nama_peminjam || '-'} (Pengurus: ${r.pengurus_nama || '-'})`,
-          jml: r.jumlah || 0,
-          ket: `${r.status || 'Dipinjam'} (Kembali: ${r.jumlah_kembali || 0})`
+      document.getElementById('lap-print-rekap').innerHTML = d.rekapRows.length
+        ? d.rekapRows.map((r, i) => `
+          <tr>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${i + 1}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${escapeHtml(r.kode)}</td>
+            <td style="border: 1px solid #000; padding: 4px;">${escapeHtml(r.nama)}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${escapeHtml(r.kategori)}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.sarpras}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.dipinjam}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.diserahkan}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.terpakai}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${r.totalAwal}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="9" style="border: 1px solid #000; padding: 6px; text-align: center;">Tidak ada data</td></tr>`;
+
+      const combinedTx = [
+        ...d.peminjaman.map(r => ({
+          jenis: 'Pinjam Reguler', no: r.id_pinjam || '-', tgl: r.tgl_pinjam || '-',
+          brg: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+          pihak: `Peminjam: ${r.nama_peminjam || '-'}`,
+          jml: `${r.jumlah || 0} (Kmb: ${r.jumlah_kembali || 0})`,
+          ket: r.status || 'Dipinjam'
         })),
-        ...semRows.map(r => ({
-          jenis: 'Pinjam Sementara',
-          noId: r.kode_log || '-',
-          tgl: `${r.tanggal || '-'} ${(r.jam_pinjam || '').slice(0, 5)}`,
-          barang: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+        ...d.sementara.map(r => ({
+          jenis: 'Pinjam Sementara', no: r.kode_log || '-', tgl: r.tanggal || '-',
+          brg: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
           pihak: `${r.nama_peminjam || '-'} @ ${r.ruang_kelas || '-'}`,
-          jml: r.jumlah ?? 1,
-          ket: r.status || 'Dipakai'
+          jml: r.jumlah ?? 1, ket: r.status || 'Dipakai'
         })),
-        ...kmbRows.map(r => ({
-          jenis: 'Pengembalian',
-          noId: r.id_kembali || '-',
-          tgl: r.tgl_kembali || '-',
-          barang: r.nama_barang || '-',
-          pihak: r.nama_peminjam || '-',
-          jml: r.jumlah_kembali || 0,
-          ket: `Kondisi: ${r.kondisi_kembali || 'Baik'} (Ref: ${r.id_pinjam || '-'})`
+        ...d.pengembalian.map(r => ({
+          jenis: 'Pengembalian', no: r.id_kembali || '-', tgl: r.tgl_kembali || '-',
+          brg: r.nama_barang || '-', pihak: r.nama_peminjam || '-',
+          jml: r.jumlah_kembali || 0, ket: `Kondisi: ${r.kondisi_kembali || 'Baik'}`
         })),
-        ...serRows.map(r => ({
-          jenis: 'Penyerahan',
-          noId: r.no_ba || '-',
-          tgl: r.tgl_serah || '-',
-          barang: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+        ...d.penyerahan.map(r => ({
+          jenis: 'Penyerahan', no: r.no_ba || '-', tgl: r.tgl_serah || '-',
+          brg: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
           pihak: `${r.pihak_pertama_nama || '-'} → ${r.pihak_kedua_nama || '-'}`,
-          jml: r.jumlah || 1,
-          ket: r.keterangan || 'Serah Terima'
+          jml: r.jumlah || 1, ket: r.pihak_kedua_unit || 'Serah Terima'
         })),
-        ...realRows.map(r => ({
-          jenis: 'Realisasi Pakai',
-          noId: r.no_surat || '-',
-          tgl: r.tanggal || '-',
-          barang: `${r.nama_barang || '-'} (${r.kategori || 'Habis Pakai'})`,
-          pihak: r.nama_pemakai || '-',
-          jml: r.jumlah || 0,
-          ket: 'Habis / Terpakai'
+        ...d.realisasi.map(r => ({
+          jenis: 'Realisasi Pakai', no: r.no_surat || '-', tgl: r.tanggal || '-',
+          brg: `${r.nama_barang || '-'} (${r.kategori || '-'})`,
+          pihak: `Pemakai: ${r.nama_pemakai || '-'}`,
+          jml: r.jumlah || 0, ket: 'Habis / Terpakai'
         })),
-        ...rskRows.map(r => ({
-          jenis: 'Barang Rusak',
-          noId: r.id_laporan || '-',
-          tgl: '-',
-          barang: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
-          pihak: r.ruang || '-',
-          jml: 1,
-          ket: `${r.jenis_kerusakan || '-'} [${r.status || 'Menunggu'}]`
+        ...d.rusak.map(r => ({
+          jenis: 'Barang Rusak', no: r.id_laporan || '-', tgl: '-',
+          brg: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+          pihak: `Ruang: ${r.ruang || '-'}`,
+          jml: '-', ket: `${r.jenis_kerusakan || '-'} [${r.status || '-'}]`
         }))
       ];
 
-      const printTrans = document.getElementById('lap-print-transaksi');
-      if (printTrans) {
-        printTrans.innerHTML = gabunganTransaksi.length === 0
-          ? `<tr><td colspan="7" style="border: 1px solid #000; padding: 6px; text-align: center;">Tidak ada data transaksi</td></tr>`
-          : gabunganTransaksi.map(t => `
+      document.getElementById('lap-print-transaksi').innerHTML = combinedTx.length
+        ? combinedTx.map(t => `
+          <tr>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${escapeHtml(t.jenis)}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${escapeHtml(t.no)}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${escapeHtml(t.tgl)}</td>
+            <td style="border: 1px solid #000; padding: 4px;">${escapeHtml(t.brg)}</td>
+            <td style="border: 1px solid #000; padding: 4px;">${escapeHtml(t.pihak)}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${escapeHtml(t.jml)}</td>
+            <td style="border: 1px solid #000; padding: 4px; text-align: center;">${escapeHtml(t.ket)}</td>
+          </tr>`).join('')
+        : `<tr><td colspan="7" style="border: 1px solid #000; padding: 6px; text-align: center;">Tidak ada transaksi</td></tr>`;
+
+      document.body.classList.remove('printing-ba', 'printing-sementara');
+      document.body.classList.add('printing-laporan');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-laporan');
+        setPrintPageOrientation('portrait');
+      }, 600);
+    }
+
+    /* === CETAK LEMBARAN PEMINJAMAN SEMENTARA (A4) === */
+    function openPrintSementaraModal() {
+      document.getElementById('sementara-print-modal').classList.remove('hidden');
+    }
+
+    function closePrintSementaraModal() {
+      document.getElementById('sementara-print-modal').classList.add('hidden');
+    }
+
+    function executePrintSementara() {
+      const orientation = document.getElementById('sem-print-orientation')?.value || 'landscape';
+      const filterStatus = document.getElementById('sem-print-filter')?.value || 'all';
+      const includeKepsek = document.getElementById('sem-include-kepsek')?.value !== 'no';
+
+      setPrintPageOrientation(orientation);
+      const allRows = cachedRecords.peminjaman_sementara || [];
+      const rows = filterStatus === 'all' ? allRows : allRows.filter(r => (r.status || 'Dipakai') === filterStatus);
+
+      document.getElementById('sem-p-subtitle').textContent =
+        `Filter: ${filterStatus === 'all' ? 'Semua Data' : 'Status ' + filterStatus} • Dicetak: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
+
+      const aktifPengurus = (cachedRecords.pengurus || []).find(p => p.aktif !== false) || (cachedRecords.pengurus || [])[0];
+      document.getElementById('sem-ttd-pengurus').textContent = aktifPengurus?.nama || 'Algian Manggara, S.Agr';
+      document.getElementById('sem-kepsek-block').style.display = includeKepsek ? 'block' : 'none';
+
+      const tbody = document.getElementById('sem-print-tbody');
+      tbody.innerHTML = rows.length
+        ? rows.map((r, idx) => {
+          const jamStr = `${(r.jam_pinjam || '-').slice(0, 5)}${r.jam_rencana_kembali ? ' - ' + (r.jam_rencana_kembali || '').slice(0, 5) : ''}`;
+          return `
             <tr>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.jenis}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.noId}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.tgl}</td>
-              <td style="border: 1px solid #000; padding: 4px;">${t.barang}</td>
-              <td style="border: 1px solid #000; padding: 4px;">${t.pihak}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.jml}</td>
-              <td style="border: 1px solid #000; padding: 4px; text-align: center;">${t.ket}</td>
-            </tr>`).join('');
+              <td style="border: 1px solid #000; padding: 5px; text-align: center;">${idx + 1}</td>
+              <td style="border: 1px solid #000; padding: 5px; text-align: center;">${escapeHtml(r.kode_log || '-')}</td>
+              <td style="border: 1px solid #000; padding: 5px;">${escapeHtml(r.nama_barang || '-')}</td>
+              <td style="border: 1px solid #000; padding: 5px; text-align: center;">${escapeHtml(r.kategori || 'Barang Modal')}</td>
+              <td style="border: 1px solid #000; padding: 5px;">${escapeHtml(r.nama_peminjam || '-')}</td>
+              <td style="border: 1px solid #000; padding: 5px; text-align: center;">${escapeHtml(r.ruang_kelas || '-')}</td>
+              <td style="border: 1px solid #000; padding: 5px; text-align: center;">${escapeHtml(r.tanggal || '-')}<br>${escapeHtml(jamStr)}</td>
+              <td style="border: 1px solid #000; padding: 5px; text-align: center;">${r.jumlah ?? 1}</td>
+              <td style="border: 1px solid #000; padding: 5px; text-align: center;">${escapeHtml(r.status || 'Dipakai')}</td>
+              <td style="border: 1px solid #000; padding: 5px;"></td>
+            </tr>`;
+        }).join('')
+        : `<tr><td colspan="10" style="border: 1px solid #000; padding: 8px; text-align: center;">Tidak ada data peminjaman sementara</td></tr>`;
+
+      closePrintSementaraModal();
+      document.body.classList.remove('printing-ba', 'printing-laporan');
+      document.body.classList.add('printing-sementara');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-sementara');
+        setPrintPageOrientation('portrait');
+      }, 600);
+    }
+
+    /* === PRINT BERITA ACARA MULTI-ITEM DENGAN PREVIEW, NO. BA MANUAL, TTD KEPSEK & LAMPIRAN FOTO === */
+    let pendingBA = { type: null, id: null, photoDataUrl: '' };
+
+    function getDefaultBANumber(type, row) {
+      if (type === 'penyerahan') return row.no_ba || '-';
+      if (type === 'peminjaman') return row.id_pinjam || '-';
+      if (type === 'pengembalian') return row.id_kembali || '-';
+      if (type === 'peminjaman_sementara') return row.kode_log || '-';
+      if (type === 'realisasi') return row.no_surat || '-';
+      return '-';
+    }
+
+    function openBAPreview(type, id) {
+      const row = (cachedRecords[type] || []).find(r => String(r.id) === String(id));
+      if (!row) {
+        showToast('⚠️ Data transaksi tidak ditemukan', 'error');
+        return;
       }
 
-      const pengurusAktif = (cachedRecords.pengurus || []).find(p => p.aktif !== false);
-      const ttdPengurus = document.getElementById('lap-ttd-pengurus');
-      if (ttdPengurus) ttdPengurus.textContent = pengurusAktif?.nama || 'Pengurus Barang / PKS Sarpras';
+      pendingBA = { type, id, photoDataUrl: '' };
+      const defaultNo = getDefaultBANumber(type, row);
 
-      const subEl = document.getElementById('lap-p-subtitle');
-      if (subEl) subEl.textContent = `Dicetak pada: ${formatTanggalIndo(new Date().toISOString().split('T')[0])} • Total Barang: ${rekapRows.length} • Total Transaksi: ${gabunganTransaksi.length}`;
+      document.getElementById('ba-number-mode').value = 'id';
+      document.getElementById('ba-include-kepsek').value = 'yes';
+      document.getElementById('ba-custom-number').value = defaultNo;
+      document.getElementById('ba-custom-number').readOnly = true;
+      document.getElementById('ba-custom-number').className = 'w-full px-3.5 py-2 bg-slate-800 border border-slate-600 text-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-teal-500';
+      document.getElementById('ba-photo-title').value = '';
+      document.getElementById('ba-photo-file').value = '';
+      document.getElementById('ba-photo-preview-box').classList.add('hidden');
+      document.getElementById('ba-photo-img-preview').src = '';
 
-      const kepsekEl = document.getElementById('lap-kepsek-block');
-      if (kepsekEl) kepsekEl.style.display = includeKepsek ? 'block' : 'none';
-
-      triggerPrintWithMode('printing-laporan', orientation);
+      document.getElementById('ba-preview-modal').classList.remove('hidden');
     }
+
+    function closeBAPreview() {
+      document.getElementById('ba-preview-modal').classList.add('hidden');
+    }
+
+    function handleBANumberModeChange() {
+      const mode = document.getElementById('ba-number-mode').value;
+      const input = document.getElementById('ba-custom-number');
+      const row = (cachedRecords[pendingBA.type] || []).find(r => String(r.id) === String(pendingBA.id));
+      const defaultNo = row ? getDefaultBANumber(pendingBA.type, row) : '-';
+
+      if (mode === 'custom') {
+        input.readOnly = false;
+        input.className = 'w-full px-3.5 py-2 bg-slate-700/70 border border-teal-500/50 text-white rounded-lg text-sm outline-none focus:ring-2 focus:ring-teal-500';
+        if (input.value === defaultNo) input.value = '';
+        input.focus();
+      } else {
+        input.readOnly = true;
+        input.value = defaultNo;
+        input.className = 'w-full px-3.5 py-2 bg-slate-800 border border-slate-600 text-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-teal-500';
+      }
+    }
+
+    function handleBAPhotoChange(event) {
+      const file = event.target.files?.[0];
+      if (!file) {
+        clearBAPhoto();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pendingBA.photoDataUrl = e.target?.result || '';
+        const titleVal = document.getElementById('ba-photo-title').value.trim() || 'Lampiran Dokumentasi Berita Acara';
+        document.getElementById('ba-photo-caption-preview').textContent = titleVal;
+        document.getElementById('ba-photo-img-preview').src = pendingBA.photoDataUrl;
+        document.getElementById('ba-photo-preview-box').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearBAPhoto() {
+      pendingBA.photoDataUrl = '';
+      const fileInput = document.getElementById('ba-photo-file');
+      if (fileInput) fileInput.value = '';
+      const box = document.getElementById('ba-photo-preview-box');
+      if (box) box.classList.add('hidden');
+      const img = document.getElementById('ba-photo-img-preview');
+      if (img) img.src = '';
+    }
+
+    function collectGroupedBAItems(type, row) {
+      if (type === 'penyerahan' && row.no_ba) {
+        const sameGroup = (cachedRecords.penyerahan || []).filter(r => r.no_ba === row.no_ba);
+        if (sameGroup.length > 1) {
+          return sameGroup.map(r => ({
+            nama: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+            jumlah: r.jumlah || 1,
+            keterangan: r.keterangan || 'Diserahkan'
+          }));
+        }
+      }
+      if (type === 'peminjaman' && row.id_pinjam) {
+        const sameGroup = (cachedRecords.peminjaman || []).filter(r => r.id_pinjam === row.id_pinjam);
+        if (sameGroup.length > 1) {
+          return sameGroup.map(r => ({
+            nama: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+            jumlah: r.jumlah || 0,
+            keterangan: `Dipinjam (${r.status || 'Dipinjam'})`
+          }));
+        }
+      }
+      if (type === 'peminjaman_sementara' && row.kode_log) {
+        const sameGroup = (cachedRecords.peminjaman_sementara || []).filter(r => r.kode_log === row.kode_log);
+        if (sameGroup.length > 1) {
+          return sameGroup.map(r => ({
+            nama: `${r.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`,
+            jumlah: r.jumlah ?? 1,
+            keterangan: `${r.ruang_kelas || '-'} • ${r.status || 'Dipakai'}`
+          }));
+        }
+      }
+
+      if (type === 'penyerahan') {
+        return [{ nama: `${row.nama_barang || '-'} (${row.kategori || 'Barang Modal'})`, jumlah: row.jumlah || 1, keterangan: row.keterangan || 'Diserahkan' }];
+      }
+      if (type === 'peminjaman') {
+        return [{ nama: `${row.nama_barang || '-'} (${row.kategori || 'Barang Modal'})`, jumlah: row.jumlah || 0, keterangan: `Dipinjam (${row.status || 'Dipinjam'})` }];
+      }
+      if (type === 'pengembalian') {
+        return [{ nama: row.nama_barang || '-', jumlah: row.jumlah_kembali || 0, keterangan: `Dikembalikan • Kondisi: ${row.kondisi_kembali || 'Baik'}` }];
+      }
+      if (type === 'peminjaman_sementara') {
+        return [{ nama: `${row.nama_barang || '-'} (${r.kategori || 'Barang Modal'})`, jumlah: r.jumlah ?? 1, keterangan: `${r.ruang_kelas || '-'} • ${r.status || 'Dipakai'}` }];
+      }
+      return [{ nama: `${row.nama_barang || '-'} (${row.kategori || '-'})`, jumlah: row.jumlah || 0, keterangan: 'Realisasi Pemakaian' }];
+    }
+
+    function executePrintBA() {
+      const { type, id, photoDataUrl } = pendingBA;
+      const row = (cachedRecords[type] || []).find(r => String(r.id) === String(id));
+      if (!row) return;
+
+      setPrintPageOrientation('portrait');
+
+      const customNo = document.getElementById('ba-custom-number').value.trim();
+      const includeKepsek = document.getElementById('ba-include-kepsek').value !== 'no';
+      const photoTitle = document.getElementById('ba-photo-title').value.trim() || 'Dokumentasi Berita Acara';
+
+      let judul = 'BERITA ACARA PENYERAHAN BARANG';
+      let nomor = customNo || getDefaultBANumber(type, row);
+      let tglRaw = row.tgl_serah || row.tgl_pinjam || row.tgl_kembali || row.tanggal || new Date().toISOString().split('T')[0];
+      let nama1 = row.pihak_pertama_nama || row.pengurus_nama || 'Pengurus Barang / PKS Sarpras';
+      let jabatan1 = row.pihak_pertama_jabatan || 'Pengurus Barang / PKS Sarpras';
+      let nama2 = row.pihak_kedua_nama || row.nama_peminjam || row.nama_pemakai || '-';
+      let jabatan2 = row.pihak_kedua_unit || row.ruang_kelas || 'SMP Negeri 8 Cikarang Utara';
+      let narasi = 'PIHAK PERTAMA menyerahkan kepada PIHAK KEDUA, dan PIHAK KEDUA menyatakan telah menerima barang dari PIHAK PERTAMA dengan rincian sebagai berikut:';
+
+      if (type === 'peminjaman') {
+        judul = 'BERITA ACARA PEMINJAMAN BARANG';
+        narasi = `PIHAK PERTAMA meminjamkan kepada PIHAK KEDUA barang milik sekolah (rencana kembali: ${row.tgl_kembali_rencana || '-'}) dengan rincian sebagai berikut:`;
+      } else if (type === 'pengembalian') {
+        judul = 'BERITA ACARA PENGEMBALIAN BARANG';
+        nama1 = row.nama_peminjam || '-';
+        jabatan1 = 'Pihak yang Mengembalikan';
+        nama2 = 'Pengurus Barang / PKS Sarpras';
+        jabatan2 = 'SMP Negeri 8 Cikarang Utara';
+        narasi = `PIHAK PERTAMA telah mengembalikan kepada PIHAK KEDUA barang pinjaman (Ref: ${row.id_pinjam || '-'}) dengan rincian sebagai berikut:`;
+      } else if (type === 'peminjaman_sementara') {
+        judul = 'BERITA ACARA PEMINJAMAN SEMENTARA / HARIAN';
+        nama1 = 'Pengurus Barang / PKS Sarpras';
+        jabatan1 = 'Pengurus Barang / PKS Sarpras';
+        nama2 = row.nama_peminjam || '-';
+        jabatan2 = `${row.ruang_kelas || '-'} (Jam ${(row.jam_pinjam || '-').slice(0, 5)})`;
+        narasi = `PIHAK PERTAMA menyerahkan pemakaian sementara kepada PIHAK KEDUA untuk keperluan (${row.keperluan || 'KBM / Harian'}) dengan rincian sebagai berikut:`;
+      } else if (type === 'realisasi') {
+        judul = 'BERITA ACARA REALISASI PEMAKAIAN BARANG';
+        nama1 = 'Pengurus Barang / PKS Sarpras';
+        jabatan1 = 'Pengurus Barang / PKS Sarpras';
+        nama2 = row.nama_pemakai || '-';
+        jabatan2 = 'Pemakai / Unit Kerja';
+        narasi = 'PIHAK PERTAMA mencatat realisasi pemakaian/pengeluaran barang oleh PIHAK KEDUA dengan rincian sebagai berikut:';
+      }
+
+      const dObj = new Date(tglRaw + 'T00:00:00');
+      const hari = isNaN(dObj.getTime()) ? '-' : dObj.toLocaleDateString('id-ID', { weekday: 'long' });
+      const tglIndo = isNaN(dObj.getTime()) ? tglRaw : dObj.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      document.getElementById('p-judul-ba').textContent = judul;
+      document.getElementById('p-nomor').textContent = nomor;
+      document.getElementById('p-hari').textContent = hari;
+      document.getElementById('p-tanggal').textContent = tglIndo;
+      document.getElementById('p-nama1').textContent = nama1;
+      document.getElementById('p-jabatan1').textContent = jabatan1;
+      document.getElementById('p-nama2').textContent = nama2;
+      document.getElementById('p-jabatan2').textContent = jabatan2;
+      document.getElementById('p-keterangan').textContent = narasi;
+
+      const items = collectGroupedBAItems(type, row);
+      document.getElementById('p-items-tbody').innerHTML = items.map((it, idx) => `
+        <tr>
+          <td style="border: 1px solid #000; padding: 7px 8px; text-align: center;">${idx + 1}</td>
+          <td style="border: 1px solid #000; padding: 7px 8px; text-align: left;">${escapeHtml(it.nama)}</td>
+          <td style="border: 1px solid #000; padding: 7px 8px; text-align: center;">${escapeHtml(it.jumlah)}</td>
+          <td style="border: 1px solid #000; padding: 7px 8px; text-align: center;">${escapeHtml(it.keterangan)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('ttd-1').textContent = nama1;
+      document.getElementById('ttd-2').textContent = nama2;
+      document.getElementById('p-kepsek-block').style.display = includeKepsek ? 'block' : 'none';
+
+      const photoSection = document.getElementById('print-photo-section');
+      const photoImg = document.getElementById('print-photo-img');
+      const photoTitleEl = document.getElementById('print-photo-title');
+      if (photoDataUrl) {
+        photoTitleEl.textContent = photoTitle;
+        photoImg.src = photoDataUrl;
+        photoSection.style.display = 'block';
+      } else {
+        photoImg.src = '';
+        photoSection.style.display = 'none';
+      }
+
+      closeBAPreview();
+      document.body.classList.remove('printing-sementara', 'printing-laporan');
+      document.body.classList.add('printing-ba');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing-ba');
+      }, 600);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initSupabaseClient();
+      const savedUser = sessionStorage.getItem('sarpras_user');
+      if (savedUser) {
+        try {
+          CURRENT_USER = JSON.parse(savedUser);
+          DELETE_CODE = CURRENT_USER?.delete_code || '';
+          document.getElementById('login-screen').classList.add('hidden');
+          document.getElementById('app').classList.remove('hidden');
+          updateDate();
+          preloadMasterOptions().then(() => updateStats());
+        } catch (e) {
+          sessionStorage.removeItem('sarpras_user');
+        }
+      }
+    });
   </script>
  </body>
 </html>
