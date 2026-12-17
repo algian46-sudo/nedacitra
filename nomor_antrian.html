@@ -3,241 +3,601 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sistem Antrian Rapor</title>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+  <title>Sistem Antrian Rapor - SMP Negeri 8 Cikarang Utara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    /* Efek transisi halus antar halaman pendaftaran/tiket */
-    .fade-in { animation: fadeIn 0.4s ease-out forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    /* Background Dinamis Mesh Gradient */
+    body {
+      background: #f8fafc;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(168, 85, 247, 0.22) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.20) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.22) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.16) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Animasi Blob Mengambang Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(18px, -18px) scale(1.05); }
+    }
+    .blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.45;
+      z-index: -1;
+      animation: floatSlow 12s ease-in-out infinite;
+    }
+
+    /* Glassmorphism Elegan */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 
+        0 20px 45px -15px rgba(88, 28, 135, 0.12),
+        0 4px 12px rgba(0, 0, 0, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .glass-input {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      background: rgba(255, 255, 255, 0.98);
+      border-color: #9333ea;
+      box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.12);
+      outline: none;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #6366f1 0%, #9333ea 52%, #ec4899 100%);
+      background-size: 160% 160%;
+      transition: all 0.3s ease;
+    }
+    .btn-gradient:hover {
+      background-position: right center;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -8px rgba(147, 51, 234, 0.45);
+    }
+
+    .fade-up {
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pulse Live Indicator */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.4; }
+    }
+    .live-dot { animation: pulseDot 1.8s infinite; }
+
+    /* Highlight Baris Sedang Dipanggil */
+    .row-calling {
+      background: linear-gradient(90deg, rgba(147, 51, 234, 0.12), rgba(236, 72, 153, 0.10)) !important;
+      border-left: 4px solid #9333ea;
+    }
   </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex flex-col justify-center items-center p-4 antialiased">
+<body class="min-h-screen flex flex-col justify-between items-center p-4 md:p-6 text-slate-800 antialiased overflow-x-hidden">
 
-  <div id="viewOrangTua" class="bg-white p-6 md:p-8 rounded-2xl shadow-xl w-full max-w-md fade-in border border-gray-100">
-    <div class="text-center mb-6">
-      <div class="inline-flex p-3 bg-blue-50 rounded-full text-blue-600 mb-3">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-        </svg>
+  <!-- Decorative Floating Blobs -->
+  <div class="blob w-72 h-72 bg-purple-400 top-[-40px] left-[-60px]"></div>
+  <div class="blob w-80 h-80 bg-pink-300 bottom-[-60px] right-[-60px]" style="animation-delay: -5s;"></div>
+  <div class="blob w-64 h-64 bg-blue-300 top-1/2 left-1/3" style="animation-delay: -9s;"></div>
+
+  <!-- Top Navigation Bar (Halaman Input <-> Halaman Pemanggilan) -->
+  <div class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-white/90 p-1 shadow-md border border-white flex items-center justify-center overflow-hidden">
+        <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo SMPN 8 Cikarang Utara" class="w-full h-full object-contain rounded-xl">
       </div>
-      <h2 class="text-2xl font-bold text-gray-800">Antrian Ambil Rapor</h2>
-      <p class="text-sm text-gray-500 mt-1">Silakan isi data di bawah untuk mendapatkan nomor antrian Anda</p>
+      <div>
+        <h1 class="text-sm md:text-base font-extrabold tracking-tight text-slate-800 leading-tight">SMP Negeri 8 Cikarang Utara</h1>
+        <p class="text-[11px] font-medium text-purple-700">Sistem Antrian Pengambilan Rapor</p>
+      </div>
     </div>
 
-    <div id="formContainer" class="space-y-4">
-      <div>
-        <label class="block text-sm font-semibold text-gray-700 mb-1">Nama Orang Tua / Siswa</label>
-        <input type="text" id="nama" class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-800 placeholder-gray-400" placeholder="Masukkan nama lengkap...">
-      </div>
-      <div>
-        <label class="block text-sm font-semibold text-gray-700 mb-1">Pilih Kelas</label>
-        <div class="relative">
-          <select id="kelas" class="w-full px-4 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white text-gray-800 appearance-none">
-            <option value="" disabled selected>-- Pilih Kelas Anda --</option>
-            <option value="7.1">Kelas 7.1</option>
-            <option value="7.2">Kelas 7.2</option>
-            <option value="8.1">Kelas 8.1</option>
-            <option value="8.2">Kelas 8.2</option>
-          </select>
-          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
-            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-          </div>
-        </div>
-      </div>
-      <button onclick="prosesAntrian()" id="btnSubmit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition duration-200 flex justify-center items-center">
-        <span>Ambil Nomor Antrian</span>
+    <div class="flex items-center gap-2">
+      <button onclick="bukaHalaman('input')" id="navInput" class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm bg-white text-purple-700 border border-purple-200">
+        📝 Input Antrian
       </button>
-    </div>
-
-    <div id="tiketContainer" class="hidden text-center border-2 border-dashed border-blue-200 p-6 rounded-2xl bg-blue-50 fade-in">
-      <p class="text-xs uppercase tracking-widest text-blue-500 font-bold">Nomor Antrian Anda</p>
-      <div id="noAntrian" class="text-5xl font-black text-blue-700 my-4 tracking-wide">---</div>
-      <div class="border-t border-blue-200 pt-4 text-left text-sm text-gray-700 space-y-2">
-        <div class="flex justify-between"><span class="text-gray-500">Nama:</span><span id="resNama" class="font-semibold text-gray-900 text-right"></span></div>
-        <div class="flex justify-between"><span class="text-gray-500">Kelas:</span><span id="resKelas" class="font-semibold text-gray-900"></span></div>
-        <div class="flex justify-between"><span class="text-gray-500">Waktu Daftar:</span><span id="resWaktu" class="font-medium text-gray-600"></span></div>
-      </div>
-      <div class="mt-5 pt-3 border-t border-gray-200">
-        <p class="text-xs text-red-500 font-medium leading-relaxed">*PENTING: Silakan ambil tangkapan layar (screenshot) halaman ini sebagai bukti urutan antrian Anda kepada Wali Kelas.</p>
-      </div>
+      <button onclick="bukaHalaman('panggil')" id="navPanggil" class="px-4 py-2 rounded-xl text-xs font-bold transition btn-gradient text-white shadow-md">
+        📢 Buka Halaman Pemanggilan
+      </button>
     </div>
   </div>
 
-  <div id="viewAdmin" class="hidden bg-white p-6 rounded-2xl shadow-xl w-full max-w-3xl fade-in border border-gray-100">
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b pb-4 gap-4">
-      <div>
-        <h2 class="text-2xl font-bold text-gray-800">Ruang Kontrol Wali Kelas</h2>
-        <p class="text-xs text-gray-500">Klik pada baris nama siswa untuk mengubah status pendaftaran</p>
+  <!-- ==================== HALAMAN 1: INPUT ANTRIAN ORANG TUA ==================== -->
+  <main id="viewInput" class="w-full max-w-md fade-up my-auto">
+    <div class="glass-card rounded-3xl p-6 md:p-8">
+      <!-- Header Kartu -->
+      <div class="text-center mb-6">
+        <div class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-white p-1.5 shadow-lg border border-purple-100 flex items-center justify-center">
+          <img src="https://i.imgur.com/mRmw86t.jpeg" alt="Logo Sekolah" class="w-full h-full object-contain rounded-xl">
+        </div>
+        <h2 class="text-2xl font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 bg-clip-text text-transparent">
+          Ambil Nomor Antrian
+        </h2>
+        <p class="text-xs text-slate-500 mt-1">Isi nama orang tua/wali dan pilih kelas untuk masuk antrian secara langsung</p>
       </div>
-      
-      <div class="flex items-center gap-2 w-full sm:w-auto">
-        <div class="relative w-full sm:w-40">
-          <select id="filterKelas" onchange="aplikasikanFilter()" class="w-full pl-3 pr-8 py-2 border border-gray-300 rounded-xl bg-white text-sm font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none cursor-pointer">
-            <option value="SEMUA">Semua Kelas</option>
-            <option value="7.1">Kelas 7.1</option>
-            <option value="7.2">Kelas 7.2</option>
-            <option value="8.1">Kelas 8.1</option>
-            <option value="8.2">Kelas 8.2</option>
-          </select>
-          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
-            <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+
+      <!-- Form Input -->
+      <div id="formContainer" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Orang Tua / Wali</label>
+          <div class="flex gap-2">
+            <!-- Dropdown kecil Bapak / Ibu -->
+            <div class="relative w-28 shrink-0">
+              <select id="sapaan" class="glass-input w-full h-full px-3 py-3 rounded-xl text-sm font-bold text-slate-700 appearance-none cursor-pointer">
+                <option value="Bapak">Bapak</option>
+                <option value="Ibu">Ibu</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-2 flex items-center text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </div>
+            <!-- Input Nama -->
+            <input type="text" id="nama" placeholder="Contoh: Agus Setiawan" class="glass-input w-full px-4 py-3 rounded-xl text-sm font-medium text-slate-800 placeholder-slate-400">
           </div>
         </div>
-        <button onclick="muatDataAdmin()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2 px-4 rounded-xl text-xs transition whitespace-nowrap">
-          🔄 Perbarui Data
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Pilih Kelas</label>
+          <div class="relative">
+            <select id="kelas" class="glass-input w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 appearance-none cursor-pointer">
+              <option value="" disabled selected>-- Pilih Kelas --</option>
+              <option value="7.1">Kelas 7.1</option>
+              <option value="7.2">Kelas 7.2</option>
+              <option value="8.1">Kelas 8.1</option>
+              <option value="8.2">Kelas 8.2</option>
+              <option value="9.1">Kelas 9.1</option>
+              <option value="9.2">Kelas 9.2</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="prosesAntrian()" id="btnSubmit" class="btn-gradient w-full text-white font-bold py-3.5 px-4 rounded-xl shadow-lg text-sm flex justify-center items-center gap-2 mt-2">
+          <span>Daftar & Ambil Nomor Antrian</span>
+        </button>
+      </div>
+
+      <!-- Tiket Bukti Antrian -->
+      <div id="tiketContainer" class="hidden text-center fade-up">
+        <div class="rounded-2xl p-6 border-2 border-dashed border-purple-300 bg-gradient-to-br from-white/90 via-purple-50/70 to-pink-50/70">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-purple-600 font-extrabold">Nomor Antrian Anda</p>
+          <div id="noAntrian" class="text-5xl font-black bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent my-3 tracking-wide">---</div>
+          
+          <div class="border-t border-purple-200/70 pt-4 text-left text-sm space-y-2">
+            <div class="flex justify-between gap-2">
+              <span class="text-slate-500">Nama</span>
+              <span id="resNama" class="font-bold text-slate-800 text-right"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Kelas</span>
+              <span id="resKelas" class="font-bold text-purple-700"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Waktu Daftar</span>
+              <span id="resWaktu" class="font-medium text-slate-600"></span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-rose-500 font-medium mt-4 pt-3 border-t border-purple-100 leading-relaxed">
+            *Simpan atau tangkap layar (screenshot) bukti ini. Nama Anda akan dipanggil otomatis sesuai urutan.
+          </p>
+        </div>
+
+        <button onclick="resetForm()" class="w-full mt-4 py-2.5 px-4 rounded-xl text-xs font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition">
+          + Input Antrian Baru Lainnya
         </button>
       </div>
     </div>
+  </main>
 
-    <div class="overflow-x-auto">
-      <table class="min-w-full divide-y divide-gray-200 text-sm">
-        <thead class="bg-gray-50 font-semibold text-gray-600">
-          <tr>
-            <th class="px-4 py-3 text-left">No. Antrian</th>
-            <th class="px-4 py-3 text-left">Nama</th>
-            <th class="px-4 py-3 text-left">Kelas</th>
-            <th class="px-4 py-3 text-center">Status Kehadiran</th>
-          </tr>
-        </thead>
-        <tbody id="tabelAntrianBody" class="divide-y divide-gray-200 text-gray-700">
-          <tr><td colspan="4" class="text-center py-4 text-gray-400">Memuat data antrian...</td></tr>
-        </tbody>
-      </table>
+  <!-- ==================== HALAMAN 2: PEMANGGILAN ANTRIAN LIVE ==================== -->
+  <main id="viewPanggil" class="hidden w-full max-w-4xl fade-up my-auto">
+    <div class="glass-card rounded-3xl p-5 md:p-7">
+      <!-- Header Ruang Panggil -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-5 border-b border-slate-200/70">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Live Realtime</span>
+          </div>
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-800 mt-0.5">Ruang Pemanggilan Antrian</h2>
+          <p class="text-xs text-slate-500">Pilih kelas untuk memantau antrian masuk dan memanggil dengan suara</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <div class="relative flex-1 md:w-44">
+            <select id="filterKelas" onchange="renderTabel()" class="glass-input w-full pl-3.5 pr-8 py-2.5 rounded-xl text-xs font-bold text-slate-700 appearance-none cursor-pointer">
+              <option value="SEMUA">Semua Kelas</option>
+              <option value="7.1">Kelas 7.1</option>
+              <option value="7.2">Kelas 7.2</option>
+              <option value="8.1">Kelas 8.1</option>
+              <option value="8.2">Kelas 8.2</option>
+              <option value="9.1">Kelas 9.1</option>
+              <option value="9.2">Kelas 9.2</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </div>
+
+          <button onclick="muatDataLive()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition shadow-sm">
+            🔄 Refresh
+          </button>
+          <button onclick="resetSemuaAntrian()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition">
+            🗑️ Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik Singkat -->
+      <div class="grid grid-cols-3 gap-3 my-4">
+        <div class="rounded-2xl bg-white/70 border border-white p-3 text-center">
+          <div id="statTotal" class="text-xl font-black text-slate-800">0</div>
+          <div class="text-[11px] font-semibold text-slate-500">Total Masuk</div>
+        </div>
+        <div class="rounded-2xl bg-purple-50/80 border border-purple-100 p-3 text-center">
+          <div id="statMenunggu" class="text-xl font-black text-purple-700">0</div>
+          <div class="text-[11px] font-semibold text-purple-600">Menunggu</div>
+        </div>
+        <div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-3 text-center">
+          <div id="statSelesai" class="text-xl font-black text-emerald-700">0</div>
+          <div class="text-[11px] font-semibold text-emerald-600">Selesai</div>
+        </div>
+      </div>
+
+      <!-- Banner Antrian yang Sedang Dipanggil -->
+      <div id="bannerPanggil" class="hidden mb-4 p-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white shadow-lg flex flex-col sm:flex-row justify-between items-center gap-3 fade-up">
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-purple-100 font-bold">Sedang Dipanggil</p>
+          <div id="bannerNama" class="text-lg font-extrabold">---</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnPanggilUlang" class="px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold backdrop-blur transition">
+            🔊 Panggil Ulang
+          </button>
+          <button id="btnTandaiSelesaiBanner" class="px-3.5 py-2 rounded-xl bg-white text-purple-700 hover:bg-purple-50 text-xs font-bold shadow transition">
+            ✓ Selesai
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabel Daftar Antrian -->
+      <div class="overflow-x-auto rounded-2xl border border-slate-200/70 bg-white/65">
+        <table class="min-w-full divide-y divide-slate-200/70 text-sm">
+          <thead class="bg-slate-50/80 text-[11px] uppercase tracking-wider font-bold text-slate-500">
+            <tr>
+              <th class="px-4 py-3 text-left">No. Antrian</th>
+              <th class="px-4 py-3 text-left">Nama Orang Tua</th>
+              <th class="px-4 py-3 text-left">Kelas</th>
+              <th class="px-4 py-3 text-center">Status</th>
+              <th class="px-4 py-3 text-center">Aksi Pemanggilan</th>
+            </tr>
+          </thead>
+          <tbody id="tabelAntrianBody" class="divide-y divide-slate-100 text-slate-700">
+            <tr>
+              <td colspan="5" class="text-center py-8 text-slate-400 text-xs">Memuat data antrian live...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </div>
+  </main>
 
-  <div class="text-center mt-6 text-xs text-gray-400">&copy; 2026 Sistem Antrian Digital Sekolah</div>
+  <!-- Footer -->
+  <footer class="text-center mt-6 text-[11px] font-medium text-slate-500">
+    &copy; 2026 SMP Negeri 8 Cikarang Utara &bull; Sistem Antrian Digital
+  </footer>
 
   <script>
-    var urlAPI = "https://script.google.com/macros/s/AKfycbyMuHsG7G5NoKkLdb7swUJDDTBFYbPfyLOOxvb6Nivt-5T--sLfNIBYWrUmD803Lcwd/exec";
-    var semuaDataAntrian = []; 
+    // ================== KONFIGURASI SUPABASE ==================
+    const SUPABASE_URL = "https://yvqnpccrbjtjjywzhahc.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2cW5wY2NyYmp0amp5d3poYWhjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NDk1MzcsImV4cCI6MjExMTAyNTUzN30.uxqWlimo1PRHlhFKO7hM9GCJ6WSWSQ4OxftVQSf-Npw";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Router URL Hash Detection
-    window.addEventListener("DOMContentLoaded", function() {
-      if(window.location.hash === "#admin") {
-        document.getElementById("viewOrangTua").classList.add("hidden");
-        document.getElementById("viewAdmin").classList.remove("hidden");
-        muatDataAdmin();
+    let semuaDataAntrian = [];
+    let antrianAktif = null;
+    let realtimeChannel = null;
+
+    // ================== NAVIGASI 1 FILE HTML ==================
+    function bukaHalaman(halaman) {
+      const viewInput = document.getElementById("viewInput");
+      const viewPanggil = document.getElementById("viewPanggil");
+      const navInput = document.getElementById("navInput");
+      const navPanggil = document.getElementById("navPanggil");
+
+      if (halaman === "panggil") {
+        viewInput.classList.add("hidden");
+        viewPanggil.classList.remove("hidden");
+        window.location.hash = "#panggil";
+        navPanggil.className = "px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm bg-white text-purple-700 border border-purple-200";
+        navInput.className = "px-4 py-2 rounded-xl text-xs font-bold transition btn-gradient text-white shadow-md";
+        muatDataLive();
+        aktifkanRealtime();
+      } else {
+        viewPanggil.classList.add("hidden");
+        viewInput.classList.remove("hidden");
+        window.location.hash = "";
+        navInput.className = "px-4 py-2 rounded-xl text-xs font-bold transition shadow-sm bg-white text-purple-700 border border-purple-200";
+        navPanggil.className = "px-4 py-2 rounded-xl text-xs font-bold transition btn-gradient text-white shadow-md";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.location.hash === "#panggil" || window.location.hash === "#admin") {
+        bukaHalaman("panggil");
       }
     });
 
-    // --- FITUR SISI ORANG TUA ---
-    function prosesAntrian() {
-      var namaInput = document.getElementById('nama').value.trim();
-      var kelasInput = document.getElementById('kelas').value;
-      var btn = document.getElementById('btnSubmit');
+    // ================== FITUR 1: INPUT ANTRIAN ==================
+    async function prosesAntrian() {
+      const sapaan = document.getElementById("sapaan").value;
+      const namaInput = document.getElementById("nama").value.trim();
+      const kelasInput = document.getElementById("kelas").value;
+      const btn = document.getElementById("btnSubmit");
 
-      if (!namaInput) { alert('Mohon masukkan Nama Orang Tua atau Siswa terlebih dahulu!'); return; }
-      if (!kelasInput) { alert('Mohon pilih kelas terlebih dahulu!'); return; }
-
-      btn.disabled = true;
-      btn.innerHTML = `<span>Memproses...</span>`;
-
-      var urlDaftar = urlAPI + "?aksi=daftar&nama=" + encodeURIComponent(namaInput) + "&kelas=" + encodeURIComponent(kelasInput);
-
-      fetch(urlDaftar, { method: "GET" })
-      .then(response => response.json())
-      .then(result => {
-        if (result.status === "success") {
-          document.getElementById('formContainer').classList.add('hidden');
-          document.getElementById('tiketContainer').classList.remove('hidden');
-          document.getElementById('noAntrian').innerText = result.nomor;
-          document.getElementById('resNama').innerText = result.nama;
-          document.getElementById('resKelas').innerText = result.kelas;
-          
-          var sekarang = new Date();
-          document.getElementById('resWaktu').innerText = String(sekarang.getHours()).padStart(2, '0') + ':' + String(sekarang.getMinutes()).padStart(2, '0') + ' WIB';
-        } else {
-          alert('Gagal mengambil antrian: ' + result.message);
-          pulihkanTombol(btn);
-        }
-      })
-      .catch(error => {
-        alert('Terjadi kesalahan koneksi.');
-        pulihkanTombol(btn);
-      });
-    }
-
-    function pulihkanTombol(btn) {
-      btn.disabled = false;
-      btn.innerText = "Ambil Nomor Antrian";
-    }
-
-    // --- FITUR SISI ADMIN (DENGAN REVISI FITUR FILTER & CEKLIS INTERAKTIF) ---
-    function muatDataAdmin() {
-      var tbody = document.getElementById("tabelAntrianBody");
-      tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-gray-400">Memperbarui data...</td></tr>';
-
-      fetch(urlAPI + "?aksi=ambil_semua", { method: "GET" })
-      .then(res => res.json())
-      .then(res => {
-        if(res.status === "success") {
-          semuaDataAntrian = res.data; 
-          aplikasikanFilter(); 
-        }
-      })
-      .catch(err => { 
-        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-red-500">Gagal menyinkronkan data.</td></tr>'; 
-      });
-    }
-
-    function aplikasikanFilter() {
-      var kelasDipilih = document.getElementById("filterKelas").value;
-      var tbody = document.getElementById("tabelAntrianBody");
-      tbody.innerHTML = "";
-
-      // Memastikan konversi tipe string kelas seragam agar filter berjalan 100% tepat
-      var dataFilter = semuaDataAntrian.filter(function(item) {
-        var kelasItem = String(item.kelas).trim();
-        var kelasFilter = String(kelasDipilih).trim();
-        return kelasFilter === "SEMUA" || kelasItem === kelasFilter;
-      });
-
-      if(dataFilter.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-gray-400">Tidak ada antrean pendaftar untuk kelas ini.</td></tr>';
+      if (!namaInput) {
+        alert("Mohon masukkan nama orang tua terlebih dahulu!");
         return;
       }
-      
+      if (!kelasInput) {
+        alert("Mohon pilih kelas terlebih dahulu!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>Memproses antrian...</span>`;
+
+      try {
+        // Ambil nomor urut terakhir untuk kelas tersebut
+        const { data: existing, error: errCek } = await db
+          .from("antrian_rapor")
+          .select("nomor_urut")
+          .eq("kelas", kelasInput)
+          .order("nomor_urut", { ascending: false })
+          .limit(1);
+
+        if (errCek) throw errCek;
+
+        const nextUrut = existing && existing.length > 0 ? existing[0].nomor_urut + 1 : 1;
+        const kodeKelas = kelasInput.replace(".", "");
+        const nomorAntrian = `${kodeKelas}-${String(nextUrut).padStart(3, "0")}`;
+
+        // Simpan ke tabel antrian_rapor
+        const { error: errInsert } = await db
+          .from("antrian_rapor")
+          .insert([{
+            nomor_antrian: nomorAntrian,
+            nomor_urut: nextUrut,
+            sapaan: sapaan,
+            nama_ortu: namaInput,
+            kelas: kelasInput,
+            status: "Menunggu"
+          }]);
+
+        if (errInsert) throw errInsert;
+
+        // Tampilkan tiket
+        document.getElementById("formContainer").classList.add("hidden");
+        document.getElementById("tiketContainer").classList.remove("hidden");
+        document.getElementById("noAntrian").innerText = nomorAntrian;
+        document.getElementById("resNama").innerText = `${sapaan} ${namaInput}`;
+        document.getElementById("resKelas").innerText = `Kelas ${kelasInput}`;
+
+        const now = new Date();
+        document.getElementById("resWaktu").innerText =
+          `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} WIB`;
+
+      } catch (err) {
+        console.error(err);
+        alert("Gagal menyimpan antrian: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Daftar & Ambil Nomor Antrian</span>`;
+      }
+    }
+
+    function resetForm() {
+      document.getElementById("nama").value = "";
+      document.getElementById("kelas").value = "";
+      document.getElementById("tiketContainer").classList.add("hidden");
+      document.getElementById("formContainer").classList.remove("hidden");
+    }
+
+    // ================== FITUR 2: LIVE REALTIME & TABEL ==================
+    async function muatDataLive() {
+      const { data, error } = await db
+        .from("antrian_rapor")
+        .select("*")
+        .order("id", { ascending: true });
+
+      if (error) {
+        document.getElementById("tabelAntrianBody").innerHTML =
+          `<tr><td colspan="5" class="text-center py-6 text-rose-500 text-xs">Gagal memuat data dari Supabase. Pastikan tabel <b>antrian_rapor</b> sudah dibuat.</td></tr>`;
+        return;
+      }
+
+      semuaDataAntrian = data || [];
+      renderTabel();
+    }
+
+    function aktifkanRealtime() {
+      if (realtimeChannel) return;
+      realtimeChannel = db
+        .channel("realtime-antrian-rapor")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "antrian_rapor" },
+          () => {
+            muatDataLive();
+          }
+        )
+        .subscribe();
+    }
+
+    function renderTabel() {
+      const filterKelas = document.getElementById("filterKelas").value;
+      const tbody = document.getElementById("tabelAntrianBody");
+
+      const dataFilter = semuaDataAntrian.filter(item =>
+        filterKelas === "SEMUA" || String(item.kelas) === String(filterKelas)
+      );
+
+      // Update statistik
+      document.getElementById("statTotal").innerText = dataFilter.length;
+      document.getElementById("statMenunggu").innerText = dataFilter.filter(d => d.status !== "Selesai").length;
+      document.getElementById("statSelesai").innerText = dataFilter.filter(d => d.status === "Selesai").length;
+
+      if (dataFilter.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-400 text-xs">Belum ada antrian masuk untuk kelas ini.</td></tr>`;
+        return;
+      }
+
+      // Cek apakah ada yang sedang dipanggil
+      const sedangDipanggil = dataFilter.find(d => d.status === "Dipanggil");
+      const banner = document.getElementById("bannerPanggil");
+      if (sedangDipanggil) {
+        antrianAktif = sedangDipanggil;
+        banner.classList.remove("hidden");
+        document.getElementById("bannerNama").innerText =
+          `${sedangDipanggil.nomor_antrian} — ${sedangDipanggil.sapaan} ${sedangDipanggil.nama_ortu} (Kelas ${sedangDipanggil.kelas})`;
+        document.getElementById("btnPanggilUlang").onclick = () =>
+          panggilSuara(sedangDipanggil.id, sedangDipanggil.sapaan, sedangDipanggil.nama_ortu, sedangDipanggil.kelas);
+        document.getElementById("btnTandaiSelesaiBanner").onclick = () =>
+          ubahStatus(sedangDipanggil.id, "Selesai");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      tbody.innerHTML = "";
       dataFilter.forEach(item => {
-        // Logika Status: Jika data di Sheet adalah "Menunggu", tampilkan visual "Antrean"
-        var isSelesai = (item.status === "Selesai");
-        var bgRowColor = isSelesai ? "bg-green-50/70 opacity-75 line-through" : "hover:bg-blue-50/50 cursor-pointer";
-        
-        // Desain kolom status interaktif berupa komponen badge/ceklis tanpa tombol kaku
-        var statusHtml = isSelesai 
-          ? `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 gap-1">
-               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-               Selesai
-             </span>`
-          : `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-               Antrean
-             </span>`;
+        const isSelesai = item.status === "Selesai";
+        const isDipanggil = item.status === "Dipanggil";
 
-        // Target aksi balik: Klik baris untuk ganti status (Antrean -> Selesai atau Selesai -> Menunggu)
-        var statusTarget = isSelesai ? "Menunggu" : "Selesai";
+        const badgeStatus = isSelesai
+          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">✓ Selesai</span>`
+          : isDipanggil
+          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-purple-100 text-purple-700 animate-pulse">🔊 Dipanggil</span>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700">Menunggu</span>`;
 
-        var rowHtml = `
-          <tr onclick="ubahStatus(${item.row}, '${statusTarget}')" class="transition border-b border-gray-100 ${bgRowColor}">
-            <td class="px-4 py-3.5 font-bold text-blue-600">${item.nomor}</td>
-            <td class="px-4 py-3.5 font-semibold text-gray-800">${item.nama}</td>
-            <td class="px-4 py-3.5 text-gray-500 font-medium">${item.kelas}</td>
-            <td class="px-4 py-3.5 text-center">${statusHtml}</td>
+        const rowClass = isSelesai
+          ? "bg-emerald-50/40 opacity-65"
+          : isDipanggil
+          ? "row-calling"
+          : "hover:bg-purple-50/40";
+
+        const namaEsc = item.nama_ortu.replace(/'/g, "\\'");
+
+        const rowHtml = `
+          <tr class="transition ${rowClass}">
+            <td class="px-4 py-3.5 font-extrabold text-purple-700 whitespace-nowrap">${item.nomor_antrian}</td>
+            <td class="px-4 py-3.5 font-bold text-slate-800 ${isSelesai ? 'line-through' : ''}">
+              ${item.sapaan} ${item.nama_ortu}
+            </td>
+            <td class="px-4 py-3.5 font-semibold text-slate-600 whitespace-nowrap">Kelas ${item.kelas}</td>
+            <td class="px-4 py-3.5 text-center whitespace-nowrap">${badgeStatus}</td>
+            <td class="px-4 py-3.5 text-center whitespace-nowrap">
+              <div class="flex items-center justify-center gap-1.5">
+                <button onclick="panggilSuara(${item.id}, '${item.sapaan}', '${namaEsc}', '${item.kelas}')"
+                  class="px-3 py-1.5 rounded-lg text-[11px] font-bold btn-gradient text-white shadow-sm">
+                  🔊 Panggil
+                </button>
+                ${isSelesai
+                  ? `<button onclick="ubahStatus(${item.id}, 'Menunggu')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600">Batal</button>`
+                  : `<button onclick="ubahStatus(${item.id}, 'Selesai')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-500 hover:bg-emerald-600 text-white">✓ Selesai</button>`
+                }
+              </div>
+            </td>
           </tr>
         `;
-        tbody.insertAdjacentHTML('beforeend', rowHtml);
+        tbody.insertAdjacentHTML("beforeend", rowHtml);
       });
     }
 
-    function ubahStatus(rowIndex, statusBaru) {
-      // Mengubah baris status secara instan di Google Sheets
-      fetch(urlAPI + `?aksi=update_status&row=${rowIndex}&status=${encodeURIComponent(statusBaru)}`, { method: "GET" })
-      .then(res => res.json())
-      .then(res => { 
-        if(res.status === "success") { 
-          muatDataAdmin(); 
-        } 
-      })
-      .catch(err => alert("Gagal memperbarui status."));
+    // ================== FITUR 3: PEMANGGILAN SUARA ==================
+    async function panggilSuara(id, sapaan, nama, kelas) {
+      // Update status ke 'Dipanggil' di Supabase
+      await ubahStatus(id, "Dipanggil");
+
+      // Bicara menggunakan Web Speech API Bahasa Indonesia
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const teksPanggilan = `Antrian atas nama ${sapaan} ${nama}, silakan menuju ke meja wali kelas. Terima kasih.`;
+        const ucapan = new SpeechSynthesisUtterance(teksPanggilan);
+        ucapan.lang = "id-ID";
+        ucapan.rate = 0.92;
+        ucapan.pitch = 1.0;
+
+        // Pilih suara Bahasa Indonesia jika tersedia di perangkat
+        const voices = window.speechSynthesis.getVoices();
+        const idVoice = voices.find(v => v.lang.includes("id"));
+        if (idVoice) ucapan.voice = idVoice;
+
+        window.speechSynthesis.speak(ucapan);
+      } else {
+        alert("Browser ini tidak mendukung fitur suara otomatis.");
+      }
+    }
+
+    async function ubahStatus(id, statusBaru) {
+      const { error } = await db
+        .from("antrian_rapor")
+        .update({ status: statusBaru })
+        .eq("id", id);
+
+      if (error) {
+        alert("Gagal memperbarui status: " + error.message);
+      } else {
+        muatDataLive();
+      }
+    }
+
+    async function resetSemuaAntrian() {
+      const filterKelas = document.getElementById("filterKelas").value;
+      const pesan = filterKelas === "SEMUA"
+        ? "Hapus SEMUA data antrian dari semua kelas?"
+        : `Hapus semua data antrian untuk Kelas ${filterKelas}?`;
+
+      if (!confirm(pesan)) return;
+
+      let query = db.from("antrian_rapor").delete();
+      if (filterKelas === "SEMUA") {
+        query = query.neq("id", 0);
+      } else {
+        query = query.eq("kelas", filterKelas);
+      }
+
+      const { error } = await query;
+      if (error) {
+        alert("Gagal mereset data: " + error.message);
+      } else {
+        muatDataLive();
+      }
     }
   </script>
 </body>
