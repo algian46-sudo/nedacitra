@@ -1826,15 +1826,31 @@ Masukkan kode konfirmasi penghapusan.
       document.getElementById('current-date').textContent = new Date().toLocaleDateString('id-ID', options);
     }
 
+    async function fetchAllRows(buildQueryFn, batchSize = 1000) {
+  let allData = [];
+  let from = 0;
+
+  while (true) {
+    const { data, error } = await buildQueryFn().range(from, from + batchSize - 1);
+    if (error) return { data: null, error };
+    if (!data || data.length === 0) break;
+
+    allData = allData.concat(data);
+    if (data.length < batchSize) break;
+    from += batchSize;
+  }
+
+  return { data: allData, error: null };
+}
     async function preloadMasterOptions() {
       const client = supabaseClient || initSupabaseClient();
       if (!client) return;
       const [pegRes, pengRes, brgRes, pinRes] = await Promise.all([
-        client.from('pegawai').select('*').order('nama'),
-        client.from('pengurus_sarpras').select('*').order('nama'),
-        client.from('barang').select('*').order('nama'),
-        client.from('peminjaman').select('*').order('created_at', { ascending: false })
-      ]);
+  fetchAllRows(() => client.from('pegawai').select('*').order('nama')),
+  fetchAllRows(() => client.from('pengurus_sarpras').select('*').order('nama')),
+  fetchAllRows(() => client.from('barang').select('*').order('nama')),
+  fetchAllRows(() => client.from('peminjaman').select('*').order('created_at', { ascending: false }))
+]);
       if (!pegRes.error) cachedRecords.pegawai = pegRes.data || [];
       if (!pengRes.error) cachedRecords.pengurus = pengRes.data || [];
       if (!brgRes.error) cachedRecords.barang = brgRes.data || [];
@@ -2265,12 +2281,12 @@ Masukkan kode konfirmasi penghapusan.
           if (field.name === 'no') val = records.length + 1;
           if (field.name === 'aktif') val = 'true';
           if (field.name === 'kategori' && ['peminjaman', 'peminjaman_sementara', 'penyerahan', 'barangrusak'].includes(type)) val = 'Barang Modal';
-          if (field.name === 'id_pinjam') val = `PNJ${pad}`;
-          if (field.name === 'id_kembali') val = `KMB${pad}`;
-          if (field.name === 'kode_log') val = `LOG${pad}`;
-          if (field.name === 'no_ba') val = `BA-ST/${new Date().getFullYear()}/${pad}`;
+          if (field.name === 'id_pinjam') val = `PNJ/${pad}/SARPRAS_NEDACITRA/${new Date().getFullYear()}`;
+          if (field.name === 'id_kembali') val = `KMB/${pad}/SARPRAS_NEDACITRA/${new Date().getFullYear()}`;
+          if (field.name === 'kode_log') val = `LOG/${pad}/SARPRAS_NEDACITRA/${new Date().getFullYear()}`;
+          if (field.name === 'no_ba') val = `BA-ST/${pad}/SARPRAS_NEDACITRA/${new Date().getFullYear()}`;
           if (field.name === 'no_surat') val = `BA-PK/${new Date().getFullYear()}/${Math.floor(1000 + Math.random() * 9000)}`;
-          if (field.name === 'id_laporan') val = `RSK${pad}`;
+          if (field.name === 'id_laporan') val = `RSK/${pad}/SARPRAS_NEDACITRA/${new Date().getFullYear()}`;
           if (['tgl_pinjam', 'tgl_kembali', 'tanggal', 'tgl_serah'].includes(field.name)) val = today;
           if (field.name === 'jam_pinjam') val = nowTime;
           if (type === 'barangmodal' && field.name === 'stok_awal' && existing) val = existing.stok_total;
@@ -2689,14 +2705,15 @@ Masukkan kode konfirmasi penghapusan.
         query = query.eq('kategori', KATEGORI_BY_KEY[key]);
       }
 
-      const { data, error } = await query
-        .order('no', { ascending: true, nullsFirst: false })
-        .order('created_at', { ascending: false });
-
-      if (error) {
-        showToast('❌ Gagal memuat data: ' + error.message, 'error');
-        return;
-      }
+      const { data, error } = await fetchAllRows(() => {
+  let query = client.from(TABLES[key]).select('*');
+  if (KATEGORI_BY_KEY[key]) {
+    query = query.eq('kategori', KATEGORI_BY_KEY[key]);
+  }
+  return query
+    .order('no', { ascending: true, nullsFirst: false })
+    .order('created_at', { ascending: false });
+});
 
       cachedRecords[key] = data || [];
       if (selectedRowIds[key]) selectedRowIds[key].clear();
@@ -3291,13 +3308,13 @@ Masukkan kode konfirmasi penghapusan.
       if (!client) return;
 
       const [pegRes, pengRes, brgRes, pinRes, pinSemRes, rskRes] = await Promise.all([
-        client.from('pegawai').select('*', { count: 'exact', head: true }),
-        client.from('pengurus_sarpras').select('*', { count: 'exact', head: true }),
-        client.from('barang').select('kategori, stok_sarpras, stok_dipinjam, stok_diserahkan'),
-        client.from('peminjaman').select('jumlah, jumlah_kembali, status').neq('status', 'Selesai'),
-        client.from('peminjaman_sementara').select('kode_log, nama_barang, nama_peminjam, ruang_kelas, jam_pinjam, jumlah, status').eq('status', 'Dipakai'),
-        client.from('barang_rusak').select('*', { count: 'exact', head: true })
-      ]);
+  client.from('pegawai').select('*', { count: 'exact', head: true }),
+  client.from('pengurus_sarpras').select('*', { count: 'exact', head: true }),
+  fetchAllRows(() => client.from('barang').select('kategori, stok_sarpras, stok_dipinjam, stok_diserahkan')),
+  fetchAllRows(() => client.from('peminjaman').select('jumlah, jumlah_kembali, status').neq('status', 'Selesai')),
+  fetchAllRows(() => client.from('peminjaman_sementara').select('kode_log, nama_barang, nama_peminjam, ruang_kelas, jam_pinjam, jumlah, status').eq('status', 'Dipakai')),
+  client.from('barang_rusak').select('*', { count: 'exact', head: true })
+]);
 
       if (!pegRes.error) document.getElementById('stat-pegawai').textContent = pegRes.count ?? 0;
       if (!pengRes.error) document.getElementById('stat-pengurus').textContent = pengRes.count ?? 0;
@@ -3406,15 +3423,15 @@ Masukkan kode konfirmasi penghapusan.
       if (badge) badge.textContent = 'Memuat data laporan...';
 
       const [brg, pin, sem, kmb, srh, rls, rsk, pgr] = await Promise.all([
-        client.from('barang').select('*').order('kategori').order('nama'),
-        client.from('peminjaman').select('*').order('tgl_pinjam', { ascending: false }),
-        client.from('peminjaman_sementara').select('*').order('tanggal', { ascending: false }),
-        client.from('pengembalian').select('*').order('tgl_kembali', { ascending: false }),
-        client.from('penyerahan').select('*').order('tgl_serah', { ascending: false }),
-        client.from('realisasi').select('*').order('tanggal', { ascending: false }),
-        client.from('barang_rusak').select('*').order('id_laporan', { ascending: false }),
-        client.from('pengurus_sarpras').select('*').order('nama')
-      ]);
+  fetchAllRows(() => client.from('barang').select('*').order('kategori').order('nama')),
+  fetchAllRows(() => client.from('peminjaman').select('*').order('tgl_pinjam', { ascending: false })),
+  fetchAllRows(() => client.from('peminjaman_sementara').select('*').order('tanggal', { ascending: false })),
+  fetchAllRows(() => client.from('pengembalian').select('*').order('tgl_kembali', { ascending: false })),
+  fetchAllRows(() => client.from('penyerahan').select('*').order('tgl_serah', { ascending: false })),
+  fetchAllRows(() => client.from('realisasi').select('*').order('tanggal', { ascending: false })),
+  fetchAllRows(() => client.from('barang_rusak').select('*').order('id_laporan', { ascending: false })),
+  fetchAllRows(() => client.from('pengurus_sarpras').select('*').order('nama'))
+]);
 
       laporanCache = {
         barang: brg.data || [],
