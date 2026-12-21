@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Dokumen Bukti Fisik Barang - SMPN 8 Cikarang Utara</title>
+    <style>
+        :root {
+            --primary-color: #0b2f61;
+            --secondary-color: #1e40af;
+            --accent-color: #10b981;
+            --danger-color: #ef4444;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .navbar h1 { margin: 0; font-size: 19px; font-weight: 600; }
+
+        .container { max-width: 1050px; margin: 25px auto; padding: 0 20px; }
+
+        .card-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 22px;
+        }
+        .card-panel h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+        }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+
+        .form-group { margin-bottom: 14px; }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #475569;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 9px 12px;
+            box-sizing: border-box;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 13.5px;
+            background: #fff;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        /* LIST INPUT FOTO DINAMIS */
+        .photo-info-banner {
+            background: #eff6ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .photo-input-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .photo-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+        .photo-card.is-main {
+            border: 2px solid var(--accent-color);
+            background: #f0fdf4;
+        }
+        .photo-card-preview {
+            height: 130px;
+            border: 1px dashed #94a3b8;
+            border-radius: 6px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            padding: 4px;
+        }
+        .photo-card-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .photo-card-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+        }
+        .photo-card-controls label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .photo-card-controls input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            margin: 0;
+            cursor: pointer;
+        }
+        .btn-del-photo {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-del-photo:hover { background: #fca5a5; color: #991b1b; }
+
+        /* TOMBOL AKSI */
+        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+        button.action-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-blue { background: var(--secondary-color); color: white; }
+        .btn-blue:hover { background: #1d4ed8; }
+        .btn-green { background: var(--accent-color); color: white; }
+        .btn-green:hover { background: #059669; }
+        .btn-danger { background: #fee2e2; color: var(--danger-color); }
+        .btn-danger:hover { background: #fca5a5; color: #991b1b; }
+        .btn-grey { background: #e2e8f0; color: #334155; }
+        .btn-grey:hover { background: #cbd5e1; }
+
+        /* DAFTAR ITEM */
+        .item-list-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin: 25px 0 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .page-item-row {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .page-item-info { font-size: 13.5px; }
+        .page-item-info strong { color: var(--primary-color); }
+
+        /* =================================================== */
+        /* DESAIN DOKUMEN BUKTI FISIK BARANG (CETAK A4)        */
+        /* =================================================== */
+        .print-container { margin-top: 25px; }
+        .doc-page {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 12mm 14mm;
+            margin: 30px auto;
+            box-sizing: border-box;
+            box-shadow: 0 0 15px rgba(0,0,0,0.08);
+            font-family: Arial, Helvetica, sans-serif;
+            color: #000;
+            position: relative;
+        }
+
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 11.5px;
+        }
+        .doc-table td, .doc-table th {
+            border: 1px solid #000;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+
+        .doc-header-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+        .doc-logo {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+        }
+        .doc-title-wrap { line-height: 1.35; }
+        .doc-title-main {
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .doc-title-sub {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: none;
+            font-size: 11.5px;
+        }
+        .meta-table td {
+            border: none;
+            padding: 2.5px 4px;
+            vertical-align: top;
+        }
+        .meta-label { width: 145px; font-weight: bold; }
+        .meta-sep { width: 12px; text-align: center; }
+
+        /* KOTAK GAMBAR PRESISI */
+        .photo-cell {
+            padding: 8px !important;
+            background: #fff;
+        }
+        .photo-layout-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 6px;
+            table-layout: fixed;
+        }
+        .photo-layout-table td {
+            border: 1px solid #334155 !important;
+            padding: 4px !important;
+            text-align: center;
+            vertical-align: middle !important;
+            background: #ffffff;
+        }
+        /* Mode 1 Utama + 3 Kecil */
+        .photo-main-box { height: 92mm; }
+        .photo-sub-box { height: 44mm; }
+        .photo-main-box img {
+            max-width: 100%;
+            max-height: 82mm;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .photo-sub-box img {
+            max-width: 100%;
+            max-height: 36mm;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        /* Mode 9 Kisi (3x3 Ukuran Sama) */
+        .photo-grid9-box { height: 45mm; }
+        .photo-grid9-box img {
+            max-width: 100%;
+            max-height: 37mm;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .photo-caption {
+            font-size: 9px;
+            color: #1e293b;
+            margin-top: 3px;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+
+        /* TANDA TANGAN 4 KOLOM */
+        .sign-table td {
+            text-align: center;
+            font-size: 10px;
+            line-height: 1.3;
+            padding: 8px 4px;
+            height: 125px;
+            vertical-align: top;
+        }
+        .sign-space { height: 52px; }
+        .sign-name {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            .doc-page { width: 100%; min-height: auto; padding: 10px; }
+        }
+
+        @media print {
+            body { background: white; margin: 0; padding: 0; }
+            .no-print { display: none !important; }
+            .print-container { margin: 0; }
+            .doc-page {
+                border: none;
+                box-shadow: none;
+                margin: 0;
+                padding: 8mm 10mm;
+                width: 210mm;
+                min-height: auto;
+                page-break-after: always;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar no-print">
+        <h1>📦 Sistem Dokumen Bukti Fisik Barang — SMPN 8 Cikarang Utara</h1>
+        <div>
+            <button class="action-btn btn-danger" onclick="resetSemuaData()">🗑️ Reset Semua Data</button>
+        </div>
+    </div>
+
+    <div class="container no-print">
+        <!-- 1. PENGATURAN HEADER & PEJABAT -->
+        <div class="card-panel">
+            <h3>1. Pengaturan Identitas & Pejabat Penandatangan</h3>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>Nama Sekolah:</label>
+                    <input type="text" id="cfgSekolah" value="SMPN 8 CIKARANG UTARA" onchange="saveConfig()">
+                </div>
+                <div class="form-group">
+                    <label>Kota / Tempat Tanda Tangan:</label>
+                    <input type="text" id="cfgKota" value="Cikarang" onchange="saveConfig()">
+                </div>
+                <div class="form-group">
+                    <label>Logo Sekolah (Opsional):</label>
+                    <input type="file" id="cfgLogoFile" accept="image/*" onchange="uploadLogo(event)">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Kepala Sekolah (Nama & NIP):</label>
+                    <input type="text" id="cfgKepsek" value="HASANAH AISAH, M.Pd" onchange="saveConfig()">
+                    <input type="text" id="cfgKepsekNip" value="NIP. 19690203 199802 2 005" style="margin-top:6px;" onchange="saveConfig()">
+                </div>
+                <div class="form-group">
+                    <label>PK Sarpras (Nama & NIP):</label>
+                    <input type="text" id="cfgSarpras" value="ALGIAN MANGGARA, S.Agr" onchange="saveConfig()">
+                    <input type="text" id="cfgSarprasNip" value="NIP. 19940412 202521 1 046" style="margin-top:6px;" onchange="saveConfig()">
+                </div>
+                <div class="form-group">
+                    <label>Bendahara (Nama & NIP):</label>
+                    <input type="text" id="cfgBendahara" value="PURWANINGSIH, S.Pd" onchange="saveConfig()">
+                    <input type="text" id="cfgBendaharaNip" value="NIP. 19690511 199802 2 002" style="margin-top:6px;" onchange="saveConfig()">
+                </div>
+                <div class="form-group">
+                    <label>Operator Input Data (Nama & NIP):</label>
+                    <input type="text" id="cfgOperator" value="ALGIAN MANGGARA, S.Agr" onchange="saveConfig()">
+                    <input type="text" id="cfgOperatorNip" value="NIP. 19940412 202521 1 046" style="margin-top:6px;" onchange="saveConfig()">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. FORM INPUT BARANG -->
+        <div class="card-panel">
+            <h3>2. Input Data Bukti Fisik Barang</h3>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>No (Otomatis urut / bisa diubah):</label>
+                    <input type="text" id="inpNo" placeholder="Contoh: 001">
+                </div>
+                <div class="form-group">
+                    <label>Tanggal BAST:</label>
+                    <input type="text" id="inpTanggalBast" placeholder="Contoh: 21 Desember 2026">
+                </div>
+                <div class="form-group">
+                    <label>Kode Barang:</label>
+                    <input type="text" id="inpKodeBarang" placeholder="Contoh: 1.3.2.05.01.05.001">
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>Rekening Belanja:</label>
+                    <input type="text" id="inpRekening" placeholder="Contoh: 5.2.02.05.01.0005">
+                </div>
+                <div class="form-group">
+                    <label>Nama / Jenis Barang:</label>
+                    <input type="text" id="inpNamaBarang" placeholder="Contoh: Laptop / Printer / Meja Siswa">
+                </div>
+                <div class="form-group">
+                    <label>Jumlah:</label>
+                    <input type="text" id="inpJumlah" placeholder="Contoh: 5 Unit">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Sumber Dana:</label>
+                    <input type="text" id="inpSumberDana" placeholder="Contoh: BOSP Reguler 2026">
+                </div>
+                <div class="form-group">
+                    <label>Tanggal Tanda Tangan Operator (Cikarang, ...):</label>
+                    <input type="text" id="inpTanggalTtd" placeholder="Contoh: 21 Desember 2026">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Note / Keterangan Tambahan:</label>
+                <textarea id="inpNote" rows="2" placeholder="Catatan kondisi barang, lokasi penempatan, atau keterangan lain..."></textarea>
+            </div>
+
+            <!-- INPUT FOTO DINAMIS -->
+            <div class="form-group">
+                <label>Upload Foto Bukti Fisik:</label>
+                <div class="photo-info-banner">
+                    <strong>Aturan Tata Letak Otomatis:</strong><br>
+                    • Jika ada <strong>1 foto dicentang sebagai Foto Utama</strong>: maksimal <strong>4 foto per halaman</strong> (1 utama besar + 3 kecil).<br>
+                    • Jika <strong>tidak ada Foto Utama</strong>: semua foto berukuran sama dalam <strong>9 kisi (3×3) per halaman</strong>.<br>
+                    • Jika foto melebihi batas 1 halaman, sisanya otomatis masuk ke <strong>halaman berikutnya</strong>. Kolom yang kosong akan dibiarkan bersih tanpa label.
+                </div>
+
+                <div id="photoInputList" class="photo-input-list"></div>
+
+                <button type="button" class="action-btn btn-blue" onclick="tambahSlotFoto()">➕ Tambah Foto</button>
+            </div>
+
+            <div class="btn-group">
+                <button class="action-btn btn-green" onclick="tambahDataBarang()">✨ Tambahkan Dokumen Barang</button>
+                <button class="action-btn btn-grey" onclick="bersihkanForm()">↺ Bersihkan Form Input</button>
+            </div>
+        </div>
+
+        <!-- 3. DAFTAR DOKUMEN & AKSI -->
+        <div class="item-list-title">
+            <span>Daftar Dokumen Bukti Fisik Barang Tersimpan</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="action-btn btn-green" onclick="simpanBackupJSON()">💾 Simpan Backup (.json)</button>
+                <button class="action-btn btn-grey" onclick="document.getElementById('inputFileJSON').click()">📂 Muat Backup (.json)</button>
+                <input type="file" id="inputFileJSON" accept=".json,application/json" style="display:none;" onchange="muatBackupJSON(event)">
+                <button class="action-btn btn-grey" onclick="eksporKeWord()">📝 Ekspor ke .doc (Word)</button>
+                <button class="action-btn btn-blue" onclick="window.print()">🖨️ Cetak Semua (A4)</button>
+            </div>
+        </div>
+        <div id="monitorList"></div>
+    </div>
+
+    <!-- AREA PREVIEW & CETAK -->
+    <div id="printArea" class="print-container"></div>
+
+    <script>
+        const STORAGE_DATA_KEY = 'buktiFisikBarangList';
+        const STORAGE_CONFIG_KEY = 'buktiFisikBarangConfig';
+
+        let barangList = JSON.parse(localStorage.getItem(STORAGE_DATA_KEY)) || [];
+        let configData = JSON.parse(localStorage.getItem(STORAGE_CONFIG_KEY)) || {};
+        let tempPhotos = []; // Array of { id, src, name, isMain }
+
+        window.onload = function() {
+            loadConfig();
+            setAutoNumber();
+            renderTempPhotos();
+            renderSemuaDokumen();
+        };
+
+        function setAutoNumber() {
+            const inpNo = document.getElementById('inpNo');
+            if (!inpNo.value.trim()) {
+                inpNo.value = String(barangList.length + 1).padStart(3, '0');
+            }
+        }
+
+        function saveConfig() {
+            configData = {
+                sekolah: document.getElementById('cfgSekolah').value,
+                kota: document.getElementById('cfgKota').value,
+                logo: configData.logo || '',
+                kepsek: document.getElementById('cfgKepsek').value,
+                kepsekNip: document.getElementById('cfgKepsekNip').value,
+                sarpras: document.getElementById('cfgSarpras').value,
+                sarprasNip: document.getElementById('cfgSarprasNip').value,
+                bendahara: document.getElementById('cfgBendahara').value,
+                bendaharaNip: document.getElementById('cfgBendaharaNip').value,
+                operator: document.getElementById('cfgOperator').value,
+                operatorNip: document.getElementById('cfgOperatorNip').value
+            };
+            localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(configData));
+            renderSemuaDokumen();
+        }
+
+        function loadConfig() {
+            if (configData.sekolah) document.getElementById('cfgSekolah').value = configData.sekolah;
+            if (configData.kota) document.getElementById('cfgKota').value = configData.kota;
+            if (configData.kepsek) document.getElementById('cfgKepsek').value = configData.kepsek;
+            if (configData.kepsekNip) document.getElementById('cfgKepsekNip').value = configData.kepsekNip;
+            if (configData.sarpras) document.getElementById('cfgSarpras').value = configData.sarpras;
+            if (configData.sarprasNip) document.getElementById('cfgSarprasNip').value = configData.sarprasNip;
+            if (configData.bendahara) document.getElementById('cfgBendahara').value = configData.bendahara;
+            if (configData.bendaharaNip) document.getElementById('cfgBendaharaNip').value = configData.bendaharaNip;
+            if (configData.operator) document.getElementById('cfgOperator').value = configData.operator;
+            if (configData.operatorNip) document.getElementById('cfgOperatorNip').value = configData.operatorNip;
+        }
+
+        function uploadLogo(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                configData.logo = e.target.result;
+                saveConfig();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ========================================= */
+        /* PENANGANAN INPUT FOTO DINAMIS             */
+        /* ========================================= */
+        function tambahSlotFoto() {
+            tempPhotos.push({
+                id: Date.now() + Math.floor(Math.random() * 1000),
+                src: '',
+                name: '',
+                isMain: false
+            });
+            renderTempPhotos();
+        }
+
+        function hapusSlotFoto(id) {
+            tempPhotos = tempPhotos.filter(p => p.id !== id);
+            renderTempPhotos();
+        }
+
+        function toggleMainPhoto(id, checked) {
+            tempPhotos.forEach(p => {
+                if (p.id === id) {
+                    p.isMain = checked;
+                } else if (checked) {
+                    // Hanya 1 foto yang boleh jadi foto utama
+                    p.isMain = false;
+                }
+            });
+            renderTempPhotos();
+        }
+
+        function updatePhotoName(id, val) {
+            const p = tempPhotos.find(x => x.id === id);
+            if (p) p.name = val;
+        }
+
+        function handlePhotoFileChange(event, id) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const p = tempPhotos.find(x => x.id === id);
+                if (p) {
+                    p.src = e.target.result;
+                    renderTempPhotos();
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderTempPhotos() {
+            const container = document.getElementById('photoInputList');
+            container.innerHTML = '';
+
+            tempPhotos.forEach((p, idx) => {
+                const card = document.createElement('div');
+                card.className = 'photo-card' + (p.isMain ? ' is-main' : '');
+
+                const previewContent = p.src
+                    ? `<img src="${p.src}" alt="Preview">`
+                    : `<span>📷 Klik untuk pilih foto #${idx + 1}</span>`;
+
+                card.innerHTML = `
+                    <div class="photo-card-preview" onclick="document.getElementById('filePhoto_${p.id}').click()">
+                        ${previewContent}
+                        <input type="file" id="filePhoto_${p.id}" accept="image/*" style="display:none;" onchange="handlePhotoFileChange(event, ${p.id})">
+                    </div>
+                    <input type="text" placeholder="Nama / keterangan foto (opsional)" value="${escapeAttr(p.name)}" oninput="updatePhotoName(${p.id}, this.value)" style="padding:6px 8px; font-size:12px;">
+                    <div class="photo-card-controls">
+                        <label>
+                            <input type="checkbox" ${p.isMain ? 'checked' : ''} onchange="toggleMainPhoto(${p.id}, this.checked)">
+                            Jadikan Foto Utama
+                        </label>
+                        <button type="button" class="btn-del-photo" onclick="hapusSlotFoto(${p.id})">Hapus</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function escapeAttr(str) {
+            return String(str || '').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function bersihkanForm() {
+            document.getElementById('inpNo').value = '';
+            document.getElementById('inpTanggalBast').value = '';
+            document.getElementById('inpKodeBarang').value = '';
+            document.getElementById('inpRekening').value = '';
+            document.getElementById('inpNamaBarang').value = '';
+            document.getElementById('inpJumlah').value = '';
+            document.getElementById('inpSumberDana').value = '';
+            document.getElementById('inpTanggalTtd').value = '';
+            document.getElementById('inpNote').value = '';
+            tempPhotos = [];
+            renderTempPhotos();
+            setAutoNumber();
+        }
+
+        function tambahDataBarang() {
+            const namaBarang = document.getElementById('inpNamaBarang').value.trim();
+            if (!namaBarang) {
+                return alert('Nama / Jenis Barang wajib diisi.');
+            }
+
+            // Hanya simpan foto yang sudah terisi gambarnya
+            const validPhotos = tempPhotos
+                .filter(p => p.src && p.src.trim() !== '')
+                .map(p => ({ src: p.src, name: (p.name || '').trim(), isMain: !!p.isMain }));
+
+            const item = {
+                id: Date.now(),
+                no: document.getElementById('inpNo').value.trim() || String(barangList.length + 1).padStart(3, '0'),
+                tanggalBast: document.getElementById('inpTanggalBast').value.trim(),
+                kodeBarang: document.getElementById('inpKodeBarang').value.trim(),
+                rekening: document.getElementById('inpRekening').value.trim(),
+                namaBarang: namaBarang,
+                jumlah: document.getElementById('inpJumlah').value.trim(),
+                sumberDana: document.getElementById('inpSumberDana').value.trim(),
+                tanggalTtd: document.getElementById('inpTanggalTtd').value.trim(),
+                note: document.getElementById('inpNote').value.trim(),
+                photos: validPhotos
+            };
+
+            barangList.push(item);
+            localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(barangList));
+            bersihkanForm();
+            renderSemuaDokumen();
+        }
+
+        function hapusItem(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus dokumen barang ini?')) {
+                barangList = barangList.filter(item => item.id !== id);
+                localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(barangList));
+                renderSemuaDokumen();
+            }
+        }
+
+        function resetSemuaData() {
+            if (confirm('PENTING: Seluruh data dokumen bukti fisik barang yang tersimpan di browser akan dihapus. Lanjutkan?')) {
+                localStorage.removeItem(STORAGE_DATA_KEY);
+                barangList = [];
+                bersihkanForm();
+                renderSemuaDokumen();
+            }
+        }
+
+        /* ========================================= */
+        /* RENDER HALAMAN A4 DENGAN PAGINASI FOTO    */
+        /* ========================================= */
+        function buildPhotoCellContent(photoObj) {
+            if (!photoObj || !photoObj.src) return '';
+            const caption = photoObj.name
+                ? `<div class="photo-caption">${escapeAttr(photoObj.name)}</div>`
+                : '';
+            return `<img src="${photoObj.src}" alt="Foto">${caption}`;
+        }
+
+        function buildPhotoGridHTML(chunkPhotos, hasMainOnThisPage) {
+            if (hasMainOnThisPage) {
+                const mainPhoto = chunkPhotos[0] || null;
+                const sub1 = chunkPhotos[1] || null;
+                const sub2 = chunkPhotos[2] || null;
+                const sub3 = chunkPhotos[3] || null;
+                return `
+                    <table class="photo-layout-table">
+                        <tr>
+                            <td colspan="3" class="photo-main-box">${buildPhotoCellContent(mainPhoto)}</td>
+                        </tr>
+                        <tr>
+                            <td class="photo-sub-box">${buildPhotoCellContent(sub1)}</td>
+                            <td class="photo-sub-box">${buildPhotoCellContent(sub2)}</td>
+                            <td class="photo-sub-box">${buildPhotoCellContent(sub3)}</td>
+                        </tr>
+                    </table>
+                `;
+            } else {
+                // Mode 9 kisi (3 x 3) ukuran sama
+                let rowsHtml = '';
+                for (let r = 0; r < 3; r++) {
+                    rowsHtml += '<tr>';
+                    for (let c = 0; c < 3; c++) {
+                        const idx = r * 3 + c;
+                        rowsHtml += `<td class="photo-grid9-box">${buildPhotoCellContent(chunkPhotos[idx])}</td>`;
+                    }
+                    rowsHtml += '</tr>';
+                }
+                return `<table class="photo-layout-table">${rowsHtml}</table>`;
+            }
+        }
+
+        function splitPhotosIntoPages(photos) {
+            if (!photos || photos.length === 0) {
+                return [{ hasMain: false, items: [] }];
+            }
+
+            const mainIndex = photos.findIndex(p => p.isMain);
+            const pages = [];
+
+            if (mainIndex !== -1) {
+                const mainPhoto = photos[mainIndex];
+                const others = photos.filter((_, idx) => idx !== mainIndex);
+
+                // Halaman 1: 1 foto utama + maksimal 3 foto lainnya (total 4)
+                pages.push({
+                    hasMain: true,
+                    items: [mainPhoto, ...others.slice(0, 3)]
+                });
+
+                // Halaman berikutnya jika masih ada sisa foto: 9 kisi per halaman
+                const rest = others.slice(3);
+                for (let i = 0; i < rest.length; i += 9) {
+                    pages.push({
+                        hasMain: false,
+                        items: rest.slice(i, i + 9)
+                    });
+                }
+            } else {
+                // Tanpa foto utama: semua halaman menggunakan 9 kisi (3x3)
+                for (let i = 0; i < photos.length; i += 9) {
+                    pages.push({
+                        hasMain: false,
+                        items: photos.slice(i, i + 9)
+                    });
+                }
+            }
+
+            return pages;
+        }
+
+        function renderSemuaDokumen() {
+            const printArea = document.getElementById('printArea');
+            const monitorList = document.getElementById('monitorList');
+
+            printArea.innerHTML = '';
+            monitorList.innerHTML = '';
+
+            if (barangList.length === 0) {
+                monitorList.innerHTML = `<div style="text-align:center; padding:20px; color:#94a3b8; background:white; border-radius:8px; border:1px solid #e2e8f0;">Belum ada dokumen bukti fisik barang yang ditambahkan.</div>`;
+                return;
+            }
+
+            const sekolah = document.getElementById('cfgSekolah').value || 'SMPN 8 CIKARANG UTARA';
+            const kota = document.getElementById('cfgKota').value || 'Cikarang';
+            const kepsek = document.getElementById('cfgKepsek').value;
+            const kepsekNip = document.getElementById('cfgKepsekNip').value;
+            const sarpras = document.getElementById('cfgSarpras').value;
+            const sarprasNip = document.getElementById('cfgSarprasNip').value;
+            const bendahara = document.getElementById('cfgBendahara').value;
+            const bendaharaNip = document.getElementById('cfgBendaharaNip').value;
+            const operator = document.getElementById('cfgOperator').value;
+            const operatorNip = document.getElementById('cfgOperatorNip').value;
+
+            const logoHtml = configData.logo
+                ? `<img src="${configData.logo}" class="doc-logo" alt="Logo">`
+                : `<div style="width:60px;height:60px;border:1px dashed #94a3b8;display:flex;align-items:center;justify-content:center;font-size:10px;color:#64748b;">LOGO</div>`;
+
+            barangList.forEach((item, idx) => {
+                // Kompatibilitas dengan data lama jika ada properti images[]
+                let photos = Array.isArray(item.photos) ? item.photos : [];
+                if (photos.length === 0 && Array.isArray(item.images)) {
+                    photos = item.images.filter(Boolean).map((src, i) => ({ src, name: '', isMain: i === 0 }));
+                }
+
+                const docPages = splitPhotosIntoPages(photos);
+
+                // Row Monitor
+                const row = document.createElement('div');
+                row.className = 'page-item-row';
+                row.innerHTML = `
+                    <div class="page-item-info">
+                        <strong>#${idx + 1} (No: ${item.no})</strong> — ${item.namaBarang}
+                        <span style="color:#64748b;">| Jumlah: ${item.jumlah || '-'} | Foto: ${photos.length} (${docPages.length} hal.)</span>
+                    </div>
+                    <button class="action-btn btn-danger" style="padding:6px 12px; font-size:12px;" onclick="hapusItem(${item.id})">❌ Hapus</button>
+                `;
+                monitorList.appendChild(row);
+
+                docPages.forEach((pg, pIdx) => {
+                    const pageLabel = docPages.length > 1 ? ` (Hal. ${pIdx + 1}/${docPages.length})` : '';
+                    const pageHtml = `
+                    <div class="doc-page">
+                        <table class="doc-table">
+                            <!-- HEADER -->
+                            <tr>
+                                <td colspan="4">
+                                    <div class="doc-header-box">
+                                        ${logoHtml}
+                                        <div class="doc-title-wrap">
+                                            <div class="doc-title-main">DOKUMEN BUKTI FISIK BARANG${pageLabel}</div>
+                                            <div class="doc-title-sub">${sekolah}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- DATA BARANG -->
+                            <tr>
+                                <td colspan="4" style="padding: 8px 12px;">
+                                    <table class="meta-table">
+                                        <tr><td class="meta-label">No</td><td class="meta-sep">:</td><td>${item.no || '-'}</td></tr>
+                                        <tr><td class="meta-label">Tanggal BAST</td><td class="meta-sep">:</td><td>${item.tanggalBast || '-'}</td></tr>
+                                        <tr><td class="meta-label">Kode Barang</td><td class="meta-sep">:</td><td>${item.kodeBarang || '-'}</td></tr>
+                                        <tr><td class="meta-label">Rekening Belanja</td><td class="meta-sep">:</td><td>${item.rekening || '-'}</td></tr>
+                                        <tr><td class="meta-label">Nama/Jenis Barang</td><td class="meta-sep">:</td><td>${item.namaBarang || '-'}</td></tr>
+                                        <tr><td class="meta-label">Jumlah</td><td class="meta-sep">:</td><td>${item.jumlah || '-'}</td></tr>
+                                        <tr><td class="meta-label">Sumber Dana</td><td class="meta-sep">:</td><td>${item.sumberDana || '-'}</td></tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <!-- AREA GAMBAR -->
+                            <tr>
+                                <td colspan="4" class="photo-cell">
+                                    ${buildPhotoGridHTML(pg.items, pg.hasMain)}
+                                </td>
+                            </tr>
+                            <!-- NOTE -->
+                            <tr>
+                                <td colspan="4" style="min-height: 45px; padding: 8px 12px;">
+                                    <strong>Note :</strong><br>
+                                    <div style="margin-top:4px; white-space:pre-wrap;">${item.note || '.'}</div>
+                                </td>
+                            </tr>
+                            <!-- TANDA TANGAN 4 KOLOM -->
+                            <tr class="sign-table">
+                                <td width="25%">
+                                    MENGETAHUI,<br>KEPALA<br>${sekolah}
+                                    <div class="sign-space"></div>
+                                    <div class="sign-name">${kepsek}</div>
+                                    <div>${kepsekNip}</div>
+                                </td>
+                                <td width="25%">
+                                    <br>PK SARPAS<br>${sekolah}
+                                    <div class="sign-space"></div>
+                                    <div class="sign-name">${sarpras}</div>
+                                    <div>${sarprasNip}</div>
+                                </td>
+                                <td width="25%">
+                                    <br>BENDAHARA<br>${sekolah}
+                                    <div class="sign-space"></div>
+                                    <div class="sign-name">${bendahara}</div>
+                                    <div>${bendaharaNip}</div>
+                                </td>
+                                <td width="25%">
+                                    ${kota}, ${item.tanggalTtd || ''}<br>OPERATOR INPUT DATA<br>${sekolah}
+                                    <div class="sign-space"></div>
+                                    <div class="sign-name">${operator}</div>
+                                    <div>${operatorNip}</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>`;
+                    printArea.innerHTML += pageHtml;
+                });
+            });
+        }
+
+        /* BACKUP & RESTORE JSON */
+        function simpanBackupJSON() {
+            const payload = {
+                app: 'Generator Dokumen Bukti Fisik Barang',
+                version: 2,
+                exportedAt: new Date().toISOString(),
+                config: configData,
+                barangList: barangList
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const stamp = new Date().toISOString().slice(0, 10);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup_bukti_fisik_barang_${stamp}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function muatBackupJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const importedList = Array.isArray(parsed)
+                        ? parsed
+                        : (Array.isArray(parsed.barangList) ? parsed.barangList : null);
+
+                    if (!importedList) {
+                        alert('Format file JSON tidak valid.');
+                        return;
+                    }
+                    if (!Array.isArray(parsed) && parsed.config) {
+                        configData = parsed.config;
+                        localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(configData));
+                        loadConfig();
+                    }
+                    barangList = importedList;
+                    localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(barangList));
+                    setAutoNumber();
+                    renderSemuaDokumen();
+                    alert(`Backup berhasil dimuat (${barangList.length} dokumen).`);
+                } catch (err) {
+                    alert('Gagal membaca file JSON.');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        /* EKSPOR WORD (.DOC) */
+        function eksporKeWord() {
+            if (barangList.length === 0) return alert('Belum ada data untuk diekspor.');
+            const htmlContent = document.getElementById('printArea').innerHTML;
+            const blobContent = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="UTF-8">
+                <title>Dokumen Bukti Fisik Barang</title>
+                <style>
+                    @page { size: 21cm 29.7cm; margin: 1cm; }
+                    div.doc-page { page-break-after: always; clear: both; }
+                    table { border-collapse: collapse; width: 100%; }
+                    td { border: 1px solid #000; padding: 5px; font-family: Arial; font-size: 10pt; vertical-align: top; }
+                    .meta-table td { border: none; padding: 2px; }
+                    .photo-layout-table td { border: 1px solid #333; text-align: center; vertical-align: middle; }
+                    .sign-table td { text-align: center; font-size: 9pt; }
+                    .photo-main-box img { max-width: 520px; max-height: 320px; }
+                    .photo-sub-box img, .photo-grid9-box img { max-width: 170px; max-height: 140px; }
+                    .photo-caption { font-size: 8pt; margin-top: 2px; }
+                </style>
+            </head>
+            <body>${htmlContent}</body>
+            </html>`;
+            const blob = new Blob(['\ufeff' + blobContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'DOKUMEN_BUKTI_FISIK_BARANG.doc';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+</html>
