@@ -2,111 +2,394 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistem Manajemen Kartu Soal Digital</title>
     <link rel="icon" type="image/png" href="https://i.imgur.com/mRmw86t.jpeg">
     <style>
-        /* TEMA & DESAIN MODERN (TERINSPIRASI PORTAL PREMIUM) */
+        /* TEMA GLASSMORPHISM & GRADASI VIOLET - PUTIH - PINK - SKY */
         :root {
-            --primary-color: #0b2f61; /* Biru Tua */
-            --secondary-color: #1e40af;
-            --accent-color: #10b981; /* Hijau */
-            --danger-color: #ef4444; /* Merah */
+            --bg-violet: #ede9fe;
+            --bg-sky: #e0f2fe;
+            --bg-pink: #fce7f3;
+            --surface: rgba(255, 255, 255, 0.72);
+            --surface-strong: rgba(255, 255, 255, 0.92);
+            --border-glass: rgba(167, 139, 250, 0.30);
+            --primary-color: #4f46e5;
+            --secondary-color: #7c3aed;
+            --pink-color: #db2777;
+            --sky-color: #0284c7;
+            --accent-color: #0d9488;
+            --danger-color: #e11d48;
             --bg-light: #f8fafc;
-            --text-dark: #1e293b;
-            --border-color: #cbd5e1;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: rgba(148, 163, 184, 0.45);
+            --shadow-glass: 0 18px 40px rgba(79, 70, 229, 0.12), 0 4px 16px rgba(219, 39, 119, 0.08);
         }
 
-        body { 
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
-            margin: 0; 
-            padding: 0; 
-            background: var(--bg-light); 
-            color: var(--text-dark); 
+        * {
+            box-sizing: border-box;
         }
 
-        /* HEADER & DASHBOARD NAVIGASI */
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            color: var(--text-dark);
+            background:
+                radial-gradient(circle at 10% 10%, rgba(167, 139, 250, 0.42), transparent 42%),
+                radial-gradient(circle at 90% 14%, rgba(56, 189, 248, 0.34), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(244, 114, 182, 0.30), transparent 48%),
+                linear-gradient(135deg, var(--bg-violet) 0%, #ffffff 50%, var(--bg-pink) 100%);
+            background-attachment: fixed;
+            line-height: 1.5;
+        }
+
+        /* HEADER & DASHBOARD NAVIGASI GLASS */
         .navbar {
-            background: var(--primary-color);
-            color: white;
-            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-glass);
+            color: var(--text-dark);
+            padding: 16px 30px;
             display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.08);
         }
-        .navbar h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: 0.5px; }
 
-        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
-        
-        /* MENU TABS */
-        .tabs-container { display: flex; background: #e2e8f0; padding: 4px; border-radius: 8px; margin-bottom: 25px; }
-        .tab-btn { flex: 1; padding: 12px; border: none; background: transparent; font-weight: 600; font-size: 14px; cursor: pointer; border-radius: 6px; color: #64748b; transition: 0.2s; }
-        .tab-btn.active { background: white; color: var(--primary-color); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .navbar h1 {
+            margin: 0;
+            font-size: clamp(18px, 2.4vw, 22px);
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--pink-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
 
-        /* PANEL INPUT & KARTU */
-        .card-panel { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; margin-bottom: 25px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
-        
-        .form-group { margin-bottom: 18px; }
-        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 13px; color: #475569; }
-        .form-group textarea, .form-group input { width: 100%; padding: 10px 14px; box-sizing: border-box; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; background: #fff; transition: border 0.2s; }
-        .form-group textarea:focus, .form-group input:focus { outline: none; border-color: var(--secondary-color); }
-        
+        .container {
+            max-width: 1040px;
+            margin: 28px auto 48px;
+            padding: 0 20px;
+        }
+
+        /* MENU TABS GLASS */
+        .tabs-container {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            padding: 6px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 24px rgba(124, 58, 237, 0.08);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid transparent;
+            background: transparent;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 12px;
+            color: var(--text-muted);
+            transition: all 0.22s ease;
+        }
+
+        .tab-btn:hover:not(.active) {
+            color: var(--secondary-color);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--pink-color));
+            color: #ffffff;
+            box-shadow: 0 8px 18px rgba(124, 58, 237, 0.25);
+        }
+
+        /* PANEL INPUT & KARTU GLASS */
+        .card-panel {
+            background: var(--surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: var(--shadow-glass);
+            border: 1px solid var(--border-glass);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .card-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--pink-color), var(--sky-color));
+            opacity: 0.85;
+        }
+
+        .card-panel h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 18px !important;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-3, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 7px;
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+
+        .form-group textarea,
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            box-sizing: border-box;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text-dark);
+            background: var(--surface-strong);
+            transition: all 0.2s ease;
+        }
+
+        .form-group textarea:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
+        }
+
         /* EDITABLE AREA KHUSUS UNTUK MENANGKAP GAMBAR (RICH TEXT) */
         .rich-editor {
             width: 100%;
             min-height: 150px;
             max-height: 300px;
             overflow-y: auto;
-            padding: 12px;
+            padding: 14px;
             box-sizing: border-box;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 14px;
             font-size: 14px;
-            background: #fff;
+            color: var(--text-dark);
+            background: var(--surface-strong);
             white-space: pre-wrap;
+            transition: all 0.2s ease;
         }
-        .rich-editor:focus { outline: none; border-color: var(--secondary-color); box-shadow: 0 0 0 1px var(--secondary-color); }
-        .rich-editor img { max-width: 200px; max-height: 150px; display: block; margin: 10px 0; border: 1px solid #ddd; }
 
-        .step-box { background: #f0fdf4; border-left: 4px solid var(--accent-color); padding: 15px; margin-bottom: 20px; border-radius: 6px; font-size: 13.5px; line-height: 1.6; color: #166534; }
-        
-        /* TOMBOL AKSI CONTROLS */
-        .btn-group { display: flex; gap: 10px; margin-top: 15px; }
-        button.action-btn { padding: 12px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-        .btn-blue { background: var(--secondary-color); color: white; }
-        .btn-blue:hover { background: #1d4ed8; }
-        .btn-green { background: var(--accent-color); color: white; }
-        .btn-green:hover { background: #059669; }
-        .btn-danger { background: #fee2e2; color: var(--danger-color); }
-        .btn-danger:hover { background: #fca5a5; color: #991b1b; }
-        .btn-grey { background: #e2e8f0; color: #475569; }
-        .btn-grey:hover { background: #cbd5e1; }
+        .rich-editor:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.14);
+        }
 
-        /* ITEM MONITOR LIST HALAMAN */
-        .item-list-title { font-weight: bold; font-size: 16px; margin: 30px 0 10px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .page-item-row { background: white; padding: 15px 20px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-        .page-item-info { font-size: 14px; }
-        .page-item-info strong { color: var(--primary-color); }
+        .rich-editor img {
+            max-width: 200px;
+            max-height: 150px;
+            display: block;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .step-box {
+            background: linear-gradient(120deg, rgba(237, 233, 254, 0.75), rgba(224, 242, 254, 0.65), rgba(252, 231, 243, 0.65));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(124, 58, 237, 0.22);
+            border-left: 4px solid var(--secondary-color);
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #2e1065;
+        }
+
+        /* TOMBOL AKSI CONTROLS INTERAKTIF */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button.action-btn {
+            padding: 11px 18px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button.action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        button.action-btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+        }
+
+        .btn-blue:hover {
+            box-shadow: 0 10px 22px rgba(124, 58, 237, 0.34);
+        }
+
+        .btn-green {
+            background: linear-gradient(135deg, #0d9488, #7c3aed);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(124, 58, 237, 0.22);
+        }
+
+        .btn-green:hover {
+            box-shadow: 0 10px 22px rgba(124, 58, 237, 0.32);
+        }
+
+        .btn-danger {
+            background: rgba(255, 228, 230, 0.85);
+            color: var(--danger-color);
+            border-color: rgba(225, 29, 72, 0.25);
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #e11d48, #db2777);
+            color: #ffffff;
+            box-shadow: 0 8px 18px rgba(225, 29, 72, 0.25);
+        }
+
+        .btn-grey {
+            background: rgba(255, 255, 255, 0.84);
+            color: var(--text-dark);
+            border-color: var(--border-glass);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.06);
+        }
+
+        .btn-grey:hover {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+            background: #ffffff;
+        }
+
+        /* ITEM MONITOR LIST HALAMAN GLASS */
+        .item-list-title {
+            font-weight: 800;
+            font-size: 16.5px;
+            margin: 30px 0 14px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--text-dark);
+        }
+
+        .page-item-row {
+            background: rgba(255, 255, 255, 0.76);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 14px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-glass);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.06);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .page-item-row:hover {
+            transform: translateX(4px);
+            border-color: var(--secondary-color);
+        }
+
+        .page-item-info {
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .page-item-info strong {
+            color: var(--secondary-color);
+        }
 
         /* =================================================== */
         /* STRUCTURAL LAYOUT STRIP KARTU SOAL PRINT A4 PRESISI */
         /* =================================================== */
-        .print-container { margin-top: 30px; }
-        .kartu-soal-page { 
-            background: white; 
-            width: 210mm; 
-            min-height: 297mm; 
-            padding: 15mm 15mm 15mm 20mm; 
-            margin: 40px auto; 
-            box-sizing: border-box; 
-            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        .print-container {
+            margin-top: 30px;
+        }
+
+        .kartu-soal-page {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 15mm 15mm 15mm 20mm;
+            margin: 40px auto;
+            box-sizing: border-box;
+            box-shadow: 0 18px 40px rgba(79, 70, 229, 0.14);
+            border-radius: 8px;
             font-family: "Arial", Arial, Helvetica, sans-serif;
             color: #000;
             position: relative;
         }
-        
+
         .kop-surat { text-align: center; margin-bottom: 15px; }
         .kop-judul { font-size: 14px; font-weight: bold; text-transform: uppercase; margin-bottom: 2px; }
         .kop-sub { font-size: 12px; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; }
@@ -115,10 +398,10 @@
 
         .main-table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
         .main-table td { border: 1px solid black; padding: 6px; vertical-align: top; }
-        
+
         .level-box-container { display: flex; justify-content: space-around; font-size: 11px; text-align: center; margin-top: 5px; }
         .chk-box { border: 1px solid black; width: 14px; height: 14px; margin: 0 auto 4px auto; font-size: 11px; line-height: 14px; font-weight: bold; text-align: center; }
-        
+
         .no-soal-badge { border: 1px solid black; text-align: center; margin-top: 5px; width: 50px; }
         .no-soal-title { border-bottom: 1px solid black; font-weight: bold; font-size: 11px; padding: 2px; }
         .no-soal-num { font-weight: bold; font-size: 14px; padding: 4px; }
@@ -126,7 +409,7 @@
         .rumusan-text-area { font-size: 12px; line-height: 1.5; padding-top: 5px; min-height: 180px; }
         .rumusan-text-area img { max-width: 100%; max-height: 160px; display: block; margin: 8px 0; }
         .math-eq { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
-        
+
         .kunci-badge { border: 1px solid black; text-align: center; width: 50px; margin-top: 15px; }
         .kunci-title { border-bottom: 1px solid black; font-weight: bold; font-size: 11px; padding: 2px; }
         .kunci-letter { font-weight: bold; font-size: 16px; padding: 6px; }
@@ -137,10 +420,10 @@
 
         /* PENGATURAN TEKNIS CETAK BROWSWER */
         @media print {
-            body { background: white; margin: 0; padding: 0; }
+            body { background: white !important; margin: 0; padding: 0; }
             .no-print, .navbar, .tabs-container, .card-panel, .item-list-title, .page-item-row { display: none !important; }
             .print-container { margin: 0; }
-            .kartu-soal-page { border: none; box-shadow: none; padding: 10mm 10mm 10mm 15mm; margin: 0; page-break-after: always; width: auto; min-height: auto; }
+            .kartu-soal-page { border: none; border-radius: 0; box-shadow: none; padding: 10mm 10mm 10mm 15mm; margin: 0; page-break-after: always; width: auto; min-height: auto; }
         }
     </style>
 </head>
@@ -154,14 +437,14 @@
     </div>
 
     <div class="container no-print">
-        
+
         <div class="tabs-container">
             <button id="tabPG" class="tab-btn active" onclick="switchTab('PG')">Pilihan Ganda (PG)</button>
             <button id="tabUraian" class="tab-btn" onclick="switchTab('Uraian')">Soal Uraian</button>
         </div>
 
         <div class="card-panel">
-            <h3 style="margin-top:0; color: var(--primary-color);">1. Parameter Administrasi Kartu Soal</h3>
+            <h3 style="margin-top:0;">1. Parameter Administrasi Kartu Soal</h3>
             <div class="form-group">
                 <label>Judul Kartu Soal (Bagian Atas Kertas):</label>
                 <input type="text" id="inputJudul" value="KARTU SOAL SUMATIF AKHIR JENJANG" onchange="saveConfig()">
@@ -215,7 +498,7 @@
         </div>
 
         <div class="card-panel">
-            <h3 style="margin-top:0; color: var(--primary-color);">2. Input Data & Eksekusi Komponen AI</h3>
+            <h3 style="margin-top:0;">2. Input Data & Eksekusi Komponen AI</h3>
             <div class="step-box">
                 <strong>Panduan Langkah Baru (Bisa Pakai Gambar & Equation):</strong><br>
                 1. Silakan blok soal di Word **sekaligus dengan gambar dan equation matematikanya**, lalu Copy (Ctrl+C).<br>
@@ -598,7 +881,7 @@
             currentTab = type;
             document.getElementById('tabPG').className = (type === 'PG') ? 'tab-btn active' : 'tab-btn';
             document.getElementById('tabUraian').className = (type === 'Uraian') ? 'tab-btn active' : 'tab-btn';
-            
+
             if(type === 'Uraian') {
                 document.getElementById('labelSoalMentah').innerText = "Masukkan Soal Uraian Mentah Anda (Mendukung Gambar & Equation):";
                 document.getElementById('formGroupSkor').style.display = 'block';
@@ -642,13 +925,12 @@
         }
 
         function salinPromptKeAI() {
-            // Mengambil teks murni beserta hasil konversi equation agar diproses AI dengan jelas
             const rawSoalText = ambilTeksSoalLengkap();
             const mapel = document.getElementById('inputMapel').value;
             if(!rawSoalText.trim()) return alert('Isi teks soal mentah terlebih dahulu.');
 
-            let additionalInstruction = currentTab === 'PG' ? 
-                "Kunci Jawaban (Hanya satu huruf kapital A/B/C/D)" : 
+            let additionalInstruction = currentTab === 'PG' ?
+                "Kunci Jawaban (Hanya satu huruf kapital A/B/C/D)" :
                 "Esensi Kriteria Kunci Jawaban Singkat untuk Uraian tersebut";
 
             const promptFormat = `Anda adalah asisten ahli administrasi kurikulum merdeka untuk mata pelajaran ${mapel}. 
@@ -666,7 +948,7 @@ ${rawSoalText}`;
 
         function prosesTambahHalaman() {
             const aiData = document.getElementById('aiResponseInput').value;
-            const rawSoalHTML = document.getElementById('rawSoal').innerHTML; // Mengambil konten HTML (termasuk gambar & equation)
+            const rawSoalHTML = document.getElementById('rawSoal').innerHTML;
             const rawSoalText = ambilTeksSoalLengkap();
             const skorUraian = document.getElementById('inputSkorUraian').value;
 
@@ -687,17 +969,16 @@ ${rawSoalText}`;
                 indikator: kepingan[2].trim(),
                 levelKognitif: kepingan[3].trim(),
                 kunciOrKriteria: kepingan[4].trim(),
-                soalHTML: rawSoalHTML, // Kita simpan bentuk HTML-nya agar gambar & equation awet
+                soalHTML: rawSoalHTML,
                 skor: currentTab === 'Uraian' ? skorUraian : ''
             };
 
             lembarKerjaList.push(itemLembar);
             localStorage.setItem('lembarKerjaData', JSON.stringify(lembarKerjaList));
-            
-            // Reset input editor visual dan respon
+
             document.getElementById('rawSoal').innerHTML = '';
             document.getElementById('aiResponseInput').value = '';
-            
+
             renderSemuaHalaman();
         }
 
@@ -780,12 +1061,12 @@ ${rawSoalText}`;
         function renderSemuaHalaman() {
             const printArea = document.getElementById('printArea');
             const monitorList = document.getElementById('monitorList');
-            
+
             printArea.innerHTML = '';
             monitorList.innerHTML = '';
 
             if(lembarKerjaList.length === 0) {
-                monitorList.innerHTML = `<div style="text-align:center; padding: 20px; color: #94a3b8;">Belum ada lembar kartu soal yang dibuat.</div>`;
+                monitorList.innerHTML = `<div class="card-panel" style="text-align:center; padding: 22px; color: var(--text-muted); font-weight:600;">Belum ada lembar kartu soal yang dibuat.</div>`;
                 return;
             }
 
@@ -961,9 +1242,9 @@ ${rawSoalText}`;
 
         function eksporKeWord() {
             if(lembarKerjaList.length === 0) return alert('Tidak ada data untuk diekspor.');
-            
+
             const htmlContent = document.getElementById('printArea').innerHTML;
-            
+
             const blobContent = `
             <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
             <head>

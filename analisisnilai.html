@@ -14,21 +14,19 @@
     .info-container { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 2px solid #333; padding-bottom: 5px; }
     .info-table { width: 48%; border-collapse: collapse; }
     .info-table td { border: none; text-align: left; padding: 1px 2px; vertical-align: top; }
-    .info-table input { text-align: left; border-bottom: 1px dotted #ccc; text-transform: none; }
+    .info-table input, .info-table select { text-align: left; border-bottom: 1px dotted #ccc; text-transform: none; }
 
-    .control-panel { background: #f8f9fa; padding: 10px; border: 1px solid #dee2e6; border-radius: 6px; margin-bottom: 15px; display: flex; gap: 10px; align-items: flex-end; }
+    .control-panel { background: #f8f9fa; padding: 10px; border: 1px solid #dee2e6; border-radius: 6px; margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
     
-    /* MENYEMBUNYIKAN TOMBOL DROP DOWN / PANAH PADA INPUT ANGKA */
     input[type=number]::-webkit-inner-spin-button, 
     input[type=number]::-webkit-outer-spin-button { 
         -webkit-appearance: none; 
         margin: 0; 
     }
     input[type=number] {
-        -moz-appearance: textfield; /* Untuk Firefox */
+        -moz-appearance: textfield;
     }
 
-    /* WADAH SCROLL: Memaksa tabel input nilai mengalah dan bisa di-scroll ke kanan */
     .table-responsive-container { width: 100%; overflow-x: auto; margin-top: 5px; border: 1px solid #ccc; background: #fff; max-height: 500px; }
     
     #mainTable { width: max-content; min-width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -46,15 +44,29 @@
     .input-jawaban-wide { background: #fffde7 !important; text-align: left !important; padding: 4px 8px !important; letter-spacing: 2px; font-family: monospace; font-weight: bold; border: 1px solid #eee !important; }
     .label-kecil { font-size: 9px; color: #666; font-style: italic; }
 
+    .validation-banner { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 8px 10px; border-radius: 4px; margin-bottom: 10px; font-size: 10px; display: none; }
+    .validation-banner ul { margin: 4px 0 0 18px; padding: 0; }
+
     .analysis-section { margin-top: 20px; border-top: 2px solid #333; padding-top: 10px; width: 100%; clear: both; }
-    .analysis-grid { display: flex; justify-content: space-between; margin-bottom: 15px; gap: 15px; }
-    .analysis-box { flex: 1; border: 1px solid #ccc; padding: 8px; }
+    .analysis-grid { display: flex; justify-content: space-between; margin-bottom: 15px; gap: 15px; flex-wrap: wrap; }
+    .analysis-box { flex: 1; min-width: 240px; border: 1px solid #ccc; padding: 8px; }
     .analysis-title { font-weight: bold; background: #eee; padding: 3px 5px; margin-bottom: 5px; border-bottom: 1px solid #ccc; }
     .remedial-list { margin-top: 10px; border: 1px solid #ccc; padding: 8px; min-height: 30px; }
 
-    /* Gaya tabel analisis butir soal agar stabil di layar bawah */
+    .freq-section { margin-top: 15px; border: 1px solid #ccc; padding: 8px; }
+    #freqDistributionTable { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    #freqDistributionTable th, #freqDistributionTable td { border: 1px solid black; text-align: center; padding: 3px 6px; font-size: 10px; }
+
+    .quality-summary-grid { display: flex; gap: 10px; margin: 10px 0 15px 0; flex-wrap: wrap; }
+    .q-card { flex: 1; min-width: 140px; border: 1px solid #ccc; padding: 8px; text-align: center; border-radius: 4px; background: #fafafa; }
+    .q-card .q-val { font-size: 18px; font-weight: bold; margin-top: 3px; }
+    .q-accept { border-color: #27ae60; background: #eafaf1; color: #1e8449; }
+    .q-revise { border-color: #f39c12; background: #fef5e7; color: #b9770e; }
+    .q-reject { border-color: #e74c3c; background: #fdedec; color: #c0392b; }
+    .q-rel { border-color: #2980b9; background: #eaf2f8; color: #1f618d; }
+
     #itemAnalysisTable, #essayAnalysisTable { table-layout: auto !important; width: 100% !important; margin-top: 10px; border-collapse: collapse; }
-    #itemAnalysisTable th, #itemAnalysisTable td, #essayAnalysisTable th, #essayAnalysisTable td { border: 1px solid black; text-align: center; padding: 4px; font-size: 10px; }
+    #itemAnalysisTable th, #itemAnalysisTable td, #essayAnalysisTable th, #essayAnalysisTable td { border: 1px solid black; text-align: center; padding: 4px; font-size: 9.5px; }
 
     .signature-grid { display: flex; justify-content: space-between; margin-top: 30px; text-align: center; }
     .sig-col { flex: 0 0 280px; display: flex; flex-direction: column; align-items: center; }
@@ -68,6 +80,11 @@
     .btn-reset { background: #e74c3c; color: white; }
 
     .col-esai-bg { background-color: #e3f2fd !important; }
+    .badge-ok { color: #1e8449; font-weight: bold; }
+    .badge-warn { color: #b9770e; font-weight: bold; }
+    .badge-err { color: #c0392b; font-weight: bold; }
+    .opt-bad { color: #c0392b; font-size: 9px; font-weight: bold; }
+    .opt-good { color: #1e8449; font-size: 9px; }
 
     @media print {
         .control-panel, .btn, .no-print { display: none !important; }
@@ -76,6 +93,7 @@
         #mainTable { width: 100% !important; table-layout: auto !important; }
         @page { size: A4 landscape; margin: 0.5cm; }
         .analysis-section { page-break-inside: avoid; }
+        .freq-section { page-break-inside: avoid; }
         .page-break-analysis { page-break-before: always !important; margin-top: 30px !important; }
     }
     </style>
@@ -93,7 +111,8 @@
             <tr><td>Kelas/Semester</td><td>:</td><td><input type="text" id="infoKelas" class="nav-input" value="- / -" oninput="saveToLocal()"></td></tr>
         </table>
         <table class="info-table">
-            <tr><td>KKM</td><td>:</td><td><input type="number" id="infoKKM" class="nav-input" value="75" oninput="saveToLocal()"></td></tr>
+            <tr><td>KKM Siswa</td><td>:</td><td><input type="number" id="infoKKM" class="nav-input" value="75" min="0" max="100" oninput="saveToLocal()"></td></tr>
+            <tr><td>Batas Tuntas Butir (%)</td><td>:</td><td><input type="number" id="infoBatasButir" class="nav-input" value="75" min="0" max="100" oninput="saveToLocal()"></td></tr>
             <tr><td>Tahun Ajaran</td><td>:</td><td><input type="text" id="infoTahun" class="nav-input" value="2025-2026" oninput="saveToLocal()"></td></tr>
             <tr><td>Tanggal</td><td>:</td><td><input type="text" id="infoTanggal" class="nav-input" value="00 Bulan 1990" oninput="saveToLocal()"></td></tr>
             <tr><td>Banyak Siswa</td><td>:</td><td><input type="text" id="countSiswa" readonly value="0"></td></tr>
@@ -101,8 +120,15 @@
     </div>
 
     <div class="control-panel">
-        <div><label>Jml PG:</label><input type="number" id="inPG" value="10" style="width:35px; border-bottom: 1px solid #999;" oninput="saveToLocal()"></div>
-        <div><label>Jml Esai:</label><input type="number" id="inEsai" value="2" style="width:35px; border-bottom: 1px solid #999;" oninput="saveToLocal()"></div>
+        <div><label>Jml PG:</label><input type="number" id="inPG" value="10" min="0" style="width:38px; border-bottom: 1px solid #999;" oninput="saveToLocal()"></div>
+        <div><label>Jml Esai:</label><input type="number" id="inEsai" value="2" min="0" style="width:38px; border-bottom: 1px solid #999;" oninput="saveToLocal()"></div>
+        <div>
+            <label>Kelompok Atas-Bawah:</label>
+            <select id="metodeKelompok" onchange="saveToLocal(); calculateAll();" style="padding:3px 4px; font-size:10px; border:1px solid #ccc; border-radius:3px;">
+                <option value="27pct">27% (Atas/Bawah)</option>
+                <option value="27siswa">27 Siswa (Atas/Bawah)</option>
+            </select>
+        </div>
         <button class="btn btn-update" onclick="initTable()">Update Struktur</button>
         <button class="btn btn-calc" onclick="calculateAll()">Hitung Analisis</button>
         <button class="btn btn-print" onclick="window.print()">Cetak</button>
@@ -112,6 +138,8 @@
         <button type="button" class="btn" onclick="document.getElementById('importFileInput').click()" style="background:#8e44ad; color:white;">Impor JSON</button>
         <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="importDataJSON(event)">
     </div>
+
+    <div id="validationBanner" class="validation-banner no-print"></div>
 
     <div class="table-responsive-container">
         <table id="mainTable">
@@ -154,68 +182,123 @@
                 <div class="analysis-title">B. KETUNTASAN BUTIR SOAL</div>
                 <table style="width:100%; border:none;">
                     <tr><td style="border:none; text-align:left;">Banyak Soal</td><td style="border:none;">:</td><td style="border:none; text-align:left;" id="resJmlSoal">-</td></tr>
+                    <tr><td style="border:none; text-align:left;">Batas Tuntas Butir</td><td style="border:none;">:</td><td style="border:none; text-align:left;" id="resBatasButir">-</td></tr>
                     <tr><td style="border:none; text-align:left;">Butir Soal Tuntas</td><td style="border:none;">:</td><td style="border:none; text-align:left;" id="resButirTuntas">-</td></tr>
                     <tr><td style="border:none; text-align:left;">Butir Soal Tidak Tuntas</td><td style="border:none;">:</td><td style="border:none; text-align:left;" id="resButirGagal">-</td></tr>
                     <tr><td style="border:none; text-align:left;">Daya Serap Klasikal</td><td style="border:none;">:</td><td style="border:none; text-align:left;" id="resDayaSerap">-</td></tr>
                 </table>
             </div>
+            <div class="analysis-box">
+                <div class="analysis-title">C. RELIABILITAS &amp; VALIDITAS TES</div>
+                <table style="width:100%; border:none;">
+                    <tr><td style="border:none; text-align:left;">Reliabilitas PG (KR-20)</td><td style="border:none;">:</td><td style="border:none; text-align:left;" id="resKR20">-</td></tr>
+                    <tr><td style="border:none; text-align:left;">Reliabilitas Total (Alpha)</td><td style="border:none;">:</td><td style="border:none; text-align:left;" id="resAlpha">-</td></tr>
+                    <tr><td style="border:none; text-align:left;">Interpretasi Reliabilitas</td><td style="border:none;">:</td><td style="border:none; text-align:left;" id="resRelInterp">-</td></tr>
+                    <tr><td style="border:none; text-align:left;">Ukuran Kelompok Atas/Bawah</td><td style="border:none;">:</td><td style="border:none; text-align:left;" id="resGroupSize">-</td></tr>
+                </table>
+            </div>
         </div>
         <div class="remedial-list">
-            <div class="analysis-title">C. TINDAK LANJUT (DAFTAR SISWA REMEDIAL)</div>
+            <div class="analysis-title">D. TINDAK LANJUT (DAFTAR SISWA REMEDIAL)</div>
             <div id="remedialNames" style="line-height:1.6;">-</div>
         </div>
 
-        <div class="page-break-analysis" style="margin-top: 30px; border-top: 3px double #333; padding-top: 20px;">
-            <h3 id="displayJudulButir" style="text-align:center; text-transform:uppercase; font-size:14px; margin-bottom:15px;">ANALISIS BUTIR SOAL (PILIHAN GANDA)</h3>
-            <table id="itemAnalysisTable">
+        <div class="freq-section" id="freqDistributionSection">
+            <div class="analysis-title">DISTRIBUSI FREKUENSI NILAI</div>
+            <table id="freqDistributionTable">
                 <thead>
                     <tr class="bg-header">
-                        <th rowspan="2" width="30">No.</th>
-                        <th rowspan="2" width="40">No. Item</th>
-                        <th colspan="3">Statistika Item</th>
-                        <th colspan="3">Statistics Option</th>
-                        <th colspan="4">Tafsiran</th>
-                    </tr>
-                    <tr class="bg-header">
-                        <th width="60">Prop. Correct</th>
-                        <th width="60">Biser</th>
-                        <th width="60">Point Biser</th>
-                        <th width="30">Opt.</th>
-                        <th width="60">Prop. Endorsing</th>
-                        <th width="80">Key/ Kunci Option #</th>
-                        <th width="120">Daya Beda</th>
-                        <th width="80">Tingkat Kesukaran</th>
-                        <th width="140">Efektifitas Option</th>
-                        <th width="135">Status Soal</th>
+                        <th width="50">NO</th>
+                        <th width="160">INTERVAL NILAI</th>
+                        <th width="120">JUMLAH SISWA</th>
+                        <th width="120">PERSENTASE (%)</th>
                     </tr>
                 </thead>
-                <tbody id="itemAnalysisBody">
-                    <tr><td colspan="12" style="padding:10px; color:#999;">Belum ada data kalkulasi analisis.</td></tr>
-                </tbody>
+                <tbody id="freqDistributionBody"></tbody>
+                <tfoot id="freqDistributionFoot">
+                    <tr class="bg-footer">
+                        <td colspan="2">JUMLAH SISWA</td>
+                        <td id="freqTotalSiswa">0</td>
+                        <td id="freqTotalPersen">0.0%</td>
+                    </tr>
+                    <tr class="bg-kesimpulan">
+                        <td colspan="2">JUMLAH NILAI</td>
+                        <td colspan="2" id="freqSumNilai">0</td>
+                    </tr>
+                    <tr class="bg-kesimpulan">
+                        <td colspan="2">RATA-RATA NILAI</td>
+                        <td colspan="2" id="freqAvgNilai">0.00</td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
 
-        <!-- BAGIAN BARU: ANALISIS BUTIR SOAL ESAI -->
-        <div style="margin-top: 30px; border-top: 1px dashed #333; padding-top: 20px;">
-            <h3 id="displayJudulEsai" style="text-align:center; text-transform:uppercase; font-size:14px; margin-bottom:15px;">ANALISIS BUTIR SOAL (ESAI)</h3>
+        <div class="quality-summary-grid" id="qualitySummaryGrid">
+            <div class="q-card q-accept"><div>Diterima (PG + Esai)</div><div class="q-val" id="qCountAccept">0</div></div>
+            <div class="q-card q-revise"><div>Direvisi (PG + Esai)</div><div class="q-val" id="qCountRevise">0</div></div>
+            <div class="q-card q-reject"><div>Ditolak (PG + Esai)</div><div class="q-val" id="qCountReject">0</div></div>
+            <div class="q-card q-rel"><div>Total Butir Dianalisis</div><div class="q-val" id="qCountTotal">0</div></div>
+        </div>
+
+        <div class="page-break-analysis" style="margin-top: 25px; border-top: 3px double #333; padding-top: 15px;">
+            <h3 id="displayJudulButir" style="text-align:center; text-transform:uppercase; font-size:14px; margin-bottom:10px;">ANALISIS BUTIR SOAL (PILIHAN GANDA)</h3>
+            <div style="overflow-x:auto;">
+            <table id="itemAnalysisTable">
+                <thead>
+                    <tr class="bg-header">
+                        <th rowspan="2" width="26">No.</th>
+                        <th colspan="5">Statistika Item</th>
+                        <th colspan="5">Analisis Opsi / Pengecoh</th>
+                        <th colspan="4">Tafsiran Terpisah &amp; Rekomendasi</th>
+                    </tr>
+                    <tr class="bg-header">
+                        <th width="45">P (Kesukaran)</th>
+                        <th width="45">Biser</th>
+                        <th width="45">Point Biser</th>
+                        <th width="45">r-Item Total*</th>
+                        <th width="48">Indeks D (Klmpk)</th>
+                        <th width="26">Opt.</th>
+                        <th width="42">Prop.</th>
+                        <th width="36">Atas</th>
+                        <th width="36">Bawah</th>
+                        <th width="62">Kunci / Status</th>
+                        <th width="75">Tingkat Kesukaran</th>
+                        <th width="90">Daya Beda (Korelasi / D)</th>
+                        <th width="95">Efektivitas Pengecoh</th>
+                        <th width="145">Status &amp; Rekomendasi</th>
+                    </tr>
+                </thead>
+                <tbody id="itemAnalysisBody">
+                    <tr><td colspan="15" style="padding:10px; color:#999;">Belum ada data kalkulasi analisis.</td></tr>
+                </tbody>
+            </table>
+            </div>
+            <div class="label-kecil" style="margin-top:4px;">* r-Item Total = Korelasi skor butir dengan total skor tanpa butir tersebut (corrected item-total correlation). Merupakan bukti pendukung validitas empiris, bukan satu-satunya bukti validitas soal.</div>
+        </div>
+
+        <div style="margin-top: 25px; border-top: 1px dashed #333; padding-top: 15px;">
+            <h3 id="displayJudulEsai" style="text-align:center; text-transform:uppercase; font-size:14px; margin-bottom:10px;">ANALISIS BUTIR SOAL (ESAI)</h3>
+            <div style="overflow-x:auto;">
             <table id="essayAnalysisTable">
                 <thead>
                     <tr class="bg-header">
-                        <th width="40">No.</th>
-                        <th width="60">No. Esai</th>
-                        <th width="100">Rata-rata Skor</th>
-                        <th width="100">Skor Maks</th>
-                        <th width="100">Tingkat Kesukaran (Mean/Max)</th>
-                        <th width="120">Daya Beda (r-Hitung)</th>
-                        <th width="150">Tafsiran Kesukaran</th>
-                        <th width="150">Tafsiran Daya Beda</th>
-                        <th width="150">Status Soal</th>
+                        <th width="32">No.</th>
+                        <th width="50">No. Esai</th>
+                        <th width="68">Rata-rata</th>
+                        <th width="58">Skor Maks</th>
+                        <th width="68">Indeks P (Mean/Max)</th>
+                        <th width="68">r-Hitung (Total)</th>
+                        <th width="68">r-Item Total*</th>
+                        <th width="95">Tafsiran Kesukaran</th>
+                        <th width="105">Tafsiran Daya Beda</th>
+                        <th width="155">Status &amp; Rekomendasi</th>
                     </tr>
                 </thead>
                 <tbody id="essayAnalysisBody">
-                    <tr><td colspan="9" style="padding:10px; color:#999;">Belum ada data kalkulasi analisis esai.</td></tr>
+                    <tr><td colspan="10" style="padding:10px; color:#999;">Belum ada data kalkulasi analisis esai.</td></tr>
                 </tbody>
             </table>
+            </div>
         </div>
 
         <div class="no-print" style="margin-top: 12px; display: flex; align-items: center; gap: 8px;">
@@ -250,7 +333,69 @@
 </div>
 
 <script>
-    let nPG, nEsai;
+    let nPG = 10, nEsai = 2;
+
+    const FREQ_INTERVALS = [
+        { label: "95,5 - 100", minInt: 96, maxInt: 100 },
+        { label: "90,5 - 95",  minInt: 91, maxInt: 95 },
+        { label: "85,5 - 90",  minInt: 86, maxInt: 90 },
+        { label: "80,5 - 85",  minInt: 81, maxInt: 85 },
+        { label: "75,5 - 80",  minInt: 76, maxInt: 80 },
+        { label: "70,5 - 75",  minInt: 71, maxInt: 75 },
+        { label: "65,5 - 70",  minInt: 66, maxInt: 70 },
+        { label: "60,5 - 65",  minInt: 61, maxInt: 65 },
+        { label: "55,5 - 60",  minInt: 56, maxInt: 60 },
+        { label: "50,5 - 55",  minInt: 51, maxInt: 55 },
+        { label: "45,5 - 50",  minInt: 46, maxInt: 50 },
+        { label: "40,5 - 45",  minInt: 41, maxInt: 45 },
+        { label: "35,5 - 40",  minInt: 36, maxInt: 40 },
+        { label: "30,5 - 35",  minInt: 31, maxInt: 35 },
+        { label: "25,5 - 30",  minInt: 26, maxInt: 30 },
+        { label: "20,5 - 25",  minInt: 21, maxInt: 25 },
+        { label: "15,5 - 20",  minInt: 16, maxInt: 20 },
+        { label: "10,5 - 15",  minInt: 11, maxInt: 15 },
+        { label: "0 - 10",     minInt: 0,  maxInt: 10 }
+    ];
+
+    function mapScoreToIntervalIndex(scoreVal) {
+        const rounded = Math.round(Number(scoreVal) || 0);
+        for (let i = 0; i < FREQ_INTERVALS.length; i++) {
+            if (rounded >= FREQ_INTERVALS[i].minInt && rounded <= FREQ_INTERVALS[i].maxInt) {
+                return i;
+            }
+        }
+        return rounded > 100 ? 0 : FREQ_INTERVALS.length - 1;
+    }
+
+    function updateFrequencyDistribution(finalScoresList, nSiswa, totalNilaiAsli) {
+        const tbody = document.getElementById('freqDistributionBody');
+        if (!tbody) return;
+
+        const counts = new Array(FREQ_INTERVALS.length).fill(0);
+        finalScoresList.forEach(val => {
+            const idx = mapScoreToIntervalIndex(val);
+            counts[idx]++;
+        });
+
+        let html = '';
+        FREQ_INTERVALS.forEach((interval, idx) => {
+            const freq = counts[idx];
+            const pct = nSiswa > 0 ? ((freq / nSiswa) * 100).toFixed(1) + "%" : "0.0%";
+            html += `<tr>
+                <td>${idx + 1}</td>
+                <td>${interval.label}</td>
+                <td>${freq}</td>
+                <td>${pct}</td>
+            </tr>`;
+        });
+        tbody.innerHTML = html;
+
+        const avgNilai = nSiswa > 0 ? (totalNilaiAsli / nSiswa).toFixed(2) : "0.00";
+        document.getElementById('freqTotalSiswa').innerText = nSiswa;
+        document.getElementById('freqTotalPersen').innerText = nSiswa > 0 ? "100.0%" : "0.0%";
+        document.getElementById('freqSumNilai').innerText = totalNilaiAsli;
+        document.getElementById('freqAvgNilai').innerText = avgNilai;
+    }
 
     function clearZero(el) {
         if (el.value == "0") el.value = "";
@@ -275,10 +420,13 @@
     }
 
     function initTable() {
-        nPG = parseInt(document.getElementById('inPG').value) || 0;
-        nEsai = parseInt(document.getElementById('inEsai').value) || 0;
+        nPG = Math.max(0, parseInt(document.getElementById('inPG').value) || 0);
+        nEsai = Math.max(0, parseInt(document.getElementById('inEsai').value) || 0);
+        document.getElementById('inPG').value = nPG;
+        document.getElementById('inEsai').value = nEsai;
 
-        let h1Html = `<th rowspan="2" width="30">No</th><th rowspan="2" width="250">Nama Siswa / Jawaban PG</th><th rowspan="2" width="80">Ket</th><th colspan="${nPG}">Hasil Skor PG</th>`;
+        let h1Html = `<th rowspan="2" width="30">No</th><th rowspan="2" width="250">Nama Siswa / Jawaban PG</th><th rowspan="2" width="80">Ket</th>`;
+        if (nPG > 0) h1Html += `<th colspan="${nPG}">Hasil Skor PG</th>`;
         if (nEsai > 0) h1Html += `<th colspan="${nEsai}" class="col-esai-bg">Esai</th>`;
         h1Html += `<th rowspan="2" width="50">Jml</th><th rowspan="2" width="50">NILAI</th><th colspan="2" width="60">Tuntas</th>`;
         document.getElementById('h1').innerHTML = h1Html;
@@ -289,12 +437,12 @@
         h2 += `<th>Ya</th><th>Tdk</th>`;
         document.getElementById('h2').innerHTML = h2;
 
-        let rk = `<td colspan="2">Kunci Jawaban PG (Deret)</td><td><span id="kunciCounter" class="label-kecil no-print">0/${nPG}</span> ➔</td><td colspan="${nPG + nEsai}"><input type="text" id="kunciPG" class="input-jawaban-wide nav-input" placeholder="ABCD..." oninput="updateAnsCounter(this, 'kunciCounter', ${nPG}); saveToLocal();"></td><td colspan="4"></td>`;
+        let rk = `<td colspan="2">Kunci Jawaban PG (Deret)</td><td><span id="kunciCounter" class="label-kecil no-print">0/${nPG}</span> ➔</td><td colspan="${Math.max(1, nPG + nEsai)}"><input type="text" id="kunciPG" class="input-jawaban-wide nav-input" placeholder="ABCD..." oninput="updateAnsCounter(this, 'kunciCounter', ${nPG}); saveToLocal();"></td><td colspan="4"></td>`;
         document.getElementById('rowKunci').innerHTML = rk;
 
         let rm = `<td colspan="3">Skor Maks Tiap Soal</td>`;
-        for(let i=0; i<nPG; i++) rm += `<td><input type="number" class="m-pg nav-input" value="1" oninput="saveToLocal()" onfocus="clearZero(this)"></td>`;
-        for(let i=0; i<nEsai; i++) rm += `<td class="col-esai-bg"><input type="number" class="m-esai nav-input" value="5" oninput="saveToLocal()" onfocus="clearZero(this)"></td>`;
+        for(let i=0; i<nPG; i++) rm += `<td><input type="number" min="0" class="m-pg nav-input" value="1" oninput="saveToLocal()" onfocus="clearZero(this)"></td>`;
+        for(let i=0; i<nEsai; i++) rm += `<td class="col-esai-bg"><input type="number" min="0" class="m-esai nav-input" value="5" oninput="saveToLocal()" onfocus="clearZero(this)"></td>`;
         rm += `<td id="totalMaksDisplay">-</td><td>100</td><td>-</td><td>-</td>`;
         document.getElementById('rowMaks').innerHTML = rm;
 
@@ -313,13 +461,13 @@
             <td><input type="text" class="input-nama nav-input" placeholder="Nama Siswa" oninput="saveToLocal()" onpaste="handlePaste(event, this)"></td>
             <td style="color:#999; font-size:8px">Skor ⮕</td>` + 
             Array(nPG).fill(0).map(() => `<td class="r-pg-score">0</td>`).join('') +
-            Array(nEsai).fill(0).map(() => `<td class="col-esai-bg"><input type="number" class="v-esai nav-input" value="0" oninput="saveToLocal()" onfocus="clearZero(this)" onpaste="handlePasteEsaiRow(event, this)"></td>`).join('') +
+            Array(nEsai).fill(0).map(() => `<td class="col-esai-bg"><input type="number" min="0" class="v-esai nav-input" value="0" oninput="saveToLocal()" onfocus="clearZero(this)" onpaste="handlePasteEsaiRow(event, this)"></td>`).join('') +
             `<td rowspan="2" class="r-sum">-</td><td rowspan="2" class="r-val">-</td><td rowspan="2" class="r-ya">-</td><td rowspan="2" class="r-tdk">-</td>`;
 
         const tr2 = body.insertRow(-1);
         tr2.className = "row-detail";
         tr2.innerHTML = `<td colspan="2" style="text-align:right"><span class="label-kecil">Jawaban PG (<span class="ans-counter no-print">0/${nPG}</span>):</span></td>
-            <td colspan="${nPG + nEsai}"><input type="text" class="v-ans-string input-jawaban-wide nav-input" placeholder="---" oninput="updateAnsCounter(this, null, ${nPG}); saveToLocal();" onpaste="handlePasteAns(event, this)"></td>`;
+            <td colspan="${Math.max(1, nPG + nEsai)}"><input type="text" class="v-ans-string input-jawaban-wide nav-input" placeholder="---" oninput="updateAnsCounter(this, null, ${nPG}); saveToLocal();" onpaste="handlePasteAns(event, this)"></td>`;
         
         document.getElementById('countSiswa').value = sIdx;
     }
@@ -347,7 +495,6 @@
         const clipboard = (e.clipboardData || window.clipboardData).getData('Text') || "";
         if (!clipboard) return;
 
-        // Pecah per baris, lalu buang hanya satu baris kosong paling akhir akibat newline dari Excel/Sheets
         let lines = clipboard.split(/\r?\n/);
         if (lines.length > 1 && lines[lines.length - 1] === "") {
             lines.pop();
@@ -367,7 +514,6 @@
                 let targetDetailRow = body.rows[(targetStudentIdx * 2) + 1];
                 let targetInput = targetDetailRow?.querySelector('.v-ans-string');
                 if (targetInput) {
-                    // Jika baris di sheet kosong, biarkan kosong agar posisi siswa di bawahnya tidak bergeser
                     const cleaned = val.trim().toUpperCase().replace(/\s/g, '');
                     targetInput.value = cleaned;
                     updateAnsCounter(targetInput, null, nPG);
@@ -388,7 +534,6 @@
         const clipboard = (e.clipboardData || window.clipboardData).getData('Text') || "";
         if (!clipboard) return;
 
-        // Pecah per baris, lalu buang hanya satu baris kosong paling akhir akibat newline dari Excel/Sheets
         let lines = clipboard.split(/\r?\n/);
         if (lines.length > 1 && lines[lines.length - 1] === "") {
             lines.pop();
@@ -418,11 +563,7 @@
             if (!targetTr1) return;
 
             const targetEsaiInputs = Array.from(targetTr1.querySelectorAll('.v-esai'));
-            // Pisahkan berdasarkan Tab (atau spasi jika bukan format Tab) tanpa menghapus sel kosong di tengah/akhir
-            const rawCells = line.includes('\t')
-                ? line.split('\t')
-                : line.split(/\s+/);
-
+            const rawCells = line.includes('\t') ? line.split('\t') : line.split(/\s+/);
             const maxFill = targetEsaiInputs.length - startCol;
             const values = rawCells.slice(0, maxFill);
 
@@ -432,7 +573,6 @@
 
                 const trimmed = rawVal.trim();
                 if (trimmed === "") {
-                    // Sel kosong di sheet tetap dikosongkan agar posisi baris/kolom tepat
                     targetInput.value = "";
                     return;
                 }
@@ -460,7 +600,6 @@
             tr2.remove();
         }
 
-        // Rapikan nomor urut siswa
         const remainingMains = body.querySelectorAll('tr:not(.row-detail)');
         remainingMains.forEach((row, i) => {
             const firstCell = row.cells[0];
@@ -471,6 +610,39 @@
         document.getElementById('countSiswa').value = remainingMains.length;
         saveToLocal();
         calculateAll();
+    }
+
+    function pearsonCorr(xs, ys) {
+        const n = xs.length;
+        if (n < 2 || ys.length !== n) return 0;
+        const avgX = xs.reduce((a, b) => a + b, 0) / n;
+        const avgY = ys.reduce((a, b) => a + b, 0) / n;
+        let num = 0, denX = 0, denY = 0;
+        for (let i = 0; i < n; i++) {
+            const dx = xs[i] - avgX;
+            const dy = ys[i] - avgY;
+            num += dx * dy;
+            denX += dx * dx;
+            denY += dy * dy;
+        }
+        const den = Math.sqrt(denX * denY);
+        return den > 0 ? (num / den) : 0;
+    }
+
+    function calcVariancePop(arr) {
+        const n = arr.length;
+        if (n === 0) return 0;
+        const mean = arr.reduce((a, b) => a + b, 0) / n;
+        return arr.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / n;
+    }
+
+    function interpretReliability(r) {
+        if (r === null || isNaN(r)) return "-";
+        if (r >= 0.80) return "Sangat Tinggi";
+        if (r >= 0.60) return "Tinggi";
+        if (r >= 0.40) return "Cukup";
+        if (r >= 0.20) return "Rendah";
+        return "Sangat Rendah";
     }
 
     function normalQuantile(p) {
@@ -513,9 +685,13 @@
 
     function calculateAll() {
         const kkm = parseFloat(document.getElementById('infoKKM').value) || 75;
+        const batasButir = parseFloat(document.getElementById('infoBatasButir').value);
+        const batasButirVal = isNaN(batasButir) ? 75 : batasButir;
+        const metodeKlmpk = document.getElementById('metodeKelompok')?.value || '27pct';
+
         const kunci = (document.getElementById('kunciPG').value || "").toUpperCase().replace(/\s/g, '');
-        const mPG = Array.from(document.querySelectorAll('.m-pg')).map(i => parseFloat(i.value) || 0);
-        const mEsai = Array.from(document.querySelectorAll('.m-esai')).map(i => parseFloat(i.value) || 0);
+        const mPG = Array.from(document.querySelectorAll('.m-pg')).map(i => Math.max(0, parseFloat(i.value) || 0));
+        const mEsai = Array.from(document.querySelectorAll('.m-esai')).map(i => Math.max(0, parseFloat(i.value) || 0));
         const allMaks = [...mPG, ...mEsai];
         const totalMaks = allMaks.reduce((a, b) => a + b, 0);
         
@@ -526,7 +702,26 @@
         let nSiswa = body.rows.length / 2;
 
         let totalScores = [];
+        let finalScoresList = [];
+        let pgScoresMatrix = Array.from({ length: nPG }, () => []);
+        let pgBinaryMatrix = Array.from({ length: nPG }, () => []);
         let essayScoresMatrix = Array.from({ length: nEsai }, () => []);
+        let studentData = [];
+        let validationIssues = [];
+
+        // Validasi kunci PG
+        const validOptionsAll = ['A', 'B', 'C', 'D', 'E'];
+        if (nPG > 0) {
+            if (kunci.length === 0) {
+                validationIssues.push("Kunci jawaban PG masih kosong.");
+            } else if (kunci.length !== nPG) {
+                validationIssues.push(`Panjang kunci PG (${kunci.length}) tidak sama dengan jumlah soal PG (${nPG}).`);
+            }
+            const invalidKunciChars = Array.from(new Set(kunci.split('').filter(ch => !validOptionsAll.includes(ch))));
+            if (invalidKunciChars.length > 0) {
+                validationIssues.push(`Terdapat karakter tidak valid pada kunci PG: ${invalidKunciChars.join(', ')}.`);
+            }
+        }
 
         for (let i = 0; i < body.rows.length; i += 2) {
             const r1 = body.rows[i];
@@ -535,16 +730,31 @@
             const nama = r1.querySelector('.input-nama').value || "Siswa " + sIdx;
             const ans = (r2.querySelector('.v-ans-string').value || "").toUpperCase().replace(/\s/g, '');
             
+            if (nPG > 0) {
+                if (ans.length === 0) {
+                    validationIssues.push(`${nama}: jawaban PG kosong.`);
+                } else if (ans.length !== nPG) {
+                    validationIssues.push(`${nama}: panjang jawaban PG (${ans.length}) ≠ ${nPG}.`);
+                }
+                const invalidChars = Array.from(new Set(ans.split('').filter(ch => !validOptionsAll.includes(ch))));
+                if (invalidChars.length > 0) {
+                    validationIssues.push(`${nama}: karakter tidak valid (${invalidChars.join(', ')}).`);
+                }
+            }
+
             let sRowPG = [];
             r1.querySelectorAll('.r-pg-score').forEach((td, j) => {
-                let skor = (ans[j] === kunci[j] && kunci[j]) ? mPG[j] : 0;
+                let isCorrect = (ans[j] === kunci[j] && kunci[j]) ? 1 : 0;
+                let skor = isCorrect ? mPG[j] : 0;
                 td.innerText = skor;
                 sRowPG.push(skor);
+                pgScoresMatrix[j].push(skor);
+                pgBinaryMatrix[j].push(isCorrect);
                 colSums[j] += skor;
             });
 
             let sRowEsai = Array.from(r1.querySelectorAll('.v-esai')).map((inp, j) => {
-                let v = parseFloat(inp.value) || 0;
+                let v = Math.max(0, parseFloat(inp.value) || 0);
                 colSums[nPG + j] += v;
                 essayScoresMatrix[j].push(v);
                 return v;
@@ -552,7 +762,10 @@
 
             let rowSum = [...sRowPG, ...sRowEsai].reduce((a, b) => a + b, 0);
             totalScores.push(rowSum);
+            studentData.push({ idx: i/2, nama, ans, total: rowSum });
+
             let rowVal = totalMaks > 0 ? Math.round((rowSum / totalMaks) * 100) : 0;
+            finalScoresList.push(rowVal);
             totalNilaiSiswa += rowVal;
 
             r1.querySelector('.r-sum').innerText = rowSum;
@@ -564,11 +777,27 @@
             if(rowVal < kkm) { remedialNames.push(`${sIdx}. ${nama}`); } else { tuntasSiswa++; }
         }
 
+        // Perbarui tabel Distribusi Frekuensi Nilai
+        updateFrequencyDistribution(finalScoresList, nSiswa, totalNilaiSiswa);
+
+        // Tampilkan Banner Validasi
+        const vBanner = document.getElementById('validationBanner');
+        if (validationIssues.length > 0) {
+            const shown = validationIssues.slice(0, 8);
+            const more = validationIssues.length > 8 ? `<li>...dan ${validationIssues.length - 8} peringatan lainnya.</li>` : '';
+            vBanner.innerHTML = `<strong>⚠ Validasi Jawaban (${validationIssues.length} temuan):</strong><ul>${shown.map(msg => `<li>${msg}</li>`).join('')}${more}</ul>`;
+            vBanner.style.display = 'block';
+        } else {
+            vBanner.style.display = 'none';
+            vBanner.innerHTML = '';
+        }
+
         document.getElementById('resSiswaIkut').innerText = nSiswa;
         document.getElementById('resSiswaTuntas').innerText = tuntasSiswa;
         document.getElementById('resSiswaGagal').innerText = nSiswa - tuntasSiswa;
         document.getElementById('resPersenTuntas').innerText = nSiswa > 0 ? (tuntasSiswa/nSiswa*100).toFixed(1) + "%" : "0%";
         document.getElementById('resJmlSoal').innerText = allMaks.length;
+        document.getElementById('resBatasButir').innerText = batasButirVal + "%";
         document.getElementById('resDayaSerap').innerText = nSiswa > 0 ? (totalNilaiSiswa/nSiswa).toFixed(1) + "%" : "0%";
         document.getElementById('remedialNames').innerText = remedialNames.length ? remedialNames.join(', ') : "Semua Tuntas.";
         if (nSiswa === 0) {
@@ -576,23 +805,67 @@
             document.getElementById('resButirGagal').innerText = "-";
         }
 
-        renderFooter(colSums, allMaks, nSiswa, totalNilaiSiswa);
+        renderFooter(colSums, allMaks, nSiswa, totalNilaiSiswa, batasButirVal);
+
+        // Kelompok Atas & Bawah (27% atau 27 Siswa)
+        const sortedStudents = [...studentData].sort((a, b) => b.total - a.total);
+        let groupSize = 0;
+        if (nSiswa >= 2) {
+            if (metodeKlmpk === '27siswa') {
+                groupSize = Math.min(27, Math.floor(nSiswa / 2));
+            } else {
+                groupSize = Math.max(1, Math.round(nSiswa * 0.27));
+                if (groupSize * 2 > nSiswa) groupSize = Math.floor(nSiswa / 2);
+            }
+        }
+        const upperGroup = sortedStudents.slice(0, groupSize);
+        const lowerGroup = sortedStudents.slice(nSiswa - groupSize);
+        document.getElementById('resGroupSize').innerText = groupSize > 0
+            ? `${groupSize} atas / ${groupSize} bawah (${metodeKlmpk === '27siswa' ? '27 siswa' : '27%'})`
+            : "-";
+
+        // Reliabilitas Tes: KR-20 (PG dikotomi) & Cronbach's Alpha (total)
+        let kr20Val = null;
+        if (nPG >= 2 && nSiswa >= 2) {
+            const pgTotals = studentData.map((_, s) => pgBinaryMatrix.reduce((acc, col) => acc + col[s], 0));
+            const varPG = calcVariancePop(pgTotals);
+            const sumPQ = pgBinaryMatrix.reduce((acc, col) => {
+                const p = col.reduce((a, b) => a + b, 0) / nSiswa;
+                return acc + (p * (1 - p));
+            }, 0);
+            if (varPG > 0) {
+                kr20Val = (nPG / (nPG - 1)) * ((varPG - sumPQ) / varPG);
+            }
+        }
+
+        let alphaVal = null;
+        const totalItemsAll = nPG + nEsai;
+        if (totalItemsAll >= 2 && nSiswa >= 2) {
+            const varTotalAll = calcVariancePop(totalScores);
+            let sumItemVar = 0;
+            pgScoresMatrix.forEach(col => sumItemVar += calcVariancePop(col));
+            essayScoresMatrix.forEach(col => sumItemVar += calcVariancePop(col));
+            if (varTotalAll > 0) {
+                alphaVal = (totalItemsAll / (totalItemsAll - 1)) * (1 - (sumItemVar / varTotalAll));
+            }
+        }
+
+        document.getElementById('resKR20').innerText = kr20Val !== null ? kr20Val.toFixed(3) : "-";
+        document.getElementById('resAlpha').innerText = alphaVal !== null ? alphaVal.toFixed(3) : "-";
+        document.getElementById('resRelInterp').innerText = alphaVal !== null
+            ? interpretReliability(alphaVal)
+            : (kr20Val !== null ? interpretReliability(kr20Val) : "-");
+
+        let countAccept = 0, countRevise = 0, countReject = 0;
 
         // --- KALKULASI ANALISIS PILIHAN GANDA ---
         const analysisBody = document.getElementById('itemAnalysisBody');
         analysisBody.innerHTML = ''; 
 
         if (nSiswa > 0 && nPG > 0) {
-            let studentData = []; 
-            for (let i = 0; i < body.rows.length; i += 2) {
-                const r2 = body.rows[i+1];
-                const ansString = (r2.querySelector('.v-ans-string').value || "").toUpperCase().replace(/\s/g, '');
-                studentData.push({ ans: ansString, total: totalScores[i/2] });
-            }
-
             const Mt = totalScores.reduce((a, b) => a + b, 0) / nSiswa;
-            const varianceT = totalScores.reduce((a, b) => a + Math.pow(b - Mt, 2), 0) / nSiswa;
-            const SDt = Math.sqrt(varianceT) || 1;
+            const varianceT = calcVariancePop(totalScores);
+            const SDt = varianceT > 0 ? Math.sqrt(varianceT) : 0;
 
             const hasOptionE = kunci.includes('E') || studentData.some(s => s.ans.includes('E'));
             const options = hasOptionE ? ['A', 'B', 'C', 'D', 'E'] : ['A', 'B', 'C', 'D'];
@@ -600,81 +873,138 @@
 
             for (let j = 0; j < nPG; j++) {
                 const kunciButir = kunci[j] || '';
-                let optCounts = {};
-                options.forEach(o => optCounts[o] = 0);
-                let totalSkorSiswaBenar = 0;
-                let jumlahSiswaBenar = 0;
+                let optCounts = {}, upperCounts = {}, lowerCounts = {};
+                options.forEach(o => { optCounts[o] = 0; upperCounts[o] = 0; lowerCounts[o] = 0; });
 
+                let totalSkorSiswaBenar = 0, jumlahSiswaBenar = 0;
                 studentData.forEach(student => {
                     let pilihan = student.ans[j] || '';
-                    if (options.includes(pilihan)) {
-                        optCounts[pilihan]++;
-                    }
+                    if (options.includes(pilihan)) optCounts[pilihan]++;
                     if (pilihan === kunciButir && kunciButir !== '') {
                         jumlahSiswaBenar++;
                         totalSkorSiswaBenar += student.total;
                     }
                 });
 
-                const p = jumlahSiswaBenar / nSiswa; 
+                upperGroup.forEach(s => {
+                    const p = s.ans[j] || '';
+                    if (options.includes(p)) upperCounts[p]++;
+                });
+                lowerGroup.forEach(s => {
+                    const p = s.ans[j] || '';
+                    if (options.includes(p)) lowerCounts[p]++;
+                });
+
+                const p = jumlahSiswaBenar / nSiswa;
                 const q = 1 - p;
-                const Mp = jumlahSiswaBenar > 0 ? (totalSkorSiswaBenar / jumlahSiswaBenar) : 0; 
+                const Mp = jumlahSiswaBenar > 0 ? (totalSkorSiswaBenar / jumlahSiswaBenar) : 0;
 
                 let rpbi = 0;
-                if (p > 0 && q > 0) {
+                if (p > 0 && q > 0 && SDt > 0) {
                     rpbi = ((Mp - Mt) / SDt) * Math.sqrt(p / q);
                 }
-                
                 let rbis = calcBiserFromPointBiser(rpbi, p, q);
 
+                // Korelasi item-total terkoreksi (corrected item-total correlation)
+                const itemScores = pgScoresMatrix[j];
+                const totalWithoutItem = totalScores.map((tot, idx) => tot - itemScores[idx]);
+                const rItemTotal = pearsonCorr(itemScores, totalWithoutItem);
+
+                // Indeks Daya Pembeda Kelompok Atas-Bawah (D)
+                let indexD = 0;
+                if (groupSize > 0 && kunciButir) {
+                    const pa = (upperCounts[kunciButir] || 0) / groupSize;
+                    const pb = (lowerCounts[kunciButir] || 0) / groupSize;
+                    indexD = pa - pb;
+                }
+
+                // Tafsiran terpisah: Kesukaran, Daya Beda, Pengecoh
                 let tafsiranKesukaran = "Sedang";
                 if (p < 0.30) tafsiranKesukaran = "Sulit";
-                if (p > 0.70) tafsiranKesukaran = "Mudah";
+                else if (p > 0.70) tafsiranKesukaran = "Mudah";
 
-                let tafsiranDayaBeda = "Dapat Membedakan";
-                if (rpbi < 0.20) tafsiranDayaBeda = "Tidak dapat membedakan";
+                let tafsiranDayaBedaKorelasi = rpbi >= 0.30 ? "Baik" : (rpbi >= 0.20 ? "Cukup" : "Kurang");
+                let tafsiranDayaBedaD = indexD >= 0.40 ? "Sangat Baik" : (indexD >= 0.30 ? "Baik" : (indexD >= 0.20 ? "Cukup" : "Jelek"));
 
-                let opsiKurangEfektif = false;
+                let zeroDistractors = [];
+                let lowDistractors = [];
                 options.forEach(opt => {
                     if (opt !== kunciButir) {
-                        const propEndorsing = optCounts[opt] / nSiswa;
-                        if (propEndorsing > 0 && propEndorsing < 0.05) opsiKurangEfektif = true; 
+                        const propOpt = optCounts[opt] / nSiswa;
+                        if (optCounts[opt] === 0) zeroDistractors.push(opt);
+                        else if (propOpt < 0.05) lowDistractors.push(opt);
                     }
                 });
-                let tafsiranOpsi = opsiKurangEfektif ? "Ada Option lain yang bekerja lebih baik." : "Baik";
 
-                let statusSoal = "Dapat diterima";
-                let statusColor = "black";
-                if (rpbi < 0.20 || p < 0.15) {
-                    statusSoal = "Ditolak/ Jangan Digunakan";
-                    statusColor = "red";
-                } else if (opsiKurangEfektif || rpbi < 0.30) {
-                    statusSoal = "Direvisi";
-                    statusColor = "orange";
+                let tafsiranOpsi = "Semua berfungsi baik";
+                if (zeroDistractors.length > 0 && lowDistractors.length > 0) {
+                    tafsiranOpsi = `Tidak dipilih: ${zeroDistractors.join(',')}; Lemah (<5%): ${lowDistractors.join(',')}`;
+                } else if (zeroDistractors.length > 0) {
+                    tafsiranOpsi = `Tidak berfungsi (0%): ${zeroDistractors.join(',')}`;
+                } else if (lowDistractors.length > 0) {
+                    tafsiranOpsi = `Kurang efektif (<5%): ${lowDistractors.join(',')}`;
                 }
+
+                // Penentuan status akhir + alasan rekomendasi
+                let reasons = [];
+                if (rpbi < 0.20) reasons.push("rpbi rendah");
+                if (groupSize > 0 && indexD < 0.20) reasons.push("D kelompok rendah");
+                if (p < 0.15) reasons.push("terlalu sulit");
+                else if (p > 0.90) reasons.push("terlalu mudah");
+                if (zeroDistractors.length > 0) reasons.push(`pengecoh ${zeroDistractors.join(',')} 0%`);
+                else if (lowDistractors.length > 0) reasons.push(`pengecoh ${lowDistractors.join(',')} <5%`);
+
+                let statusSoal = "Diterima";
+                let statusColor = "#1e8449";
+                if (rpbi < 0.20 || (groupSize > 0 && indexD < 0.10) || p < 0.15) {
+                    statusSoal = "Ditolak";
+                    statusColor = "#c0392b";
+                    countReject++;
+                } else if (reasons.length > 0 || rpbi < 0.30) {
+                    statusSoal = "Direvisi";
+                    statusColor = "#b9770e";
+                    countRevise++;
+                } else {
+                    countAccept++;
+                }
+                const recText = reasons.length > 0 ? reasons.join("; ") : "Pertahankan soal.";
 
                 options.forEach((opt, optIdx) => {
                     const tr = document.createElement('tr');
                     const propEndorsing = optCounts[opt] / nSiswa;
-                    const isKey = (opt === kunciButir) ? '#' : '';
+                    const isKey = (opt === kunciButir);
+                    let optStatusHtml = '';
+                    if (isKey) {
+                        optStatusHtml = `<strong># Kunci</strong>`;
+                    } else if (optCounts[opt] === 0) {
+                        optStatusHtml = `<span class="opt-bad">0% (Tidak dipilih)</span>`;
+                    } else if (propEndorsing < 0.05) {
+                        optStatusHtml = `<span class="opt-bad">&lt;5% (Lemah)</span>`;
+                    } else {
+                        optStatusHtml = `<span class="opt-good">Berfungsi</span>`;
+                    }
 
                     let rowHtml = '';
                     if (optIdx === 0) {
-                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${j + 1}</td><td rowspan="${rowSpanCount}" style="vertical-align: middle;">${j + 1}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${j + 1}</td>`;
                         rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${p.toFixed(3)}</td>`;
                         rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${rbis.toFixed(3)}</td>`;
                         rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${rpbi.toFixed(3)}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${rItemTotal.toFixed(3)}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${groupSize > 0 ? indexD.toFixed(3) : '-'}</td>`;
                     }
 
                     rowHtml += `<td>${opt}</td>`;
                     rowHtml += `<td>${propEndorsing.toFixed(3)}</td>`;
-                    rowHtml += `<td class="bg-kunci" style="font-weight:bold">${isKey}</td>`;
+                    rowHtml += `<td>${upperCounts[opt]}</td>`;
+                    rowHtml += `<td>${lowerCounts[opt]}</td>`;
+                    rowHtml += `<td class="${isKey ? 'bg-kunci' : ''}">${optStatusHtml}</td>`;
 
                     if (optIdx === 0) {
-                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle; text-align: left; padding-left: 5px;">${tafsiranDayaBeda}</td>`;
                         rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle;">${tafsiranKesukaran}</td>`;
-                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle; text-align: left; padding-left: 5px;">${tafsiranOpsi}</td>`;
-                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle; color:${statusColor}; font-weight:bold;">${statusSoal}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle; text-align:left; padding-left:4px;">Korelasi: ${tafsiranDayaBedaKorelasi}<br>D: ${groupSize > 0 ? tafsiranDayaBedaD : '-'}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle; text-align:left; padding-left:4px;">${tafsiranOpsi}</td>`;
+                        rowHtml += `<td rowspan="${rowSpanCount}" style="vertical-align: middle; text-align:left; padding-left:4px;"><span style="color:${statusColor}; font-weight:bold;">${statusSoal}</span><br><span style="font-size:8.5px; color:#444;">${recText}</span></td>`;
                     }
 
                     tr.innerHTML = rowHtml;
@@ -682,53 +1012,47 @@
                 });
             }
         } else {
-            analysisBody.innerHTML = '<tr><td colspan="12" style="padding:10px; color:#999;">Masukan data siswa dan soal untuk memulai perhitungan.</td></tr>';
+            analysisBody.innerHTML = '<tr><td colspan="15" style="padding:10px; color:#999;">Masukan data siswa dan soal untuk memulai perhitungan.</td></tr>';
         }
 
-        // --- KODE BARU: KALKULASI ANALISIS BUTIR SOAL ESAI ---
+        // --- KALKULASI ANALISIS BUTIR SOAL ESAI ---
         const essayAnalysisBody = document.getElementById('essayAnalysisBody');
         essayAnalysisBody.innerHTML = '';
 
         if (nSiswa > 1 && nEsai > 0) {
-            const sumX = totalScores.reduce((a, b) => a + b, 0);
-            const avgX = sumX / nSiswa;
-            const varX = totalScores.reduce((a, b) => a + Math.pow(b - avgX, 2), 0);
-
             for (let j = 0; j < nEsai; j++) {
-                const scoresY = essayScoresMatrix[j]; 
+                const scoresY = essayScoresMatrix[j];
                 const maxScore = mEsai[j] || 1;
-                const sumY = scoresY.reduce((a, b) => a + b, 0);
-                const avgY = sumY / nSiswa;
-
+                const avgY = scoresY.reduce((a, b) => a + b, 0) / nSiswa;
                 const ik = maxScore > 0 ? (avgY / maxScore) : 0;
+
                 let tafsiranKesukaranEsai = "Sedang";
                 if (ik < 0.30) tafsiranKesukaranEsai = "Sulit";
-                if (ik > 0.70) tafsiranKesukaranEsai = "Mudah";
+                else if (ik > 0.70) tafsiranKesukaranEsai = "Mudah";
 
-                let rHitung = 0;
-                if (varX > 0) {
-                    let num = 0, denY = 0;
-                    for (let s = 0; s < nSiswa; s++) {
-                        num += (totalScores[s] - avgX) * (scoresY[s] - avgY);
-                        denY += Math.pow(scoresY[s] - avgY, 2);
-                    }
-                    if (denY > 0) {
-                        rHitung = num / Math.sqrt(varX * denY);
-                    }
-                }
+                const rHitung = pearsonCorr(totalScores, scoresY);
+                const totalWithoutItem = totalScores.map((tot, idx) => tot - scoresY[idx]);
+                const rItemTotal = pearsonCorr(scoresY, totalWithoutItem);
 
                 let tafsiranDayaBedaEsai = "Dapat Membedakan (Baik)";
-                let statusSoalEsai = "Dapat diterima";
-                let statusColorEsai = "black";
+                let statusSoalEsai = "Diterima";
+                let statusColorEsai = "#1e8449";
+                let alasanEsai = "Pertahankan soal.";
 
                 if (rHitung < 0.20) {
                     tafsiranDayaBedaEsai = "Tidak dapat membedakan";
-                    statusSoalEsai = "Ditolak / Diganti";
-                    statusColorEsai = "red";
-                } else if (rHitung >= 0.20 && rHitung < 0.30) {
+                    statusSoalEsai = "Ditolak";
+                    statusColorEsai = "#c0392b";
+                    alasanEsai = "Korelasi daya beda < 0.20; ganti/susun ulang rubrik.";
+                    countReject++;
+                } else if (rHitung < 0.30) {
                     tafsiranDayaBedaEsai = "Kurang Baik";
                     statusSoalEsai = "Direvisi";
-                    statusColorEsai = "orange";
+                    statusColorEsai = "#b9770e";
+                    alasanEsai = "Korelasi 0.20-0.29; perjelas pertanyaan/rubrik skor.";
+                    countRevise++;
+                } else {
+                    countAccept++;
                 }
 
                 const tr = document.createElement('tr');
@@ -739,18 +1063,24 @@
                     <td>${maxScore}</td>
                     <td>${ik.toFixed(3)}</td>
                     <td>${rHitung.toFixed(3)}</td>
+                    <td>${rItemTotal.toFixed(3)}</td>
                     <td>${tafsiranKesukaranEsai}</td>
                     <td>${tafsiranDayaBedaEsai}</td>
-                    <td style="color:${statusColorEsai}; font-weight:bold;">${statusSoalEsai}</td>
+                    <td style="text-align:left; padding-left:4px;"><span style="color:${statusColorEsai}; font-weight:bold;">${statusSoalEsai}</span><br><span style="font-size:8.5px; color:#444;">${alasanEsai}</span></td>
                 `;
                 essayAnalysisBody.appendChild(tr);
             }
         } else {
-            essayAnalysisBody.innerHTML = '<tr><td colspan="9" style="padding:10px; color:#999;">Masukan data minimal 2 siswa dan item esai untuk kalkulasi korelasi daya beda.</td></tr>';
+            essayAnalysisBody.innerHTML = '<tr><td colspan="10" style="padding:10px; color:#999;">Masukan data minimal 2 siswa dan item esai untuk kalkulasi korelasi daya beda.</td></tr>';
         }
+
+        document.getElementById('qCountAccept').innerText = countAccept;
+        document.getElementById('qCountRevise').innerText = countRevise;
+        document.getElementById('qCountReject').innerText = countReject;
+        document.getElementById('qCountTotal').innerText = countAccept + countRevise + countReject;
     }
 
-    function renderFooter(sums, maks, n, totalNilai) {
+    function renderFooter(sums, maks, n, totalNilai, batasButirVal = 75) {
         const ids = ['fSum', 'fAvg', 'fIdeal', 'fPercent', 'fStatus'];
         const labels = ['Jumlah Skor', 'Rata-rata', 'Skor Ideal', '% Capaian', 'Ketuntasan'];
         let countTuntasButir = 0;
@@ -759,14 +1089,14 @@
             let html = `<td colspan="3">${labels[idx]}</td>`;
             sums.forEach((sum, i) => {
                 let val = "-";
-                if(n > 0) {
+                if(n > 0 && maks[i] > 0) {
                     if(idx === 0) val = sum;
                     if(idx === 1) val = (sum / n).toFixed(1);
                     if(idx === 2) val = n * maks[i];
                     if(idx === 3) val = Math.round(sum / (n * maks[i]) * 100) + "%";
                     if(idx === 4) {
                         let pct = (sum / (n * maks[i]) * 100);
-                        if(pct >= 75) { val = "Ya"; countTuntasButir++; } else { val = "Td"; }
+                        if(pct >= batasButirVal) { val = "Ya"; countTuntasButir++; } else { val = "Td"; }
                     }
                 }
                 html += `<td class="${i >= nPG ? 'col-esai-bg' : ''}">${val}</td>`;
@@ -774,10 +1104,10 @@
             document.getElementById(id).innerHTML = html + `<td colspan="4"></td>`;
         });
 
-        if(n > 0) {
+        if(n > 0 && sums.length > 0) {
             let avgDS = Math.round(totalNilai / n);
-            document.getElementById('fTotalDayaSerap').innerHTML = `<td colspan="3">TOTAL DAYA SERAP</td><td colspan="${sums.length}">${avgDS}%</td><td colspan="4">KESIMPULAN: ${avgDS >= 75 ? 'BAIK' : 'CUKUP'}</td>`;
-            document.getElementById('fKesimpulanButir').innerHTML = `<td colspan="3">KETUNTASAN BUTIR</td><td colspan="${sums.length}">${countTuntasButir} dari ${sums.length} Tuntas</td><td colspan="4">EFEKTIVITAS: ${Math.round(countTuntasButir/sums.length*100)}%</td>`;
+            document.getElementById('fTotalDayaSerap').innerHTML = `<td colspan="3">TOTAL DAYA SERAP</td><td colspan="${sums.length}">${avgDS}%</td><td colspan="4">KESIMPULAN: ${avgDS >= batasButirVal ? 'BAIK' : 'CUKUP'}</td>`;
+            document.getElementById('fKesimpulanButir').innerHTML = `<td colspan="3">KETUNTASAN BUTIR</td><td colspan="${sums.length}">${countTuntasButir} dari ${sums.length} Tuntas (≥${batasButirVal}%)</td><td colspan="4">EFEKTIVITAS: ${Math.round(countTuntasButir/sums.length*100)}%</td>`;
             document.getElementById('resButirTuntas').innerText = countTuntasButir;
             document.getElementById('resButirGagal').innerText = sums.length - countTuntasButir;
         }
@@ -792,6 +1122,8 @@
                 materi: document.getElementById('infoMateri').value,
                 kelas: document.getElementById('infoKelas').value,
                 kkm: document.getElementById('infoKKM').value,
+                batasButir: document.getElementById('infoBatasButir').value,
+                metodeKelompok: document.getElementById('metodeKelompok').value,
                 tahun: document.getElementById('infoTahun').value,
                 tanggal: document.getElementById('infoTanggal').value,
                 tanggalBawah: document.getElementById('infoTanggalBawah').value,
@@ -816,21 +1148,31 @@
     function loadFromLocal() {
         const saved = localStorage.getItem('sumatif_final_storage');
         if (!saved) { initTable(); return; }
-        const data = JSON.parse(saved);
+        let data;
+        try {
+            data = JSON.parse(saved);
+        } catch (err) {
+            console.warn("Data localStorage rusak, inisialisasi ulang.", err);
+            initTable();
+            return;
+        }
+        if (!data || !data.info) { initTable(); return; }
         
         if (data.info.judul) document.getElementById('judulujian').innerText = data.info.judul;
-        document.getElementById('infoSekolah').value = data.info.sekolah;
-        document.getElementById('infoMapel').value = data.info.mapel;
-        document.getElementById('infoMateri').value = data.info.materi;
-        document.getElementById('infoKelas').value = data.info.kelas;
-        document.getElementById('infoKKM').value = data.info.kkm;
-        document.getElementById('infoTahun').value = data.info.tahun;
-        document.getElementById('infoTanggal').value = data.info.tanggal;
+        document.getElementById('infoSekolah').value = data.info.sekolah || "";
+        document.getElementById('infoMapel').value = data.info.mapel || "-";
+        document.getElementById('infoMateri').value = data.info.materi || "-";
+        document.getElementById('infoKelas').value = data.info.kelas || "- / -";
+        document.getElementById('infoKKM').value = data.info.kkm || "75";
+        document.getElementById('infoBatasButir').value = data.info.batasButir ?? "75";
+        document.getElementById('metodeKelompok').value = data.info.metodeKelompok || "27pct";
+        document.getElementById('infoTahun').value = data.info.tahun || "2025-2026";
+        document.getElementById('infoTanggal').value = data.info.tanggal || "";
         if(data.info.tanggalBawah) document.getElementById('infoTanggalBawah').value = data.info.tanggalBawah;
-        document.getElementById('inPG').value = data.info.nPG;
-        document.getElementById('inEsai').value = data.info.nEsai;
-        document.getElementById('namaGuru').value = data.info.namaGuru;
-        document.getElementById('nipGuru').value = data.info.nipGuru;
+        document.getElementById('inPG').value = data.info.nPG ?? "10";
+        document.getElementById('inEsai').value = data.info.nEsai ?? "2";
+        document.getElementById('namaGuru').value = data.info.namaGuru || "";
+        document.getElementById('nipGuru').value = data.info.nipGuru || "";
 
         initTable();
 
@@ -838,24 +1180,33 @@
         const kunciEl = document.getElementById('kunciPG');
         kunciEl.value = data.info.kunci || "";
         updateAnsCounter(kunciEl, 'kunciCounter', nPG);
+
         const mPG = document.querySelectorAll('.m-pg');
-        data.maksPG.forEach((v, i) => { if(mPG[i]) mPG[i].value = v; });
+        if (Array.isArray(data.maksPG)) {
+            data.maksPG.forEach((v, i) => { if(mPG[i]) mPG[i].value = v; });
+        }
         const mEsai = document.querySelectorAll('.m-esai');
-        data.maksEsai.forEach((v, i) => { if(mEsai[i]) mEsai[i].value = v; });
+        if (Array.isArray(data.maksEsai)) {
+            data.maksEsai.forEach((v, i) => { if(mEsai[i]) mEsai[i].value = v; });
+        }
 
         document.getElementById('studentBody').innerHTML = '';
-        data.students.forEach((s, idx) => {
-            addStudentRow();
-            const rows = document.getElementById('studentBody').rows;
-            const rMain = rows[idx * 2];
-            const rDetail = rows[(idx * 2) + 1];
-            rMain.querySelector('.input-nama').value = s.nama;
-            const ansEl = rDetail.querySelector('.v-ans-string');
-            ansEl.value = s.ans || "";
-            updateAnsCounter(ansEl, null, nPG);
-            const esaiInputs = rMain.querySelectorAll('.v-esai');
-            s.esai.forEach((ev, ei) => { if(esaiInputs[ei]) esaiInputs[ei].value = ev; });
-        });
+        if (Array.isArray(data.students)) {
+            data.students.forEach((s, idx) => {
+                addStudentRow();
+                const rows = document.getElementById('studentBody').rows;
+                const rMain = rows[idx * 2];
+                const rDetail = rows[(idx * 2) + 1];
+                rMain.querySelector('.input-nama').value = s.nama || "";
+                const ansEl = rDetail.querySelector('.v-ans-string');
+                ansEl.value = s.ans || "";
+                updateAnsCounter(ansEl, null, nPG);
+                const esaiInputs = rMain.querySelectorAll('.v-esai');
+                if (Array.isArray(s.esai)) {
+                    s.esai.forEach((ev, ei) => { if(esaiInputs[ei]) esaiInputs[ei].value = ev; });
+                }
+            });
+        }
         syncJudul();
         calculateAll();
     }
@@ -915,112 +1266,66 @@
             alert("Library Excel belum termuat. Pastikan koneksi internet aktif lalu muat ulang halaman.");
             return;
         }
-
-        // Pastikan seluruh kalkulasi terbaru sudah dijalankan sebelum ekspor
         calculateAll();
-
         const wb = XLSX.utils.book_new();
-        const totalColsMain = 3 + nPG + nEsai + 4; // No, Nama, Ket, PG..., Esai..., Jml, NILAI, Ya, Tdk
+        const totalColsMain = 3 + nPG + nEsai + 4;
 
-        // Helper membaca teks bersih dari sel HTML (termasuk input di dalamnya)
         function getCellCleanText(cell) {
             if (!cell) return "";
             const clone = cell.cloneNode(true);
-            // Buang elemen tombol/counter yang memiliki class no-print (seperti tombol hapus × atau indikator 0/10)
             clone.querySelectorAll('.no-print').forEach(el => el.remove());
             const inp = clone.querySelector('input');
             if (inp) return inp.value.trim();
             return clone.innerText.replace(/\s+/g, ' ').trim();
         }
 
-        // Helper mengonversi elemen <table> HTML menjadi matriks 2D + daftar merges tanpa terpotong
         function extractHtmlTable(tableEl) {
             const grid = [];
             const merges = [];
             const rows = Array.from(tableEl.rows);
-
             rows.forEach((tr, rIdx) => {
                 if (!grid[rIdx]) grid[rIdx] = [];
                 let cIdx = 0;
-
                 Array.from(tr.cells).forEach(cell => {
-                    while (grid[rIdx][cIdx] !== undefined) {
-                        cIdx++;
-                    }
+                    while (grid[rIdx][cIdx] !== undefined) cIdx++;
                     const rs = cell.rowSpan || 1;
                     const cs = cell.colSpan || 1;
                     let rawText = getCellCleanText(cell);
-
-                    // Ubah ke tipe Number jika murni angka (kecuali nomor urut/string panjang)
                     let val = rawText;
-                    if (rawText !== "" && /^-?\d+(\.\d+)?$/.test(rawText) && rawText.length <= 10) {
-                        val = Number(rawText);
-                    }
-
+                    if (rawText !== "" && /^-?\d+(\.\d+)?$/.test(rawText) && rawText.length <= 10) val = Number(rawText);
                     for (let r = 0; r < rs; r++) {
                         if (!grid[rIdx + r]) grid[rIdx + r] = [];
-                        for (let c = 0; c < cs; c++) {
-                            grid[rIdx + r][cIdx + c] = (r === 0 && c === 0) ? val : "";
-                        }
+                        for (let c = 0; c < cs; c++) grid[rIdx + r][cIdx + c] = (r === 0 && c === 0) ? val : "";
                     }
-
-                    if (rs > 1 || cs > 1) {
-                        merges.push({
-                            s: { r: rIdx, c: cIdx },
-                            e: { r: rIdx + rs - 1, c: cIdx + cs - 1 }
-                        });
-                    }
+                    if (rs > 1 || cs > 1) merges.push({ s: { r: rIdx, c: cIdx }, e: { r: rIdx + rs - 1, c: cIdx + cs - 1 } });
                     cIdx += cs;
                 });
             });
-
             return { grid, merges };
         }
 
-        // Helper auto-fit lebar kolom dan tinggi baris agar tidak ada teks/angka terpotong (###)
         function applyAutoFitAndPrint(ws, aoa, merges, landscape = true) {
             const colWidths = [];
             const mergedHorizontalCells = new Set();
             (merges || []).forEach(m => {
                 if (m.e.c > m.s.c) {
-                    for (let r = m.s.r; r <= m.e.r; r++) {
-                        for (let c = m.s.c; c <= m.e.c; c++) {
-                            mergedHorizontalCells.add(`${r}:${c}`);
-                        }
-                    }
+                    for (let r = m.s.r; r <= m.e.r; r++)
+                        for (let c = m.s.c; c <= m.e.c; c++) mergedHorizontalCells.add(`${r}:${c}`);
                 }
             });
-
             aoa.forEach((row, rIdx) => {
                 (row || []).forEach((val, cIdx) => {
                     if (mergedHorizontalCells.has(`${rIdx}:${cIdx}`)) return;
                     const str = val === null || val === undefined ? "" : String(val);
-                    const lines = str.split('\n');
-                    const maxLineLen = Math.max(...lines.map(l => l.length), 0);
+                    const maxLineLen = Math.max(...str.split('\n').map(l => l.length), 0);
                     colWidths[cIdx] = Math.max(colWidths[cIdx] || 5, maxLineLen + 3);
                 });
             });
-
-            ws['!cols'] = colWidths.map((w, idx) => ({
-                wch: Math.min(Math.max(w, idx === 1 ? 26 : 6), 45)
-            }));
-
-            ws['!rows'] = aoa.map(row => {
-                const maxLines = Math.max(...(row || []).map(v => String(v || "").split('\n').length), 1);
-                return { hpt: Math.max(19, maxLines * 15) };
-            });
-
-            ws['!pageSetup'] = {
-                orientation: landscape ? 'landscape' : 'portrait',
-                paperSize: 9, // A4
-                fitToWidth: 1,
-                fitToHeight: 0
-            };
+            ws['!cols'] = colWidths.map((w, idx) => ({ wch: Math.min(Math.max(w, idx === 1 ? 26 : 6), 45) }));
+            ws['!rows'] = aoa.map(row => ({ hpt: Math.max(19, Math.max(...(row || []).map(v => String(v || "").split('\n').length), 1) * 15) }));
+            ws['!pageSetup'] = { orientation: landscape ? 'landscape' : 'portrait', paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
         }
 
-        // ==========================================
-        // SHEET 1: REKAP NILAI & KETUNTASAN (UTUH)
-        // ==========================================
         const judul = document.getElementById('judulujian')?.innerText.trim() || "ANALISIS NILAI";
         const sekolah = document.getElementById('infoSekolah')?.value || "";
         const mapel = document.getElementById('infoMapel')?.value || "-";
@@ -1031,96 +1336,43 @@
         const tanggal = document.getElementById('infoTanggal')?.value || "-";
         const jmlSiswa = document.getElementById('countSiswa')?.value || "0";
 
-        const sheet1Data = [];
-        const sheet1Merges = [];
-
-        // Baris Judul
-        sheet1Data.push([judul]);
-        sheet1Merges.push({ s: { r: 0, c: 0 }, e: { r: 0, c: Math.max(totalColsMain - 1, 8) } });
-        sheet1Data.push([]);
-
-        // Blok Identitas (Kiri & Kanan seperti halaman cetak)
+        const sheet1Data = [[judul], []];
         const rightLabelCol = Math.max(4, Math.floor(totalColsMain / 2));
-        const infoRows = [
+        const maxCol = Math.max(totalColsMain - 1, rightLabelCol + 2, 8);
+        const sheet1Merges = [{ s: { r: 0, c: 0 }, e: { r: 0, c: maxCol } }];
+
+        [
             ["Satuan Pendidikan", ": " + sekolah, "KKM", ": " + kkm],
             ["Mata Pelajaran", ": " + mapel, "Tahun Ajaran", ": " + tahun],
             ["Materi Pokok", ": " + materi, "Tanggal", ": " + tanggal],
             ["Kelas/Semester", ": " + kelas, "Banyak Siswa", ": " + jmlSiswa]
-        ];
-        infoRows.forEach(ir => {
-            const row = new Array(Math.max(totalColsMain, rightLabelCol + 3)).fill("");
-            row[0] = ir[0];
-            row[1] = ir[1];
-            row[rightLabelCol] = ir[2];
-            row[rightLabelCol + 1] = ir[3];
+        ].forEach(ir => {
+            const row = new Array(maxCol + 1).fill("");
+            row[0] = ir[0]; row[1] = ir[1]; row[rightLabelCol] = ir[2]; row[rightLabelCol + 1] = ir[3];
             sheet1Data.push(row);
         });
         sheet1Data.push([]);
 
-        // Tabel Utama Nilai Siswa + Footer
         const mainStartRow = sheet1Data.length;
         const mainExtracted = extractHtmlTable(document.getElementById('mainTable'));
         mainExtracted.grid.forEach(r => sheet1Data.push(r));
-        mainExtracted.merges.forEach(m => {
-            sheet1Merges.push({
-                s: { r: m.s.r + mainStartRow, c: m.s.c },
-                e: { r: m.e.r + mainStartRow, c: m.e.c }
-            });
-        });
-
+        mainExtracted.merges.forEach(m => sheet1Merges.push({ s: { r: m.s.r + mainStartRow, c: m.s.c }, e: { r: m.e.r + mainStartRow, c: m.e.c } }));
         sheet1Data.push([]);
 
-        // Sub-judul Hasil Analisis Nilai
         const subTitleRow = sheet1Data.length;
         sheet1Data.push(["HASIL " + judul]);
-        sheet1Merges.push({ s: { r: subTitleRow, c: 0 }, e: { r: subTitleRow, c: Math.max(totalColsMain - 1, 8) } });
+        sheet1Merges.push({ s: { r: subTitleRow, c: 0 }, e: { r: subTitleRow, c: maxCol } });
         sheet1Data.push([]);
 
-        // Bagian A (Ketuntasan Belajar) & Bagian B (Ketuntasan Butir Soal) berdampingan
-        const summaryData = [
+        [
             ["A. KETUNTASAN BELAJAR", "", "B. KETUNTASAN BUTIR SOAL", ""],
             ["Siswa Ikut Ulangan", ": " + (document.getElementById('resSiswaIkut')?.innerText || "-"), "Banyak Soal", ": " + (document.getElementById('resJmlSoal')?.innerText || "-")],
             ["Siswa Tuntas Belajar", ": " + (document.getElementById('resSiswaTuntas')?.innerText || "-"), "Butir Soal Tuntas", ": " + (document.getElementById('resButirTuntas')?.innerText || "-")],
             ["Siswa Tidak Tuntas", ": " + (document.getElementById('resSiswaGagal')?.innerText || "-"), "Butir Soal Tidak Tuntas", ": " + (document.getElementById('resButirGagal')?.innerText || "-")],
             ["Persentase Ketuntasan", ": " + (document.getElementById('resPersenTuntas')?.innerText || "-"), "Daya Serap Klasikal", ": " + (document.getElementById('resDayaSerap')?.innerText || "-")]
-        ];
-        summaryData.forEach(sr => {
-            const row = new Array(Math.max(totalColsMain, rightLabelCol + 3)).fill("");
-            row[0] = sr[0];
-            row[1] = sr[1];
-            row[rightLabelCol] = sr[2];
-            row[rightLabelCol + 1] = sr[3];
-            sheet1Data.push(row);
-        });
-
-        sheet1Data.push([]);
-
-        // Bagian C (Tindak Lanjut / Daftar Siswa Remedial)
-        sheet1Data.push(["C. TINDAK LANJUT (DAFTAR SISWA REMEDIAL)"]);
-        const remTextRow = sheet1Data.length;
-        sheet1Data.push([document.getElementById('remedialNames')?.innerText || "-"]);
-        sheet1Merges.push({ s: { r: remTextRow, c: 0 }, e: { r: remTextRow, c: Math.max(totalColsMain - 1, 8) } });
-
-        sheet1Data.push([]);
-        sheet1Data.push([]);
-
-        // Blok Tanda Tangan Kepala Sekolah & Guru Mata Pelajaran
-        const tglBawah = document.getElementById('infoTanggalBawah')?.value || tanggal;
-        const namaGuru = document.getElementById('namaGuru')?.value || "-";
-        const nipGuru = document.getElementById('nipGuru')?.value || "-";
-        const sigRows = [
-            ["Mengetahui,", "", "Cikarang Utara, " + tglBawah, ""],
-            ["Kepala Sekolah", "", "Guru Mata Pelajaran", ""],
-            ["", "", "", ""],
-            ["", "", "", ""],
-            ["", "", "", ""],
-            ["Hasanah Aisah, M.Pd", "", namaGuru, ""],
-            ["NIP. 196902031998022005", "", "NIP. " + nipGuru, ""]
-        ];
-        sigRows.forEach(sgr => {
-            const row = new Array(Math.max(totalColsMain, rightLabelCol + 3)).fill("");
-            row[1] = sgr[0];
-            row[rightLabelCol + 1] = sgr[2];
+        ].forEach(sr => {
+            const row = new Array(maxCol + 1).fill("");
+            row[0] = sr[0]; row[1] = sr[1]; row[rightLabelCol] = sr[2]; row[rightLabelCol + 1] = sr[3];
             sheet1Data.push(row);
         });
 
@@ -1129,61 +1381,44 @@
         applyAutoFitAndPrint(ws1, sheet1Data, sheet1Merges, true);
         XLSX.utils.book_append_sheet(wb, ws1, "1_Rekap_Nilai");
 
-        // ==========================================
-        // SHEET 2: ANALISIS BUTIR SOAL (PILIHAN GANDA)
-        // ==========================================
         const pgExtracted = extractHtmlTable(document.getElementById('itemAnalysisTable'));
-        const sheet2Data = [
-            [document.getElementById('displayJudulButir')?.innerText || "ANALISIS BUTIR SOAL (PILIHAN GANDA)"],
-            []
-        ];
-        const sheet2Merges = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 11 } }];
+        const sheet2Data = [[document.getElementById('displayJudulButir')?.innerText || "ANALISIS BUTIR SOAL (PILIHAN GANDA)"], []];
+        const sheet2Merges = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 14 } }];
         pgExtracted.grid.forEach(r => sheet2Data.push(r));
-        pgExtracted.merges.forEach(m => {
-            sheet2Merges.push({
-                s: { r: m.s.r + 2, c: m.s.c },
-                e: { r: m.e.r + 2, c: m.e.c }
-            });
-        });
-
+        pgExtracted.merges.forEach(m => sheet2Merges.push({ s: { r: m.s.r + 2, c: m.s.c }, e: { r: m.e.r + 2, c: m.e.c } }));
         const ws2 = XLSX.utils.aoa_to_sheet(sheet2Data);
         ws2['!merges'] = sheet2Merges;
         applyAutoFitAndPrint(ws2, sheet2Data, sheet2Merges, true);
         XLSX.utils.book_append_sheet(wb, ws2, "2_Analisis_Butir_PG");
 
-        // ==========================================
-        // SHEET 3: ANALISIS BUTIR SOAL (ESAI)
-        // ==========================================
         const esaiExtracted = extractHtmlTable(document.getElementById('essayAnalysisTable'));
-        const sheet3Data = [
-            [document.getElementById('displayJudulEsai')?.innerText || "ANALISIS BUTIR SOAL (ESAI)"],
-            []
-        ];
-        const sheet3Merges = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 8 } }];
+        const sheet3Data = [[document.getElementById('displayJudulEsai')?.innerText || "ANALISIS BUTIR SOAL (ESAI)"], []];
+        const sheet3Merges = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 9 } }];
         esaiExtracted.grid.forEach(r => sheet3Data.push(r));
-        esaiExtracted.merges.forEach(m => {
-            sheet3Merges.push({
-                s: { r: m.s.r + 2, c: m.s.c },
-                e: { r: m.e.r + 2, c: m.e.c }
-            });
-        });
-
+        esaiExtracted.merges.forEach(m => sheet3Merges.push({ s: { r: m.s.r + 2, c: m.s.c }, e: { r: m.e.r + 2, c: m.e.c } }));
         const ws3 = XLSX.utils.aoa_to_sheet(sheet3Data);
         ws3['!merges'] = sheet3Merges;
         applyAutoFitAndPrint(ws3, sheet3Data, sheet3Merges, true);
         XLSX.utils.book_append_sheet(wb, ws3, "3_Analisis_Butir_Esai");
 
-        // Simpan dan unduh file .xlsx
+        const freqExtracted = extractHtmlTable(document.getElementById('freqDistributionTable'));
+        const sheet4Data = [[judul + " - DISTRIBUSI FREKUENSI NILAI"], []];
+        const sheet4Merges = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 3 } }];
+        freqExtracted.grid.forEach(r => sheet4Data.push(r));
+        freqExtracted.merges.forEach(m => sheet4Merges.push({ s: { r: m.s.r + 2, c: m.s.c }, e: { r: m.e.r + 2, c: m.e.c } }));
+        const ws4 = XLSX.utils.aoa_to_sheet(sheet4Data);
+        ws4['!merges'] = sheet4Merges;
+        applyAutoFitAndPrint(ws4, sheet4Data, sheet4Merges, false);
+        XLSX.utils.book_append_sheet(wb, ws4, "4_Distribusi_Frekuensi");
+
         const safeMapel = mapel.replace(/[^a-zA-Z0-9_-]+/g, '_') || 'Mapel';
         const safeKelas = kelas.replace(/[^a-zA-Z0-9_-]+/g, '_') || 'Kelas';
         XLSX.writeFile(wb, `Analisis_Hasil_Sumatif_${safeMapel}_${safeKelas}.xlsx`);
     }
 
     function importDataJSON(event) {
-        
         const file = event.target.files?.[0];
         if (!file) return;
-
         const reader = new FileReader();
         reader.onload = function(e) {
             try {
@@ -1213,6 +1448,11 @@
         const gagal = document.getElementById('resSiswaGagal')?.innerText || "0";
         const persen = document.getElementById('resPersenTuntas')?.innerText || "0%";
         const dayaSerap = document.getElementById('resDayaSerap')?.innerText || "0%";
+        const kr20 = document.getElementById('resKR20')?.innerText || "-";
+        const alpha = document.getElementById('resAlpha')?.innerText || "-";
+        const qAcc = document.getElementById('qCountAccept')?.innerText || "0";
+        const qRev = document.getElementById('qCountRevise')?.innerText || "0";
+        const qRej = document.getElementById('qCountReject')?.innerText || "0";
         const remedial = document.getElementById('remedialNames')?.innerText || "-";
 
         const text = [
@@ -1220,6 +1460,8 @@
             `Mapel: ${mapel} | Kelas: ${kelas} | KKM: ${kkm}`,
             `Siswa Ikut: ${ikut} | Tuntas: ${tuntas} | Belum Tuntas: ${gagal}`,
             `Ketuntasan: ${persen} | Daya Serap: ${dayaSerap}`,
+            `Reliabilitas: KR-20=${kr20} | Alpha=${alpha}`,
+            `Kualitas Soal: Diterima=${qAcc} | Direvisi=${qRev} | Ditolak=${qRej}`,
             `Remedial: ${remedial}`
         ].join('\n');
 
@@ -1259,7 +1501,6 @@
     function navigateTable(e) {
         const active = document.activeElement;
         if (!active || active.tagName !== 'INPUT' || !active.classList.contains('nav-input')) return;
-
         const keys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter"];
         if (!keys.includes(e.key)) return;
 
@@ -1268,53 +1509,36 @@
         if (currentIndex === -1) return;
 
         let target = null;
-
         if (e.key === "ArrowRight") {
-            if (active.type === 'number' || active.selectionEnd === active.value.length) {
-                target = allInputs[currentIndex + 1] || null;
-            }
+            if (active.type === 'number' || active.selectionEnd === active.value.length) target = allInputs[currentIndex + 1] || null;
         } else if (e.key === "ArrowLeft") {
-            if (active.type === 'number' || active.selectionStart === 0) {
-                target = allInputs[currentIndex - 1] || null;
-            }
+            if (active.type === 'number' || active.selectionStart === 0) target = allInputs[currentIndex - 1] || null;
         } else if (e.key === "ArrowDown" || e.key === "Enter" || e.key === "ArrowUp") {
             e.preventDefault();
             const isDown = (e.key === "ArrowDown" || e.key === "Enter");
             const curRect = active.getBoundingClientRect();
             const curCenterX = curRect.left + curRect.width / 2;
             const curCenterY = curRect.top + curRect.height / 2;
-
             let bestScore = Infinity;
 
             allInputs.forEach((cand) => {
                 if (cand === active) return;
                 const rect = cand.getBoundingClientRect();
                 if (rect.width === 0 || rect.height === 0) return;
-
                 const centerX = rect.left + rect.width / 2;
                 const centerY = rect.top + rect.height / 2;
                 const dy = centerY - curCenterY;
-
-                // Pastikan arah perpindahan sesuai (ke bawah atau ke atas)
                 if (isDown && dy <= 4) return;
                 if (!isDown && dy >= -4) return;
-
                 const dx = Math.abs(centerX - curCenterX);
-                // Prioritaskan keselarasan kolom (dx kecil) lalu jarak baris terdekat (abs(dy))
                 const score = dx * 3 + Math.abs(dy);
-
-                if (score < bestScore) {
-                    bestScore = score;
-                    target = cand;
-                }
+                if (score < bestScore) { bestScore = score; target = cand; }
             });
         }
 
         if (target) {
             target.focus();
-            if (typeof target.select === 'function' && target.type !== 'number') {
-                target.select();
-            }
+            if (typeof target.select === 'function' && target.type !== 'number') target.select();
         }
     }
 
