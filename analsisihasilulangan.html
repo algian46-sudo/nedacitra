@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Laporan Analisis Hasil Ulangan, Remedial & Pengayaan</title>
+  <style>
+    :root{
+      --bg1:#f3e8ff;--bg2:#e0e7ff;--bg3:#e0f2fe;
+      --glass:rgba(255,255,255,.72);--glass-strong:rgba(255,255,255,.88);
+      --border:rgba(139,92,246,.22);--text:#1e1b4b;--muted:#5b5f7a;
+      --violet:#6d28d9;--indigo:#4338ca;--sky:#0284c7;--pink:#db2777;
+      --ok:#059669;--warn:#d97706;--bad:#dc2626;
+      font-family:"Segoe UI",Arial,sans-serif;color:var(--text);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;padding:20px;min-height:100vh;
+      background:
+        radial-gradient(circle at 12% 15%,rgba(167,139,250,.45),transparent 36%),
+        radial-gradient(circle at 88% 12%,rgba(56,189,248,.35),transparent 34%),
+        radial-gradient(circle at 82% 85%,rgba(244,114,182,.28),transparent 36%),
+        linear-gradient(135deg,var(--bg1),var(--bg2) 52%,var(--bg3));
+      background-attachment:fixed;
+    }
+    .wrap{max-width:1240px;margin:auto}
+    .hero{
+      background:linear-gradient(120deg,rgba(109,40,217,.92),rgba(67,56,202,.90) 55%,rgba(2,132,199,.88));
+      color:#fff;padding:26px 28px;border-radius:20px;
+      box-shadow:0 16px 40px rgba(76,29,149,.22);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px);
+    }
+    .hero h1{margin:0;font-size:25px;letter-spacing:.3px}
+    .hero p{margin:8px 0 0;opacity:.92;font-size:14px}
+    .panel{
+      background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      border:1px solid var(--border);border-radius:18px;padding:18px 20px;margin-top:16px;
+      box-shadow:0 10px 30px rgba(67,56,202,.08);
+    }
+    h2{font-size:17px;margin:0 0 12px;color:#312e81}
+    h3{font-size:14px;margin:14px 0 8px;color:#4338ca}
+    .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .tab-btn{
+      border:1px solid var(--border);background:var(--glass);color:var(--text);
+      padding:10px 14px;border-radius:12px;font-weight:600;font-size:13px;cursor:pointer;transition:.2s ease;
+    }
+    .tab-btn:hover{background:#fff;transform:translateY(-1px)}
+    .tab-btn.active{background:linear-gradient(120deg,var(--violet),var(--indigo));border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(109,40,217,.28)}
+    .tab-pane{display:none}.tab-pane.active{display:block;animation:fadeIn .2s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#3730a3}
+    .field input,.field select,.field textarea{
+      width:100%;padding:9px 11px;border:1px solid rgba(109,40,217,.25);border-radius:10px;
+      background:rgba(255,255,255,.92);color:var(--text);font-family:inherit;font-size:13px;
+    }
+    .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+    button,.upload{
+      border:0;background:linear-gradient(120deg,var(--violet),var(--indigo));color:#fff;
+      padding:10px 15px;border-radius:10px;font-weight:700;cursor:pointer;display:inline-flex;
+      align-items:center;gap:6px;font-size:13px;transition:.18s ease;box-shadow:0 6px 16px rgba(109,40,217,.22);
+    }
+    button:hover,.upload:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    button.secondary{background:linear-gradient(120deg,#475569,#334155);box-shadow:none}
+    button.green{background:linear-gradient(120deg,#059669,#0d9488)}
+    button.sky{background:linear-gradient(120deg,#0284c7,#4f46e5)}
+    button.pink{background:linear-gradient(120deg,#db2777,#7c3aed)}
+    .actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+    .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{padding:15px;background:var(--glass-strong);border:1px solid rgba(139,92,246,.18);border-radius:14px}
+    .stat small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+    .stat strong{font-size:24px;color:var(--violet);display:block;margin-top:5px}
+    .muted{color:var(--muted);font-size:12px;line-height:1.6}
+    .alert{padding:12px 14px;background:rgba(255,251,235,.92);border-left:4px solid #f59e0b;border-radius:10px;margin-top:12px;font-size:13px}
+    .alert.ok{background:rgba(236,253,245,.92);border-color:#10b981;color:#065f46}
+    .alert.error{background:rgba(254,242,242,.92);border-color:#ef4444;color:#991b1b}
+    table{border-collapse:collapse;width:100%;font-size:12px;background:rgba(255,255,255,.82);border-radius:10px;overflow:hidden}
+    th,td{padding:8px 9px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+    th{background:linear-gradient(120deg,#ede9fe,#e0e7ff);color:#312e81;position:sticky;top:0;font-weight:700}
+    td.num,th.num{text-align:right}
+    td.ctr,th.ctr{text-align:center}
+    .scroll{overflow:auto;max-height:430px;border-radius:10px;border:1px solid #e2e8f0}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+    .b-ok{background:#d1fae5;color:#065f46}.b-up{background:#fef3c7;color:#92400e}.b-low{background:#fee2e2;color:#991b1b}
+    .chart-box{border:1px solid rgba(139,92,246,.2);border-radius:14px;padding:14px;background:rgba(255,255,255,.86)}
+    canvas{width:100%;height:240px;display:block}
+    .bar-row{display:grid;grid-template-columns:160px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:12px}
+    .bar-track{height:14px;background:#e0e7ff;border-radius:99px;overflow:hidden}
+    .bar-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--sky));border-radius:99px}
+
+    /* LAPORAN CETAK (TIMES NEW ROMAN) */
+    .report-sheet,.report-sheet *{font-family:"Times New Roman",Times,serif!important}
+    .report-sheet{background:#fff;color:#0f172a;padding:28px 32px;border-radius:14px;border:1px solid #e2e8f0;line-height:1.6}
+    .cover-page{
+      min-height:820px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+      text-align:center;border:3px double #1e1b4b;padding:44px 30px;border-radius:8px;
+      background:linear-gradient(180deg,#f5f3ff 0%,#ffffff 38%,#f0f9ff 100%);
+    }
+    .cover-top{letter-spacing:.6px;color:#1e1b4b}
+    .cover-title{font-size:26px;font-weight:700;color:#0f172a;margin:16px 0 8px}
+    .cover-sub{font-size:16px;color:#312e81;margin:0}
+    .cover-box{width:100%;max-width:540px;text-align:left;border:1px solid #94a3b8;background:rgba(255,255,255,.92);padding:18px 22px;border-radius:10px;font-size:14px}
+    .cover-box table{background:transparent;border-radius:0}.cover-box td{border:0;padding:5px 6px}
+    .sheet-head{text-align:center;border-bottom:3px double #0f172a;padding-bottom:10px;margin-bottom:18px}
+    .sheet-head b{display:block;font-size:18px;color:#0f172a}
+    .part-title{background:#ede9fe;color:#0f172a;padding:7px 12px;border-left:5px solid #312e81;font-size:15px;font-weight:700;margin:22px 0 12px}
+    .sub-title{font-size:14px;font-weight:700;color:#0f172a;margin:14px 0 6px}
+    .report-sheet table{font-size:12px;border:1px solid #475569;border-radius:0;background:#fff;margin-bottom:10px}
+    .report-sheet th{background:#f1f5f9;color:#0f172a;position:static;border:1px solid #475569;padding:5px 6px}
+    .report-sheet td{border:1px solid #475569;padding:5px 6px}
+    .detail-chunk{margin-bottom:14px}
+    .detail-chunk table{font-size:10.5px;width:100%}
+    .detail-chunk th,.detail-chunk td{padding:3px 4px;white-space:nowrap}
+    .detail-chunk td.name-col{white-space:normal;min-width:120px}
+    .editable-intro{padding:6px 9px;border:1px dashed #7c3aed;border-radius:6px;background:#faf5ff;margin:6px 0;font-size:13.5px}
+    .kv-table td:first-child{width:240px;font-weight:700;background:#f8fafc}
+    .signature{display:flex;justify-content:space-between;text-align:center;gap:24px;margin-top:34px;font-size:13.5px}
+    .signature > div{width:46%}.signature .space{height:68px}.sig-line{font-weight:700;text-decoration:underline}
+    .page-break{break-before:page;page-break-before:always}
+    .keep-together{break-inside:avoid;page-break-inside:avoid}
+
+    @media(max-width:860px){.grid,.grid-3,.statgrid,.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.grid,.grid-3,.statgrid,.two{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 56px}}
+    @media print{
+      @page{size:A4 portrait;margin:12mm 10mm}
+      body{background:#fff!important;padding:0!important}
+      .no-print,.tabs,.hero{display:none!important}
+      .tab-pane{display:none!important}
+      #pane-report{display:block!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:#fff!important}
+      .report-sheet{border:0;padding:0;border-radius:0}
+      .cover-page{min-height:262mm;border:3px double #000;background:#fff}
+      .cover-top,.cover-title,.cover-sub{color:#000}.cover-box{border:1px solid #000;background:#fff}
+      .part-title{background:#eee!important;color:#000!important;border-left:5px solid #000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .editable-intro{border:0!important;background:transparent!important;padding:0!important}
+      .bar-fill,.bar-track{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .scroll{max-height:none!important;overflow:visible!important;border:0!important}
+    }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <h1>LAPORAN ANALISIS HASIL ULANGAN, REMEDIAL &amp; PENGAYAAN</h1>
+    <p>SMP Negeri 8 Cikarang Utara • Tema Glassmorphism Violet • Laporan Cetak Times New Roman (Bagian A–E)</p>
+  </header>
+
+  <section class="panel no-print">
+    <h2>Impor Data &amp; Pengaturan Umum</h2>
+    <div class="actions" style="margin-bottom:14px">
+      <label class="upload" for="jsonFile">📂 Impor Data Analisis Soal</label>
+      <input id="jsonFile" type="file" accept=".json,application/json" multiple class="hidden">
+      <button id="exportJson" class="sky" type="button">💾 Ekspor JSON</button>
+      <button id="demo" class="secondary" type="button">Coba Data Simulasi</button>
+      <button id="clear" class="secondary" type="button">Kosongkan</button>
+      <button id="csv" class="green" type="button">Ekspor CSV</button>
+      <button id="printBtn" class="pink" type="button">🖨 Cetak Laporan Lengkap (A–E)</button>
+    </div>
+
+    <div class="grid">
+      <div class="field"><label for="school">Sekolah</label><input id="school" value="SMP NEGERI 8 CIKARANG UTARA"></div>
+      <div class="field"><label for="subject">Mata Pelajaran</label><input id="subject" value="Ilmu Pengetahuan Alam"></div>
+      <div class="field"><label for="className">Kelas / Angkatan</label><input id="className" placeholder="VIII / Semua kelas"></div>
+      <div class="field"><label for="semester">Semester</label><select id="semester"><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option></select></div>
+      <div class="field"><label for="year">Tahun Ajaran</label><input id="year" value="2026/2027"></div>
+      <div class="field"><label for="assessType">Jenis Asesmen</label><input id="assessType" value="Asesmen Sumatif Lingkup Materi"></div>
+      <div class="field"><label for="topic">Materi Pokok</label><input id="topic" placeholder="Misal: Sistem Organisasi Kehidupan"></div>
+      <div class="field"><label for="examDate">Tanggal Pelaksanaan</label><input id="examDate" placeholder="Contoh: 18 Desember 2026"></div>
+      <div class="field"><label for="kkm">Nilai Acuan / KKTP</label><input id="kkm" type="number" min="0" max="100" value="75"></div>
+      <div class="field"><label for="lower">Batas Remedial Bawah</label><input id="lower" type="number" min="0" max="100" value="60"></div>
+      <div class="field"><label for="classical">Target Klasikal (%)</label><input id="classical" type="number" min="0" max="100" value="85"></div>
+      <div class="field"><label for="filter">Filter Kelas</label><select id="filter"><option value="all">Semua siswa</option></select></div>
+      <div class="field"><label for="method">Metode Kelompok</label><select id="method"><option value="percent" selected>27% siswa atas &amp; bawah</option><option value="fixed">27 siswa atas &amp; bawah</option></select></div>
+      <div class="field"><label for="headName">Kepala Sekolah</label><input id="headName" value="Hasanah Aisah, M.Pd"></div>
+      <div class="field"><label for="headNip">NIP Kepala Sekolah</label><input id="headNip" value="196902031998022005"></div>
+      <div class="field"><label for="signDate">Tanggal Pengesahan</label><input id="signDate" placeholder="26 Desember 2026"></div>
+      <div class="field"><label for="teacherName">Guru Mata Pelajaran</label><input id="teacherName" value="Algian Manggara, S.Agr"></div>
+      <div class="field"><label for="teacherNip">NIP Guru</label><input id="teacherNip" value="199404122025211046"></div>
+      <div class="field" style="grid-column:span 2"><label for="tpMap">Pemetaan Soal ke TP (1 baris per TP)</label><textarea id="tpMap" rows="2" placeholder="TP 1: Memahami konsep dasar | PG 1-5&#10;TP 2: Menerapkan analisis masalah | PG 6-10, E1"></textarea></div>
+    </div>
+    <div id="message" class="alert" aria-live="polite">Belum ada data. Impor file JSON atau klik <b>Coba Data Simulasi</b>.</div>
+  </section>
+
+  <nav class="tabs no-print" aria-label="Menu Aplikasi">
+    <button class="tab-btn active" data-tab="dashboard" type="button">1. Dashboard</button>
+    <button class="tab-btn" data-tab="daftar" type="button">2. Daftar Nilai</button>
+    <button class="tab-btn" data-tab="statistik" type="button">3. Statistik</button>
+    <button class="tab-btn" data-tab="ketercapaian" type="button">4. Ketercapaian &amp; TP</button>
+    <button class="tab-btn" data-tab="distribusi" type="button">5. Distribusi Nilai</button>
+    <button class="tab-btn" data-tab="remedial" type="button">6. Remedial &amp; Pengayaan</button>
+    <button class="tab-btn" data-tab="report" type="button">7. Laporan Cetak (A–E)</button>
+  </nav>
+
+  <!-- 1. DASHBOARD -->
+  <section id="pane-dashboard" class="tab-pane active panel">
+    <h2>Dashboard Ringkasan Hasil Ulangan</h2>
+    <div class="statgrid">
+      <div class="stat"><small>Total Peserta</small><strong id="d-n">0</strong></div>
+      <div class="stat"><small>Rata-rata</small><strong id="d-mean">-</strong></div>
+      <div class="stat"><small>Ketuntasan</small><strong id="d-rate">-</strong></div>
+      <div class="stat"><small>Standar Deviasi</small><strong id="d-sd">-</strong></div>
+      <div class="stat"><small>Tuntas</small><strong id="d-pass">-</strong></div>
+      <div class="stat"><small>Belum Tuntas</small><strong id="d-fail">-</strong></div>
+      <div class="stat"><small>Nilai Tertinggi</small><strong id="d-max">-</strong></div>
+      <div class="stat"><small>Nilai Terendah</small><strong id="d-min">-</strong></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="chart-box"><h3>Grafik Distribusi Nilai</h3><canvas id="dashHist" width="520" height="240"></canvas></div>
+      <div class="chart-box"><h3>Proporsi Tindak Lanjut</h3><canvas id="dashStatus" width="520" height="240"></canvas></div>
+    </div>
+    <div id="classicalResult" class="alert" style="margin-top:14px"></div>
+  </section>
+
+  <!-- 2. DAFTAR NILAI -->
+  <section id="pane-daftar" class="tab-pane panel">
+    <h2>Daftar Nilai Seluruh Siswa</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Rank</th><th>Nama Siswa</th><th>Kelas</th><th class="num">Skor PG</th><th class="num">Skor Esai</th><th class="num">Total</th><th class="num">Nilai</th><th>Kelompok</th><th>Status</th></tr></thead>
+        <tbody id="students"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. STATISTIK -->
+  <section id="pane-statistik" class="tab-pane panel">
+    <h2>Analisis Statistik &amp; Kelompok Siswa</h2>
+    <div class="two">
+      <div><table><thead><tr><th>Ukuran Statistik</th><th class="num">Nilai</th></tr></thead><tbody id="statTable"></tbody></table></div>
+      <div>
+        <h3>Kelompok Atas, Tengah, dan Bawah</h3>
+        <table><thead><tr><th>Kelompok</th><th class="num">Jumlah</th><th class="num">Rata-rata</th></tr></thead><tbody id="groups"></tbody></table>
+        <h3>Perbandingan Metode 27% vs 27 Siswa</h3>
+        <table><thead><tr><th>Metode</th><th>Atas</th><th>Tengah</th><th>Bawah</th></tr></thead><tbody id="comparison"></tbody></table>
+      </div>
+    </div>
+    <div id="groupNotice" class="alert"></div>
+  </section>
+
+  <!-- 4. KETERCAPAIAN & TP -->
+  <section id="pane-ketercapaian" class="tab-pane panel">
+    <h2>Analisis Ketercapaian Nilai Acuan &amp; Tujuan Pembelajaran (TP)</h2>
+    <div id="acuanSummary" class="alert"></div>
+    <h3>Pencapaian Setiap TP</h3>
+    <div id="tpBars"></div>
+    <table><thead><tr><th>TP</th><th>Nomor Soal</th><th class="num">Rata-rata (%)</th><th>Status</th></tr></thead><tbody id="tpTable"></tbody></table>
+    <h3>Penguasaan per Nomor Soal</h3>
+    <div class="scroll">
+      <table><thead><tr><th>Nomor</th><th>Jenis</th><th class="num">Skor Maks</th><th class="num">Rerata Skor</th><th class="num">% Penguasaan</th><th>Rekomendasi</th></tr></thead><tbody id="itemRows"></tbody></table>
+    </div>
+  </section>
+
+  <!-- 5. DISTRIBUSI NILAI -->
+  <section id="pane-distribusi" class="tab-pane panel">
+    <h2>Distribusi Nilai Siswa</h2>
+    <div class="chart-box"><canvas id="distChart" width="1040" height="280"></canvas></div>
+    <div style="margin-top:14px">
+      <table><thead><tr><th>Rentang Nilai</th><th class="num">Jumlah</th><th class="num">Persentase</th><th>Visual</th></tr></thead><tbody id="distTable"></tbody></table>
+    </div>
+  </section>
+
+  <!-- 6. REMEDIAL & PENGAYAAN -->
+  <section id="pane-remedial" class="tab-pane panel">
+    <h2>Pengaturan Program Remedial, Pengayaan &amp; Evaluasi</h2>
+    <div class="grid-3" style="margin-bottom:14px">
+      <div class="field"><label for="remMateri">Materi Remedial</label><input id="remMateri" placeholder="Materi yang belum tuntas"></div>
+      <div class="field"><label for="remBentuk">Bentuk Kegiatan Remedial</label><input id="remBentuk" value="Pembelajaran ulang & latihan terbimbing"></div>
+      <div class="field"><label for="remJadwal">Jadwal &amp; Penilaian Ulang</label><input id="remJadwal" placeholder="Belum Dijadwalkan"></div>
+      <div class="field"><label for="enrMateri">Materi Pengayaan</label><input id="enrMateri" placeholder="Materi pendalaman / proyek"></div>
+      <div class="field"><label for="enrBentuk">Bentuk Kegiatan Pengayaan</label><input id="enrBentuk" value="Penugasan mandiri & tutor sebaya"></div>
+      <div class="field"><label for="evalNote">Evaluasi &amp; Strategi Mengajar</label><input id="evalNote" value="Perkuat konsep dasar pada nomor soal dengan penguasaan terendah."></div>
+    </div>
+    <h3>Input Nilai Remedial (opsional)</h3>
+    <p class="muted">Kosongkan kolom nilai ulang bila remedial belum dilaksanakan. Laporan cetak otomatis akan menulis <b>Belum Dilaksanakan</b>.</p>
+    <div class="scroll">
+      <table><thead><tr><th>Nama</th><th>Kelas</th><th class="num">Nilai Awal</th><th>Kategori</th><th>Nilai Sesudah Remedial</th></tr></thead><tbody id="remedialInputBody"></tbody></table>
+    </div>
+    <h3>Daftar Siswa Pengayaan (Tuntas)</h3>
+    <div class="scroll"><table><thead><tr><th>Nama</th><th>Kelas</th><th class="num">Nilai</th></tr></thead><tbody id="enrichNames"></tbody></table></div>
+  </section>
+
+  <!-- 7. LAPORAN CETAK LENGKAP (BAGIAN A - E) -->
+  <section id="pane-report" class="tab-pane panel">
+    <div class="report-sheet">
+
+      <!-- BAGIAN A: HALAMAN SAMPUL -->
+      <div class="cover-page">
+        <div class="cover-top">
+          <div style="font-size:13px;font-weight:700">PEMERINTAH KABUPATEN BEKASI • DINAS PENDIDIKAN</div>
+          <div id="cSchool" style="font-size:21px;font-weight:700;margin-top:4px">SMP NEGERI 8 CIKARANG UTARA</div>
+        </div>
+        <div>
+          <div style="font-size:12px;letter-spacing:2px;color:#312e81;font-weight:700">DOKUMEN ADMINISTRASI PENILAIAN</div>
+          <div class="cover-title">LAPORAN ANALISIS HASIL ULANGAN,<br>REMEDIAL, DAN PENGAYAAN</div>
+          <p class="cover-sub" id="cAssessType">Asesmen Sumatif Lingkup Materi</p>
+        </div>
+        <div class="cover-box">
+          <table>
+            <tr><td style="width:155px"><b>Sekolah</b></td><td>: <span id="cSchool2">SMP NEGERI 8 CIKARANG UTARA</span></td></tr>
+            <tr><td><b>Mata Pelajaran</b></td><td>: <span id="cSubject">-</span></td></tr>
+            <tr><td><b>Kelas / Angkatan</b></td><td>: <span id="cClass">-</span></td></tr>
+            <tr><td><b>Semester</b></td><td>: <span id="cSemester">Ganjil</span></td></tr>
+            <tr><td><b>Tahun Ajaran</b></td><td>: <span id="cYear">2026/2027</span></td></tr>
+            <tr><td><b>Guru Pengampu</b></td><td>: <span id="cTeacher">Algian Manggara, S.Agr</span></td></tr>
+            <tr><td><b>NIP</b></td><td>: <span id="cTeacherNip">199404122025211046</span></td></tr>
+          </table>
+        </div>
+        <div style="font-size:13.5px;color:#0f172a">
+          <b>Cikarang Utara, Kabupaten Bekasi</b><br>Tahun <span id="cYear2">2026/2027</span>
+        </div>
+      </div>
+
+      <!-- BAGIAN A: IDENTITAS & PENDAHULUAN -->
+      <div class="page-break">
+        <div class="sheet-head">
+          <span>PEMERINTAH KABUPATEN BEKASI • DINAS PENDIDIKAN</span>
+          <b id="rSchoolHead">SMP NEGERI 8 CIKARANG UTARA</b>
+          <span>LAPORAN ANALISIS HASIL PENILAIAN</span>
+        </div>
+
+        <div class="part-title">BAGIAN A. IDENTITAS DAN PENDAHULUAN</div>
+
+        <div class="sub-title">Identitas Penilaian</div>
+        <table class="kv-table">
+          <tr><td>Jenis Asesmen</td><td id="rAssessType">-</td></tr>
+          <tr><td>Mata Pelajaran / Kelas</td><td id="rSubClass">-</td></tr>
+          <tr><td>Materi Pokok</td><td id="rTopic">-</td></tr>
+          <tr><td>Tanggal Pelaksanaan</td><td id="rExamDate">-</td></tr>
+          <tr><td>Jumlah Soal</td><td id="rItemCount">-</td></tr>
+          <tr><td>Jumlah Peserta</td><td id="rParticipantCount">0 siswa</td></tr>
+        </table>
+
+        <div class="sub-title">Pendahuluan <span class="no-print muted" style="font-weight:normal">(klik teks untuk mengedit bebas)</span></div>
+        <p style="margin:6px 0 2px"><b>Latar Belakang:</b></p>
+        <div id="introBg" class="editable-intro" contenteditable="true">Penilaian hasil belajar merupakan bagian penting dalam proses pembelajaran untuk mengetahui sejauh mana peserta didik menguasai tujuan pembelajaran yang telah ditetapkan.</div>
+        <p style="margin:8px 0 2px"><b>Tujuan:</b></p>
+        <div id="introGoal" class="editable-intro" contenteditable="true">Memperoleh gambaran objektif mengenai capaian hasil ulangan, tingkat ketercapaian nilai acuan (KKTP), ketuntasan klasikal, serta penguasaan pada setiap butir soal dan tujuan pembelajaran.</div>
+        <p style="margin:8px 0 2px"><b>Manfaat:</b></p>
+        <div id="introBenefit" class="editable-intro" contenteditable="true">Menjadi dasar pengambilan keputusan dalam menyusun program perbaikan klasikal, remedial individual, dan pengayaan bagi peserta didik.</div>
+
+        <div class="sub-title">Metode Analisis</div>
+        <p id="rMethodText"></p>
+      </div>
+
+      <!-- BAGIAN B -->
+      <div class="page-break">
+        <div class="part-title">BAGIAN B. HASIL ANALISIS</div>
+
+        <div class="sub-title">Daftar Nilai Siswa</div>
+        <table><thead><tr><th>Rank</th><th>Nama</th><th>Kelas</th><th class="num">PG</th><th class="num">Esai</th><th class="num">Total</th><th class="num">Nilai</th><th>Status</th></tr></thead><tbody id="rStudents"></tbody></table>
+
+        <div class="keep-together">
+          <div class="sub-title">Statistik Hasil Ulangan</div>
+          <table class="kv-table" id="rStatTable"></table>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Distribusi Nilai</div>
+          <table><thead><tr><th>Rentang Nilai</th><th class="num">Jumlah Siswa</th><th class="num">Persentase</th></tr></thead><tbody id="rDistTable"></tbody></table>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Analisis Ketercapaian &amp; Ketuntasan Klasikal</div>
+          <table class="kv-table" id="rAcuanTable"></table>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Analisis Kelompok Siswa</div>
+          <table><thead><tr><th>Kelompok</th><th class="num">Jumlah Siswa</th><th class="num">Rata-rata Nilai</th></tr></thead><tbody id="rGroupTable"></tbody></table>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Analisis Ketercapaian TP</div>
+          <table><thead><tr><th>Tujuan Pembelajaran</th><th>Nomor Soal</th><th class="num">Rerata (%)</th><th>Status</th></tr></thead><tbody id="rTpTable"></tbody></table>
+        </div>
+
+        <div class="sub-title">Analisis Penguasaan per Soal</div>
+        <table><thead><tr><th>Nomor</th><th>Jenis</th><th class="num">Skor Maks</th><th class="num">Rerata Skor</th><th class="num">% Penguasaan</th><th>Rekomendasi</th></tr></thead><tbody id="rItemTable"></tbody></table>
+      </div>
+
+      <!-- BAGIAN C -->
+      <div class="page-break">
+        <div class="part-title">BAGIAN C. TINDAK LANJUT</div>
+
+        <div class="sub-title">Daftar Siswa Remedial</div>
+        <table><thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th class="num">Nilai Awal</th><th>Kategori &amp; Fokus Perbaikan</th></tr></thead><tbody id="rRemList"></tbody></table>
+
+        <div class="keep-together">
+          <div class="sub-title">Program Remedial</div>
+          <table class="kv-table" id="rRemProg"></table>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Program Pengayaan</div>
+          <table class="kv-table" id="rEnrProg"></table>
+          <table><thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th class="num">Nilai</th></tr></thead><tbody id="rEnrList"></tbody></table>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Hasil Pelaksanaan Remedial</div>
+          <div id="rRemResultContainer"></div>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Evaluasi Pembelajaran</div>
+          <p id="rEvalText"></p>
+        </div>
+      </div>
+
+      <!-- BAGIAN D -->
+      <div class="page-break keep-together">
+        <div class="part-title">BAGIAN D. PENUTUP</div>
+
+        <div class="sub-title">Kesimpulan</div>
+        <p id="rConclusion"></p>
+
+        <div class="sub-title">Rekomendasi</div>
+        <ul id="rRecommendation" style="margin:6px 0 12px 18px;font-size:13px"></ul>
+
+        <div class="sub-title">Pengesahan</div>
+        <div class="signature">
+          <div>
+            Mengetahui,<br>Kepala Sekolah
+            <div class="space"></div>
+            <div class="sig-line" id="rHeadName">Hasanah Aisah, M.Pd</div>
+            <div>NIP. <span id="rHeadNip">196902031998022005</span></div>
+          </div>
+          <div>
+            Cikarang Utara, <span id="rSignDate">-</span><br>Guru Mata Pelajaran
+            <div class="space"></div>
+            <div class="sig-line" id="rTeacherName">Algian Manggara, S.Agr</div>
+            <div>NIP. <span id="rTeacherNip">199404122025211046</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN E: LAMPIRAN -->
+      <div class="page-break">
+        <div class="part-title">BAGIAN E. LAMPIRAN</div>
+
+        <div class="sub-title">Rincian Jawaban / Skor setiap Nomor Soal</div>
+        <div id="rDetailChunks"></div>
+
+        <div class="page-break">
+          <div class="sub-title">Rekapitulasi Nilai Seluruh Siswa</div>
+          <table><thead><tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th class="num">PG</th><th class="num">Esai</th><th class="num">Total</th><th class="num">Nilai</th><th>Kelompok</th><th>Status</th></tr></thead><tbody id="rRecapStudents"></tbody></table>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Rekapitulasi Remedial</div>
+          <div id="rLampRem"></div>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Pemetaan Soal &amp; Statistik Ketercapaian TP</div>
+          <div id="rLampTpBars" style="margin-bottom:8px"></div>
+          <table><thead><tr><th>Tujuan Pembelajaran (TP)</th><th>Nomor Soal</th><th class="num">Rata-rata (%)</th><th>Status</th></tr></thead><tbody id="rLampTp"></tbody></table>
+        </div>
+
+        <div class="keep-together">
+          <div class="sub-title">Data Distribusi Nilai &amp; Ringkasan Statistik</div>
+          <table class="kv-table" id="rLampStat"></table>
+          <table><thead><tr><th>Rentang Nilai</th><th class="num">Jumlah Siswa</th><th class="num">Persentase</th><th>Visual</th></tr></thead><tbody id="rLampDist"></tbody></table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const STORAGE_KEY='nedacitra_laporan_a_e_v3';
+let rows=[],itemMeta=null,remedialScores={};
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=(x,def=0)=>{const n=Number(x);return Number.isFinite(n)?n:def};
+const fmt=n=>Number.isFinite(n)?n.toLocaleString('id-ID',{maximumFractionDigits:2}):'-';
+const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+const median=sorted=>!sorted.length?null:sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+const stdDev=vals=>{if(!vals.length)return null;const m=mean(vals);return Math.sqrt(vals.reduce((s,v)=>s+(v-m)**2,0)/vals.length)};
+const show=(txt,type='')=>{$('message').className='alert '+type;$('message').innerHTML=txt};
+const csvCell=v=>{const s=String(v??'');const safe=/^[=+\-@\t\r]/.test(s)?"'"+s:s;return '"'+safe.replace(/"/g,'""')+'"'};
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    $('pane-'+btn.dataset.tab).classList.add('active');
+    update();
+  });
+});
+
+const prefIds=['school','subject','className','semester','year','assessType','topic','examDate','kkm','lower','classical','method','headName','headNip','teacherName','teacherNip','signDate','tpMap','remMateri','remBentuk','remJadwal','enrMateri','enrBentuk','evalNote'];
+const editableIds=['introBg','introGoal','introBenefit'];
+function savePrefs(){
+  try{
+    const obj={remedialScores};
+    prefIds.forEach(k=>obj[k]=$(k).value);
+    editableIds.forEach(k=>obj[k]=$(k).innerHTML);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(obj));
+  }catch(_){}
+}
+function loadPrefs(){
+  try{
+    const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+    if(!p)return;
+    prefIds.forEach(k=>{if(typeof p[k]==='string'&&$(k))$(k).value=p[k]});
+    editableIds.forEach(k=>{if(typeof p[k]==='string'&&$(k))$(k).innerHTML=p[k]});
+    if(p.remedialScores&&typeof p.remedialScores==='object')remedialScores=p.remedialScores;
+  }catch(_){}
+}
+
+const sameMeta=(a,b)=>a&&b&&a.pg===b.pg&&a.es===b.es&&a.key===b.key&&a.weightsPG.length===b.weightsPG.length&&a.weightsE.length===b.weightsE.length&&a.weightsPG.every((v,i)=>v===b.weightsPG[i])&&a.weightsE.every((v,i)=>v===b.weightsE[i]);
+
+function parseJson(d,origin){
+  if(!d||typeof d!=='object'||!d.info||!Array.isArray(d.students)||!Array.isArray(d.maksPG)||!Array.isArray(d.maksEsai))
+    throw Error('Struktur file tidak sesuai dengan ekspor aplikasi analisis soal.');
+  const pg=Math.max(0,Math.floor(num(d.info.nPG))),es=Math.max(0,Math.floor(num(d.info.nEsai)));
+  if(d.maksPG.length!==pg||d.maksEsai.length!==es)throw Error('Jumlah bobot soal tidak sesuai konfigurasi.');
+  const weightsPG=d.maksPG.map(Number),weightsE=d.maksEsai.map(Number);
+  const totalMax=[...weightsPG,...weightsE].reduce((a,b)=>a+b,0);
+  if(totalMax<=0)throw Error('Total skor maksimum harus > 0.');
+  const key=String(d.info.kunci||'').toUpperCase().replace(/\s/g,'');
+  if(pg&&key.length!==pg)throw Error('Panjang kunci jawaban PG tidak sesuai jumlah soal.');
+  const meta={pg,es,key,weightsPG,weightsE};
+  const list=d.students.map((s,i)=>{
+    const ans=String(s.ans||'').toUpperCase().replace(/\s/g,'');
+    const scores=Array.isArray(s.esai)?s.esai.map(Number):[];
+    const items=[...weightsPG.map((w,j)=>key[j]&&ans[j]===key[j]?w:0),...scores];
+    const pgScore=items.slice(0,pg).reduce((a,b)=>a+b,0),essayScore=scores.reduce((a,b)=>a+b,0);
+    const total=pgScore+essayScore;
+    return {nama:String(s.nama||'Siswa '+(i+1)),kelas:String(s.kelas||d.info.kelas||origin||'-'),pg:pgScore,esai:essayScore,total,items,nilai:Math.round(total/totalMax*100),index:i};
+  });
+  return {meta,list,info:d.info};
+}
+
+function importMany(files){
+  const parsed=files.map(({data,name})=>parseJson(data,name));
+  const base=parsed[0].meta;
+  if(parsed.some(x=>!sameMeta(x.meta,base)))throw Error('Kunci jawaban, jumlah soal, atau bobot soal antar-file berbeda.');
+  itemMeta=base;
+  rows=parsed.flatMap(x=>x.list).map((r,i)=>({...r,index:i}));
+  const info=parsed[0].info;
+  if(info.sekolah)$('school').value=String(info.sekolah);
+  if(info.mapel)$('subject').value=String(info.mapel);
+  $('className').value=parsed.length>1?'Gabungan '+parsed.length+' file':(info.kelas?String(info.kelas):'');
+  if(info.tahun)$('year').value=String(info.tahun);
+  const k=num(info.kkm,75);
+  if(k>=0&&k<=100){$('kkm').value=k;if(num($('lower').value,60)>k)$('lower').value=Math.max(0,Math.min(60,k))}
+  $('filter').value='all';
+  refreshFilter();savePrefs();update();
+  show('Berhasil memuat data <b>'+rows.length+' siswa</b> dari '+parsed.length+' file.','ok');
+}
+
+function demo(){
+  rows=Array.from({length:120},(_,i)=>{
+    const nilai=Math.max(25,Math.min(100,Math.round(46+(i*37%55)+Math.sin(i*2)*4)));
+    const pg=Math.round(nilai*0.7);
+    return {nama:'Siswa '+String(i+1).padStart(3,'0'),kelas:'VIII.'+(1+Math.floor(i/30)),pg,esai:nilai-pg,total:nilai,nilai,index:i};
+  });
+  itemMeta=null;
+  $('className').value='Kelas VIII (Simulasi)';
+  $('topic').value='Sistem Pencernaan Manusia';
+  $('filter').value='all';
+  refreshFilter();savePrefs();update();
+  show('Data simulasi 120 siswa aktif.','ok');
+}
+
+function refreshFilter(){
+  const cur=$('filter').value;
+  const classes=[...new Set(rows.map(r=>r.kelas))].sort((a,b)=>a.localeCompare(b,'id'));
+  $('filter').innerHTML='<option value="all">Semua siswa</option>'+classes.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+  if(classes.includes(cur))$('filter').value=cur;
+}
+
+const split=(a,mode)=>{const k=mode==='fixed'?27:Math.floor(a.length*.27);return(k<1||2*k>a.length)?null:[a.slice(0,k),a.slice(k,a.length-k),a.slice(a.length-k)]};
+const status=(r,kkm,lower)=>r.nilai>=kkm?'Tuntas':r.nilai<lower?'Remedial bawah':'Remedial atas';
+const badge=s=>s==='Tuntas'?'<span class="badge b-ok">Tuntas</span>':s==='Remedial atas'?'<span class="badge b-up">Remedial atas</span>':'<span class="badge b-low">Remedial bawah</span>';
+
+function drawBars(canvasId,labels,values,colors){
+  const c=$(canvasId);if(!c)return;
+  const ctx=c.getContext('2d');
+  const w=c.width,h=c.height,padL=36,padR=16,padT=24,padB=34;
+  ctx.clearRect(0,0,w,h);
+  const maxVal=Math.max(1,...values);
+  ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(padL,padT);ctx.lineTo(padL,h-padB);ctx.lineTo(w-padR,h-padB);ctx.stroke();
+  const cw=(w-padL-padR)/Math.max(1,values.length);
+  values.forEach((v,i)=>{
+    const bh=(v/maxVal)*(h-padT-padB-14);
+    const x=padL+i*cw+cw*0.18,bw=cw*0.64,y=h-padB-bh;
+    ctx.fillStyle=colors[i]||'#6d28d9';ctx.fillRect(x,y,bw,bh);
+    ctx.fillStyle='#1e1b4b';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText(String(v),x+bw/2,y-5);
+    ctx.fillStyle='#475569';ctx.font='11px Arial';ctx.fillText(labels[i],x+bw/2,h-padB+16);
+  });
+}
+
+function parseTpMap(itemPctList){
+  const text=$('tpMap').value.trim();
+  if(!text)return[];
+  return text.split('\n').map(l=>l.trim()).filter(Boolean).map(line=>{
+    const [label,spec='']=line.split('|').map(x=>x.trim());
+    let avg=null;
+    if(itemMeta){
+      const idxs=[];
+      spec.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean).forEach(tok=>{
+        let m;
+        if((m=tok.match(/^(?:PG\s*)?(\d+)\s*-\s*(\d+)$/))){for(let n=+m[1];n<=+m[2];n++)if(n>=1&&n<=itemMeta.pg)idxs.push(n-1)}
+        else if((m=tok.match(/^(?:PG\s*)?(\d+)$/))){const n=+m[1];if(n>=1&&n<=itemMeta.pg)idxs.push(n-1)}
+        else if((m=tok.match(/^E\s*(\d+)$/))){const n=+m[1];if(n>=1&&n<=itemMeta.es)idxs.push(itemMeta.pg+n-1)}
+      });
+      const valid=idxs.map(i=>itemPctList[i]).filter(v=>Number.isFinite(v));
+      if(valid.length)avg=mean(valid);
+    }
+    return {label:label||'TP',spec:spec||'-',avg};
+  });
+}
+
+function renderDetailChunks(a){
+  const box=$('rDetailChunks');
+  if(!itemMeta||!a.length){
+    box.innerHTML='<p class="muted">Rincian skor setiap nomor soal akan tampil setelah data hasil jawaban siswa dimuat.</p>';
+    return;
+  }
+  const labels=[
+    ...Array.from({length:itemMeta.pg},(_,i)=>String(i+1)),
+    ...Array.from({length:itemMeta.es},(_,i)=>'E'+(i+1))
+  ];
+  const totalItems=labels.length;
+  const CHUNK_SIZE=18;
+  let html='';
+  for(let start=0;start<totalItems;start+=CHUNK_SIZE){
+    const end=Math.min(start+CHUNK_SIZE,totalItems);
+    const sliceLabels=labels.slice(start,end);
+    const isLast=end===totalItems;
+    html+='<div class="detail-chunk'+(start>0?' page-break':'')+'">'
+      +'<div style="font-size:12px;font-weight:700;margin:6px 0;color:#0f172a">Nomor Soal: '+sliceLabels[0]+' s.d. '+sliceLabels[sliceLabels.length-1]+'</div>'
+      +'<table><thead><tr><th class="ctr">No</th><th>Nama Siswa</th>'
+      +sliceLabels.map(lbl=>'<th class="ctr">'+lbl+'</th>').join('')
+      +(isLast?'<th class="num">Total</th><th class="num">Nilai</th>':'')
+      +'</tr></thead><tbody>'
+      +a.map((r,i)=>'<tr><td class="ctr">'+(i+1)+'</td><td class="name-col">'+esc(r.nama)+'</td>'
+        +sliceLabels.map((_,k)=>'<td class="ctr">'+fmt(r.items?.[start+k]??0)+'</td>').join('')
+        +(isLast?'<td class="num">'+fmt(r.total)+'</td><td class="num"><b>'+r.nilai+'</b></td>':'')
+        +'</tr>').join('')
+      +'</tbody></table></div>';
+  }
+  box.innerHTML=html;
+}
+
+function update(){
+  const kkm=num($('kkm').value,NaN),lower=num($('lower').value,NaN),classical=num($('classical').value,NaN);
+  if(!Number.isFinite(kkm)||!Number.isFinite(lower)||kkm<0||kkm>100||lower<0||lower>kkm||!Number.isFinite(classical)||classical<0||classical>100)return null;
+
+  const a=rows.filter(r=>$('filter').value==='all'||r.kelas===$('filter').value).slice().sort((x,y)=>y.nilai-x.nilai||x.nama.localeCompare(y.nama,'id')||x.index-y.index);
+  const n=a.length,vals=a.map(r=>r.nilai);
+  const passRows=a.filter(r=>r.nilai>=kkm),upperRows=a.filter(r=>r.nilai>=lower&&r.nilai<kkm),lowerRows=a.filter(r=>r.nilai<lower);
+  const remRows=[...upperRows,...lowerRows];
+  const pass=passRows.length,fail=n-pass,rate=n?pass/n*100:null;
+  const m=mean(vals),med=median(vals),sd=stdDev(vals);
+  const s=split(a,$('method').value);
+  const groupMap=new Map();
+  if(s)s.forEach((g,i)=>g.forEach(r=>groupMap.set(r.index,['Atas','Tengah','Bawah'][i])));
+
+  $('d-n').textContent=n;$('d-mean').textContent=fmt(m);$('d-rate').textContent=rate!==null?fmt(rate)+'%':'-';$('d-sd').textContent=fmt(sd);
+  $('d-pass').textContent=pass;$('d-fail').textContent=fail;$('d-max').textContent=n?vals[0]:'-';$('d-min').textContent=n?vals[n-1]:'-';
+  $('classicalResult').className='alert '+(n?(rate>=classical?'ok':'error'):'');
+  $('classicalResult').textContent=n?'Ketuntasan klasikal: '+(rate>=classical?'TERCAPAI':'BELUM TERCAPAI')+' ('+fmt(rate)+'% dari target '+fmt(classical)+'%).':'Belum ada data siswa.';
+
+  const bins=[['< 40',0,39],['40–54',40,54],['55–69',55,69],['70–84',70,84],['85–100',85,100]];
+  const binCounts=bins.map(([,lo,hi])=>vals.filter(v=>v>=lo&&v<=hi).length);
+  const binLabels=bins.map(b=>b[0]);
+  const pal=['#db2777','#d97706','#8b5cf6','#4f46e5','#059669'];
+  drawBars('dashHist',binLabels,binCounts,pal);
+  drawBars('dashStatus',['Tuntas','Remed. Atas','Remed. Bawah'],[pass,upperRows.length,lowerRows.length],['#059669','#d97706','#dc2626']);
+  drawBars('distChart',binLabels,binCounts,pal);
+
+  const distVisualHtml=bins.map(([lbl],i)=>{const p=n?binCounts[i]/n*100:0;return '<tr><td>'+lbl+'</td><td class="num">'+binCounts[i]+'</td><td class="num">'+fmt(p)+'%</td><td><div class="bar-track"><div class="bar-fill" style="width:'+p+'%"></div></div></td></tr>'}).join('');
+  $('distTable').innerHTML=distVisualHtml;
+  $('rLampDist').innerHTML=distVisualHtml;
+  $('rDistTable').innerHTML=bins.map(([lbl],i)=>'<tr><td>'+lbl+'</td><td class="num">'+binCounts[i]+'</td><td class="num">'+fmt(n?binCounts[i]/n*100:0)+'%</td></tr>').join('');
+
+  const statPairs=[
+    ['Jumlah Peserta (N)',n],['Rata-rata (Mean)',fmt(m)],['Median (Nilai Tengah)',fmt(med)],
+    ['Nilai Tertinggi (Maks)',n?vals[0]:'-'],['Nilai Terendah (Min)',n?vals[n-1]:'-'],['Standar Deviasi (SD)',fmt(sd)]
+  ];
+  $('statTable').innerHTML=statPairs.map(([k,v])=>'<tr><td>'+k+'</td><td class="num"><b>'+v+'</b></td></tr>').join('');
+  const kvStat=statPairs.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('');
+  $('rStatTable').innerHTML=kvStat;$('rLampStat').innerHTML=kvStat;
+
+  $('groupNotice').textContent=!n?'Belum ada siswa.':!s?'Metode yang dipilih belum dapat membentuk kelompok untuk '+n+' siswa.':'Metode aktif: '+($('method').value==='fixed'?'27 siswa atas/bawah':'27% siswa atas/bawah')+'.';
+  const groupHtml=s?s.map((g,i)=>'<tr><td>'+['Atas','Tengah','Bawah'][i]+'</td><td class="num">'+g.length+'</td><td class="num">'+fmt(mean(g.map(r=>r.nilai)))+'</td></tr>').join(''):'<tr><td colspan="3">Tidak tersedia</td></tr>';
+  $('groups').innerHTML=groupHtml;$('rGroupTable').innerHTML=groupHtml;
+  $('comparison').innerHTML=[['27 siswa',split(a,'fixed')],['27%',split(a,'percent')]].map(([nm,g])=>'<tr><td>'+nm+'</td>'+(g?g.map(v=>'<td>'+v.length+'<br><small>'+fmt(mean(v.map(r=>r.nilai)))+'</small></td>').join(''):'<td colspan="3">Tidak tersedia</td>')+'</tr>').join('');
+
+  $('students').innerHTML=a.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.nama)+'</td><td>'+esc(r.kelas)+'</td><td class="num">'+fmt(r.pg)+'</td><td class="num">'+fmt(r.esai)+'</td><td class="num">'+fmt(r.total??(r.pg+r.esai))+'</td><td class="num"><b>'+r.nilai+'</b></td><td>'+esc(groupMap.get(r.index)||'-')+'</td><td>'+badge(status(r,kkm,lower))+'</td></tr>').join('')||'<tr><td colspan="9">Belum ada data siswa.</td></tr>';
+  $('rStudents').innerHTML=a.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.nama)+'</td><td>'+esc(r.kelas)+'</td><td class="num">'+fmt(r.pg)+'</td><td class="num">'+fmt(r.esai)+'</td><td class="num">'+fmt(r.total??(r.pg+r.esai))+'</td><td class="num"><b>'+r.nilai+'</b></td><td>'+status(r,kkm,lower)+'</td></tr>').join('')||'<tr><td colspan="8">Belum ada data.</td></tr>';
+  $('rRecapStudents').innerHTML=a.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.nama)+'</td><td>'+esc(r.kelas)+'</td><td class="num">'+fmt(r.pg)+'</td><td class="num">'+fmt(r.esai)+'</td><td class="num">'+fmt(r.total??(r.pg+r.esai))+'</td><td class="num"><b>'+r.nilai+'</b></td><td>'+esc(groupMap.get(r.index)||'-')+'</td><td>'+status(r,kkm,lower)+'</td></tr>').join('')||'<tr><td colspan="9">Belum ada data.</td></tr>';
+
+  const below=[],itemPcts=[];
+  if(itemMeta&&n){
+    const weights=[...itemMeta.weightsPG,...itemMeta.weightsE];
+    const itemHtml=weights.map((w,j)=>{
+      const avgScore=a.reduce((sum,r)=>sum+(r.items?.[j]??0),0)/n;
+      const pct=w>0?avgScore/w*100:null;
+      itemPcts.push(pct);
+      const failed=pct!==null&&pct<kkm;
+      if(failed)below.push(j<itemMeta.pg?'PG '+(j+1):'E'+(j-itemMeta.pg+1));
+      return '<tr><td>'+(j<itemMeta.pg?j+1:'E'+(j-itemMeta.pg+1))+'</td><td>'+(j<itemMeta.pg?'PG':'Esai')+'</td><td class="num">'+fmt(w)+'</td><td class="num">'+fmt(avgScore)+'</td><td class="num">'+(pct===null?'-':fmt(pct)+'%')+'</td><td>'+(pct===null?'Tidak dinilai':failed?'Perbaikan klasikal':'Tercapai')+'</td></tr>';
+    }).join('');
+    $('itemRows').innerHTML=itemHtml;$('rItemTable').innerHTML=itemHtml;
+  }else{
+    const msg='<tr><td colspan="6">Data skor per nomor soal belum tersedia.</td></tr>';
+    $('itemRows').innerHTML=msg;$('rItemTable').innerHTML=msg;
+  }
+
+  const tps=parseTpMap(itemPcts);
+  const tpBarsHtml=tps.map(t=>'<div class="bar-row"><span>'+esc(t.label)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+(t.avg??0)+'%"></div></div><span>'+(t.avg===null?'-':fmt(t.avg)+'%')+'</span></div>').join('');
+  $('tpBars').innerHTML=tpBarsHtml;$('rLampTpBars').innerHTML=tpBarsHtml;
+  const tpRowsHtml=tps.map(t=>'<tr><td>'+esc(t.label)+'</td><td>'+esc(t.spec)+'</td><td class="num">'+(t.avg===null?'-':fmt(t.avg)+'%')+'</td><td>'+(t.avg===null?'Belum ada data soal':t.avg>=kkm?'Tercapai':'Perlu Penguatan')+'</td></tr>').join('')||'<tr><td colspan="4">Belum ada pemetaan TP.</td></tr>';
+  $('tpTable').innerHTML=tpRowsHtml;$('rTpTable').innerHTML=tpRowsHtml;$('rLampTp').innerHTML=tpRowsHtml;
+
+  $('acuanSummary').textContent='KKTP: '+kkm+' | Target klasikal: '+classical+'% | Tercapai: '+pass+' siswa ('+(rate!==null?fmt(rate)+'%':'-')+') | Belum tercapai: '+fail+' siswa.';
+  $('rAcuanTable').innerHTML=[
+    ['Batas Ketercapaian (KKTP)',kkm],
+    ['Peserta Tercapai (Tuntas)',pass+' siswa ('+(rate!==null?fmt(rate)+'%':'-')+')'],
+    ['Peserta Belum Tercapai',fail+' siswa ('+(rate!==null?fmt(100-rate)+'%':'-')+')'],
+    ['Target Ketuntasan Klasikal',classical+'%'],
+    ['Status Ketuntasan Klasikal',n?(rate>=classical?'TERCAPAI':'BELUM TERCAPAI'):'Belum Ada Data']
+  ].map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('');
+
+  $('enrichNames').innerHTML=passRows.map(r=>'<tr><td>'+esc(r.nama)+'</td><td>'+esc(r.kelas)+'</td><td class="num">'+r.nilai+'</td></tr>').join('')||'<tr><td colspan="3">Belum ada siswa tuntas.</td></tr>';
+  $('rEnrList').innerHTML=passRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.nama)+'</td><td>'+esc(r.kelas)+'</td><td class="num">'+r.nilai+'</td></tr>').join('')||'<tr><td colspan="4">Belum ada siswa pengayaan.</td></tr>';
+  $('remedialInputBody').innerHTML=remRows.map(r=>{
+    const key=r.nama+'|'+r.kelas,val=remedialScores[key]??'';
+    return '<tr><td>'+esc(r.nama)+'</td><td>'+esc(r.kelas)+'</td><td class="num">'+r.nilai+'</td><td>'+badge(status(r,kkm,lower))+'</td><td><input type="number" min="0" max="100" data-remkey="'+esc(key)+'" value="'+esc(val)+'" placeholder="Belum diisi" style="width:110px;padding:5px"></td></tr>';
+  }).join('')||'<tr><td colspan="5">Tidak ada siswa remedial.</td></tr>';
+  document.querySelectorAll('[data-remkey]').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+      if(inp.value==='')delete remedialScores[inp.dataset.remkey];
+      else remedialScores[inp.dataset.remkey]=inp.value;
+      savePrefs();renderRemedialReports(remRows,kkm,lower);
+    });
+  });
+  $('rRemList').innerHTML=remRows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.nama)+'</td><td>'+esc(r.kelas)+'</td><td class="num">'+r.nilai+'</td><td>'+status(r,kkm,lower)+' — '+(status(r,kkm,lower)==='Remedial bawah'?'Perlu pembelajaran ulang konsep dasar':'Perlu penguatan & latihan terbimbing')+'</td></tr>').join('')||'<tr><td colspan="5">Tidak ada siswa remedial.</td></tr>';
+  $('rRemProg').innerHTML=[['Materi Remedial',$('remMateri').value||'Belum Ditentukan'],['Bentuk Kegiatan',$('remBentuk').value||'-'],['Jadwal & Penilaian Ulang',$('remJadwal').value||'Belum Dilaksanakan']].map(([k,v])=>'<tr><td>'+k+'</td><td>'+esc(v)+'</td></tr>').join('');
+  $('rEnrProg').innerHTML=[['Jumlah Siswa Pengayaan',pass+' siswa'],['Materi Pengayaan',$('enrMateri').value||'Materi pendalaman sesuai CP/TP'],['Bentuk Kegiatan',$('enrBentuk').value||'-']].map(([k,v])=>'<tr><td>'+k+'</td><td>'+esc(v)+'</td></tr>').join('');
+  renderRemedialReports(remRows,kkm,lower);
+
+  renderDetailChunks(a);
+
+  ['cSchool','cSchool2','rSchoolHead'].forEach(id=>$(id).textContent=$('school').value);
+  $('cSubject').textContent=$('subject').value||'-';$('cClass').textContent=$('className').value||'-';
+  $('cSemester').textContent=$('semester').value;$('cYear').textContent=$('year').value;$('cYear2').textContent=$('year').value;
+  $('cTeacher').textContent=$('teacherName').value;$('cTeacherNip').textContent=$('teacherNip').value;
+  $('cAssessType').textContent=$('assessType').value||'-';$('rAssessType').textContent=$('assessType').value||'-';
+  $('rSubClass').textContent=($('subject').value||'-')+' / '+($('className').value||'-');
+  $('rTopic').textContent=$('topic').value||'Belum Diisi';$('rExamDate').textContent=$('examDate').value||'Belum Diisi';
+  $('rItemCount').textContent=itemMeta?(itemMeta.pg+' PG + '+itemMeta.es+' Esai'):'Data simulasi';
+  $('rParticipantCount').textContent=n+' siswa';
+  $('rMethodText').textContent='Sumber data berasal dari hasil pengolahan jawaban dan skor peserta didik. Nilai akhir dihitung dengan rumus: (Skor PG + Skor Esai) / Total Skor Maksimum × 100. Batas ketercapaian (KKTP) ditetapkan '+kkm+', batas remedial bawah '+lower+', dan target ketuntasan klasikal '+classical+'%. Pengelompokan siswa menggunakan metode '+($('method').value==='fixed'?'27 siswa atas dan bawah':'27% siswa atas dan bawah')+'.';
+  $('rEvalText').textContent=($('evalNote').value||'-')+(below.length?' Nomor soal yang perlu diperkuat: '+below.join(', ')+'.':'');
+  $('rConclusion').textContent=n?'Dari '+n+' peserta didik, sebanyak '+pass+' siswa ('+fmt(rate)+'%) telah mencapai KKTP '+kkm+' dan '+fail+' siswa memerlukan remedial. Rata-rata nilai '+fmt(m)+', median '+fmt(med)+', dan standar deviasi '+fmt(sd)+'. Ketuntasan klasikal dinyatakan '+(rate>=classical?'TERCAPAI':'BELUM TERCAPAI')+'.':'Belum ada data siswa untuk disimpulkan.';
+  $('rRecommendation').innerHTML=[
+    'Melaksanakan penguatan klasikal pada materi dan nomor soal dengan tingkat penguasaan di bawah KKTP.',
+    'Menyelenggarakan remedial bagi '+remRows.length+' siswa sesuai kategori (remedial atas/bawah) dan melakukan penilaian ulang.',
+    'Memberikan program pengayaan kepada '+pass+' siswa yang telah mencapai ketuntasan.',
+    'Melakukan refleksi strategi mengajar dan memantau perkembangan hasil belajar pada asesmen berikutnya.'
+  ].map(x=>'<li>'+x+'</li>').join('');
+  $('rHeadName').textContent=$('headName').value;$('rHeadNip').textContent=$('headNip').value;
+  $('rTeacherName').textContent=$('teacherName').value;$('rTeacherNip').textContent=$('teacherNip').value;
+  $('rSignDate').textContent=$('signDate').value||'.....................';
+  return a;
+}
+
+function renderRemedialReports(remRows,kkm,lower){
+  const filled=remRows.filter(r=>remedialScores[r.nama+'|'+r.kelas]!==undefined&&remedialScores[r.nama+'|'+r.kelas]!=='');
+  if(!remRows.length){const html='<p>Tidak ada siswa yang memerlukan remedial.</p>';$('rRemResultContainer').innerHTML=html;$('rLampRem').innerHTML=html;return}
+  if(!filled.length){const html='<p><b>Status: Belum Dilaksanakan.</b> Nilai sesudah remedial belum diinput.</p>';$('rRemResultContainer').innerHTML=html;$('rLampRem').innerHTML=html;return}
+  const rowsHtml=remRows.map((r,i)=>{
+    const after=remedialScores[r.nama+'|'+r.kelas],has=after!==undefined&&after!=='';
+    const diff=has?Number(after)-r.nilai:null;
+    return '<tr><td>'+(i+1)+'</td><td>'+esc(r.nama)+'</td><td>'+esc(r.kelas)+'</td><td class="num">'+r.nilai+'</td><td class="num">'+(has?after:'Belum Dilaksanakan')+'</td><td class="num">'+(has?(diff>=0?'+':'')+diff:'-')+'</td><td>'+(has?(Number(after)>=kkm?'Tuntas':'Belum Tuntas'):status(r,kkm,lower))+'</td></tr>';
+  }).join('');
+  const tbl='<table><thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th class="num">Sebelum</th><th class="num">Sesudah</th><th class="num">Selisih</th><th>Status</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>';
+  $('rRemResultContainer').innerHTML=tbl;$('rLampRem').innerHTML=tbl;
+}
+
+$('jsonFile').addEventListener('change',async e=>{
+  const files=Array.from(e.target.files||[]);if(!files.length)return;
+  try{
+    if(files.some(f=>f.size>15e6))throw Error('Ukuran tiap file maksimal 15 MB.');
+    const parsed=await Promise.all(files.map(async f=>({name:f.name,data:JSON.parse(await f.text())})));
+    importMany(parsed);
+  }catch(err){show('Gagal memuat data: '+err.message,'error')}finally{e.target.value=''}
+});
+
+$('exportJson').addEventListener('click',()=>{
+  const a=update();
+  if(!a||!a.length){show('Belum ada data untuk diekspor ke JSON.','error');return}
+  const kkm=num($('kkm').value,75),lower=num($('lower').value,60),classical=num($('classical').value,85);
+  const payload={
+    exportedAt:new Date().toISOString(),
+    info:{
+      sekolah:$('school').value,
+      mapel:$('subject').value,
+      kelas:$('className').value,
+      semester:$('semester').value,
+      tahun:$('year').value,
+      jenisAsesmen:$('assessType').value,
+      materi:$('topic').value,
+      tanggalPelaksanaan:$('examDate').value,
+      kkm,lower,classical,
+      metodeKelompok:$('method').value,
+      kepalaSekolah:$('headName').value,
+      nipKepalaSekolah:$('headNip').value,
+      guru:$('teacherName').value,
+      nipGuru:$('teacherNip').value,
+      tanggalPengesahan:$('signDate').value
+    },
+    pendahuluan:{
+      latarBelakang:$('introBg').innerText.trim(),
+      tujuan:$('introGoal').innerText.trim(),
+      manfaat:$('introBenefit').innerText.trim()
+    },
+    tpMapping:$('tpMap').value,
+    program:{
+      remedial:{materi:$('remMateri').value,bentuk:$('remBentuk').value,jadwal:$('remJadwal').value,nilaiSesudah:remedialScores},
+      pengayaan:{materi:$('enrMateri').value,bentuk:$('enrBentuk').value},
+      evaluasi:$('evalNote').value
+    },
+    meta:itemMeta,
+    students:a.map((r,i)=>({
+      peringkat:i+1,
+      nama:r.nama,
+      kelas:r.kelas,
+      skorPG:r.pg,
+      skorEsai:r.esai,
+      skorTotal:r.total??(r.pg+r.esai),
+      nilai:r.nilai,
+      status:status(r,kkm,lower),
+      items:r.items||[]
+    }))
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='Laporan_Analisis_Hasil_Ulangan.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  show('Berhasil mengekspor <b>Laporan_Analisis_Hasil_Ulangan.json</b>.','ok');
+});
+
+$('demo').addEventListener('click',demo);
+$('clear').addEventListener('click',()=>{rows=[];itemMeta=null;remedialScores={};savePrefs();refreshFilter();update();show('Data dikosongkan.')});
+prefIds.forEach(id=>$(id).addEventListener('input',()=>{savePrefs();update()}));
+editableIds.forEach(id=>$(id).addEventListener('input',savePrefs));
+$('filter').addEventListener('input',update);
+$('printBtn').addEventListener('click',()=>{document.querySelector('[data-tab="report"]').click();setTimeout(()=>window.print(),150)});
+$('csv').addEventListener('click',()=>{
+  const a=update();if(!a||!a.length){show('Belum ada data untuk diekspor.','error');return}
+  const kkm=num($('kkm').value),lower=num($('lower').value),s=split(a,$('method').value),gm=new Map();
+  if(s)s.forEach((g,i)=>g.forEach(r=>gm.set(r.index,['Atas','Tengah','Bawah'][i])));
+  const lines=[['Peringkat','Nama','Kelas','Skor PG','Skor Esai','Skor Total','Nilai','Kelompok','Status'],...a.map((r,i)=>[i+1,r.nama,r.kelas,r.pg,r.esai,r.total??(r.pg+r.esai),r.nilai,gm.get(r.index)||'-',status(r,kkm,lower)])];
+  const csv='\ufeff'+lines.map(l=>l.map(csvCell).join(';')).join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='Analisis_Hasil_Ulangan.csv';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+loadPrefs();
+update();
+})();
+</script>
+</body>
+</html>
